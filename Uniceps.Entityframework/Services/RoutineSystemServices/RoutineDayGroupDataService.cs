@@ -24,7 +24,6 @@ namespace Uniceps.Entityframework.Services.RoutineSystemServices
         public async Task<DayGroup> Create(DayGroup entity)
         {
             using UnicepsDbContext context = _contextFactory.CreateDbContext();
-            context.Attach(entity.Routine!);
             EntityEntry<DayGroup> CreatedResult = await context.Set<DayGroup>().AddAsync(entity);
             await context.SaveChangesAsync();
             return CreatedResult.Entity;

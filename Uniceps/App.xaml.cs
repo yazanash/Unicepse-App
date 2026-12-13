@@ -1,19 +1,21 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Microsoft.Toolkit.Uwp.Notifications;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using Uniceps.BackgroundServices;
 using Uniceps.BioEngineServices;
 using Uniceps.Core.Common;
 using Uniceps.Core.Models.Player;
 using Uniceps.Core.Services;
-using Uniceps.Entityframework.Services.PlayerQueries;
+using Uniceps.Entityframework.DbContexts;
 using Uniceps.Helpers;
 using Uniceps.LicenseManager;
 using Uniceps.Stores;
@@ -34,13 +36,42 @@ namespace Uniceps
         private IHost _host;
         public App()
         {
-
             _host = HostConfigurator.Build();
-            LoginViewModel auth = _host.Services.GetRequiredService<LoginViewModel>();
-            auth.LoginAction += Auth_LoginAction;
+            EventManager.RegisterClassHandler(
+                   typeof(TextBox),
+                   UIElement.GotKeyboardFocusEvent,
+                   new KeyboardFocusChangedEventHandler(TextBox_GotKeyboardFocus));
+
+            // 2. منع نقرة الماوس الأولى من إلغاء التحديد وإجبار العنصر على أخذ التركيز
+            EventManager.RegisterClassHandler(
+                typeof(TextBox),
+                UIElement.PreviewMouseLeftButtonDownEvent,
+                new MouseButtonEventHandler(TextBox_PreviewMouseLeftButtonDown));
             SetupGlobalExceptions();
         }
-      
+        private static void TextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (sender is TextBox textBox)
+            {
+                textBox.SelectAll();
+            }
+        }
+
+        private static void TextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject? parent = e.OriginalSource as DependencyObject;
+            while (parent != null && !(parent is TextBox))
+            {
+                parent = VisualTreeHelper.GetParent(parent);
+            }
+
+            if (parent is TextBox textBox && !textBox.IsKeyboardFocusWithin)
+            {
+                e.Handled = true;
+                textBox.Focus();
+            }
+        }
+
         private void EnsureGuestAccount()
         {
             var accountStore = _host.Services.GetRequiredService<AccountStore>();
@@ -135,8 +166,14 @@ namespace Uniceps
         protected async override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            //UiGalleryWindow uiGalleryWindow = new();
+            //uiGalleryWindow.Show();
+            SplashScreenWindow splashScreen = new SplashScreenWindow();
+            splashScreen.DataContext = _host.Services.GetRequiredService<SplashScreenViewModel>();
+            splashScreen.Show();
 
             SystemManager.InitializeSystem();
+
             CustomLiveChartsExtensions.AddLiveChartsAppSettings();
             var activationService = _host.Services.GetRequiredService<ActivationService>();
             LicenseActivationService licenseActivationService = _host.Services.GetRequiredService<LicenseActivationService>();
@@ -145,19 +182,17 @@ namespace Uniceps
                 await licenseActivationService.HandleFileActivation(e.Args[0]);
                 return;
             }
-           
+
             LicenseStore licenseStore = _host.Services.GetRequiredService<LicenseStore>();
             licenseStore.Update(activationService.GetCurrentLicenseStatus());
-            SplashScreenWindow splashScreen = new SplashScreenWindow();
-            splashScreen.DataContext = _host.Services.GetRequiredService<SplashScreenViewModel>();
-            splashScreen.Show();
 
+            DatabaseInitialService databaseInitialService = _host.Services.GetRequiredService<DatabaseInitialService>();
+            await databaseInitialService.SetupAsync();
 
             SplashScreenViewModel splash = _host.Services.GetRequiredService<SplashScreenViewModel>();
             await Updater.RunUpdater();
             var logger = _host.Services.GetRequiredService<ILogger<App>>();
-            DatabaseInitialService databaseInitialService = _host.Services.GetRequiredService<DatabaseInitialService>();
-            await databaseInitialService.SetupAsync();
+
             try
             {
                 var bioEngine = _host.Services.GetRequiredService<BioEngine>();
@@ -166,11 +201,21 @@ namespace Uniceps
                 var players = await playerService.GetAll();
                 bioEngine.LoadUsersToRam(players.ToList());
             }
-            catch { }
+            catch (Exception ex) { Debug.WriteLine(ex.Message); }
+            splash.Message = "تحديث مكتبة التمارين الرياضية";
             ExerciseSyncService exerciseSyncService = _host.Services.GetRequiredService<ExerciseSyncService>();
             await exerciseSyncService.SyncIfConnectedAsync();
             _host.Start();
-         
+#if DEBUG
+            using (var scope = _host.Services.CreateScope())
+            {
+                var context = scope.ServiceProvider.GetRequiredService<UnicepsDbContextFactory>();
+                splash.Message = "بناء بيانات تجريبية";
+                UnicepsDemoSeeder.SeedDemoData(context);
+            }
+#endif
+            LoginViewModel auth = _host.Services.GetRequiredService<LoginViewModel>();
+            auth.LoginAction += Auth_LoginAction;
             EnsureGuestAccount();
             splash.Message = " التطبيق جاهز للعمل ...";
             await OpenMainView();

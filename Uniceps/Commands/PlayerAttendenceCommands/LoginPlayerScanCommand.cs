@@ -39,28 +39,10 @@ namespace Uniceps.Commands.PlayerAttendenceCommands
                 {
                     OldUID = _viewModelBase.UID;
                     string? uid = _viewModelBase.UID;
-                   
-                       
-                            DailyPlayerReport dailyPlayerReport = new DailyPlayerReport()
-                            {
-                                loginTime = DateTime.Now,
-                                logoutTime = DateTime.Now,
-                                Date = DateTime.Now,
-                                IsLogged = true,
-                                Code = uid
 
-                            };
-                            DailyPlayerReport? existed = await _playersAttendenceStore.GetLoggedPlayer(dailyPlayerReport);
-                            if (existed != null)
-                            {
-                                existed.logoutTime = DateTime.Now;
-                                existed.IsLogged = false;
-                                await _playersAttendenceStore.LogOutPlayer(existed);
-                            }
-                            else
-                                await _playersAttendenceStore.LogInPlayer(dailyPlayerReport);
-                       
-                    }
+                    await _playersAttendenceStore.ToggleAsync(AttendanceTarget.ByCode(uid));
+
+                }
             }
             catch (Exception ex)
             {

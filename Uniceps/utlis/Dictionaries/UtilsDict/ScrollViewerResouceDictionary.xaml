@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style TargetType="{x:Type ScrollViewer}">
-        <Setter Property="CanContentScroll" Value="False"/>
+        <Setter Property="CanContentScroll" Value="True"/>
 
         <Setter Property="PanningMode" Value="Both"/>
 

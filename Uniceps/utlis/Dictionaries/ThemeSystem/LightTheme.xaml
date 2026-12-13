@@ -1,0 +1,72 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Color.Background">#f3f6f7</Color>
+    <Color x:Key="Color.Card">#ffffff</Color>
+    <Color x:Key="Color.Surface">#e9eff1</Color>
+    <Color x:Key="Color.Border">#d5e0e4</Color>
+    <Color x:Key="Color.BorderStrong">#b4c5cb</Color>
+    <Color x:Key="Color.Tile">#dcf1f4</Color>
+    <Color x:Key="Color.Hover">#eef4f6</Color>
+    <!-- مشتق -->
+
+    <!-- العلامة -->
+    <Color x:Key="Color.Primary">#0b7d8d</Color>
+    <Color x:Key="Color.OnPrimary">#ffffff</Color>
+    <Color x:Key="Color.AccentText">#086a78</Color>
+
+    <!-- النصوص -->
+    <Color x:Key="Color.Foreground">#12202a</Color>
+    <Color x:Key="Color.ForegroundSecondary">#455760</Color>
+    <Color x:Key="Color.Label">#51636b</Color>
+
+    <!-- الحالات -->
+    <Color x:Key="Color.Success">#0d7a40</Color>
+    <Color x:Key="Color.SuccessBg">#dcf4e6</Color>
+    <Color x:Key="Color.Balance">#0d7a40</Color>
+    <Color x:Key="Color.Warning">#8a5a00</Color>
+    <!-- مشتق -->
+    <Color x:Key="Color.WarningBg">#fdf1d6</Color>
+    <!-- مشتق -->
+    <Color x:Key="Color.Danger">#b3261e</Color>
+    <Color x:Key="Color.DangerBorder">#e3a9ac</Color>
+
+    <!-- مجسّم الجسم -->
+    <Color x:Key="Color.FigureFill">#e2ebee</Color>
+    <Color x:Key="Color.FigureStroke">#98afb8</Color>
+
+    <!-- مفاتيح قديمة محافَظ عليها -->
+    <Color x:Key="Color.Secondary">#dcf1f4</Color>
+    <Color x:Key="Color.OnSecondary">#086a78</Color>
+
+    <!-- ===== الفُرَش ===== -->
+    <SolidColorBrush x:Key="Brush.Background" Color="{DynamicResource Color.Background}"/>
+    <SolidColorBrush x:Key="Brush.Card" Color="{DynamicResource Color.Card}"/>
+    <SolidColorBrush x:Key="Brush.Surface" Color="{DynamicResource Color.Surface}"/>
+    <SolidColorBrush x:Key="Brush.Border" Color="{DynamicResource Color.Border}"/>
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{DynamicResource Color.BorderStrong}"/>
+    <SolidColorBrush x:Key="Brush.Tile" Color="{DynamicResource Color.Tile}"/>
+    <SolidColorBrush x:Key="Brush.Hover" Color="{DynamicResource Color.Hover}"/>
+
+    <SolidColorBrush x:Key="Brush.Primary" Color="{DynamicResource Color.Primary}"/>
+    <SolidColorBrush x:Key="Brush.OnPrimary" Color="{DynamicResource Color.OnPrimary}"/>
+    <SolidColorBrush x:Key="Brush.AccentText" Color="{DynamicResource Color.AccentText}"/>
+
+    <SolidColorBrush x:Key="Brush.Foreground" Color="{DynamicResource Color.Foreground}"/>
+    <SolidColorBrush x:Key="Brush.ForegroundSecondary" Color="{DynamicResource Color.ForegroundSecondary}"/>
+    <SolidColorBrush x:Key="Brush.Label" Color="{DynamicResource Color.Label}"/>
+
+    <SolidColorBrush x:Key="Brush.Success" Color="{DynamicResource Color.Success}"/>
+    <SolidColorBrush x:Key="Brush.SuccessBg" Color="{DynamicResource Color.SuccessBg}"/>
+    <SolidColorBrush x:Key="Brush.Balance" Color="{DynamicResource Color.Balance}"/>
+    <SolidColorBrush x:Key="Brush.Warning" Color="{DynamicResource Color.Warning}"/>
+    <SolidColorBrush x:Key="Brush.WarningBg" Color="{DynamicResource Color.WarningBg}"/>
+    <SolidColorBrush x:Key="Brush.Danger" Color="{DynamicResource Color.Danger}"/>
+    <SolidColorBrush x:Key="Brush.DangerBorder" Color="{DynamicResource Color.DangerBorder}"/>
+
+    <SolidColorBrush x:Key="Brush.FigureFill" Color="{DynamicResource Color.FigureFill}"/>
+    <SolidColorBrush x:Key="Brush.FigureStroke" Color="{DynamicResource Color.FigureStroke}"/>
+
+    <SolidColorBrush x:Key="Brush.Secondary" Color="{DynamicResource Color.Secondary}"/>
+    <SolidColorBrush x:Key="Brush.OnSecondary" Color="{DynamicResource Color.OnSecondary}"/>
+
+</ResourceDictionary>

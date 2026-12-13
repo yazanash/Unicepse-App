@@ -5,12 +5,16 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
 using Uniceps.Commands;
 using Uniceps.Commands.Player;
 using Uniceps.Core.Models.Player;
+using Uniceps.Helpers;
 using Uniceps.navigation;
 using Uniceps.navigation.DialogService;
 using Uniceps.Stores;
@@ -22,17 +26,17 @@ namespace Uniceps.ViewModels.PlayersViewModels
 
     public class PlayerListViewModel : ListingViewModelBase
     {
-        private readonly ObservableCollection<PlayerListItemViewModel> playerListItemViewModels;
+        private readonly List<PlayerListItemViewModel> _allPlayersList = new();
+        public RangeObservableCollection<PlayerListItemViewModel> PlayerListItemViewModels { get; set; } = new RangeObservableCollection<PlayerListItemViewModel>();
         private readonly PlayersDataStore _playerStore;
         private readonly IDialogService _dialogService;
         private readonly ILogger<PlayerListViewModel> _logger;
         private readonly string Flags = "[PL] ";
         public SearchBoxViewModel SearchBox { get; set; }
-        public ICollectionView PlayerList { get; set; }
         public List<PlayerFilter> FiltersList { get; set; } = new();
         public List<Order> OrderByList { get; set; } = new();
         public ICommand AddPlayerCommand { get; }
-        public bool HasData => playerListItemViewModels.Count > 0;
+        public bool HasData => PlayerListItemViewModels.Count > 0 || IsLoading;
 
         private PlayerFilter? _selectedFilter;
         public PlayerFilter? SelectedFilter
@@ -44,7 +48,7 @@ namespace Uniceps.ViewModels.PlayersViewModels
             set
             {
                 _selectedFilter = value;
-                PlayerList.Refresh();
+                _ = ApplyFilterAndSortAsync();
 
             }
         }
@@ -58,12 +62,12 @@ namespace Uniceps.ViewModels.PlayersViewModels
             set
             {
                 _selectedOrderBy = value;
-                ApplySorting();
+                _ = ApplyFilterAndSortAsync();
             }
         }
-        public int PlayersCount => playerListItemViewModels.Count();
-        public int PlayersFemaleCount => playerListItemViewModels.Count(x => !x.GenderMale);
-        public int PlayersMaleCount => playerListItemViewModels.Count(x => x.GenderMale);
+        public int PlayersCount => PlayerListItemViewModels.Count();
+        public int PlayersFemaleCount => PlayerListItemViewModels.Count(x => !x.GenderMale);
+        public int PlayersMaleCount => PlayerListItemViewModels.Count(x => x.GenderMale);
         public ICommand LoadPlayersCommand { get; }
         public ICommand ExportToExcelCommand => new RelayCommand(ExecuteExportToExcelCommand);
         private void ExecuteAddPlayerCommand()
@@ -94,13 +98,10 @@ namespace Uniceps.ViewModels.PlayersViewModels
 
             LoadPlayersCommand = new LoadPlayersCommand(this, _playerStore);
             AddPlayerCommand = new RelayCommand(ExecuteAddPlayerCommand);
-            playerListItemViewModels = new ObservableCollection<PlayerListItemViewModel>();
             _playerStore.Players_loaded += PlayerStore_PlayersLoaded;
             _playerStore.Player_created += PlayerStore_PlayerAdded;
             _playerStore.Player_update += PlayerStore_PlayerUpdated;
             _playerStore.Player_deleted += PlayerStore_PlayerDeleted;
-            PlayerList = CollectionViewSource.GetDefaultView(playerListItemViewModels);
-            PlayerList.Filter = FilterPlayers;
             foreach (var item in Enum.GetValues<PlayerFilter>())
             {
                 FiltersList.Add(item);
@@ -115,57 +116,114 @@ namespace Uniceps.ViewModels.PlayersViewModels
             _logger.LogInformation("{Flags} view model loaded", Flags);
             LoadPlayersCommand.Execute(null);
         }
-        private bool FilterPlayers(object item)
+        private CancellationTokenSource? _filterCancellationTokenSource;
+
+        public async Task ApplyFilterAndSortAsync()
         {
-            if (item is PlayerListItemViewModel playerVM)
+            _filterCancellationTokenSource?.Cancel();
+            _filterCancellationTokenSource = new CancellationTokenSource();
+            var token = _filterCancellationTokenSource.Token;
+
+            try
             {
-                if (!string.IsNullOrWhiteSpace(SearchBox.SearchText))
-                {
-                    bool matchesSearch = playerVM.Player?.FullName != null &&
-                                         playerVM.Player.FullName.Contains(SearchBox.SearchText, StringComparison.OrdinalIgnoreCase);
-                    
-                    if (!matchesSearch) return false;
-                }
+                IsLoading = true;
+                await Task.Yield();
 
-                if (SelectedFilter != null)
+                // 1. الفلترة والترتيب بالكامل في الـ Background Thread
+                var processedList = await Task.Run(() =>
                 {
-                     if (SelectedFilter.Value == PlayerFilter.GenderMale && !playerVM.GenderMale) return false;
-                    if (SelectedFilter.Value == PlayerFilter.GenderFemale && playerVM.GenderMale) return false;
-                    //if (SelectedFilter.Value == PlayerFilter.Active && !playerVM.IsActive) return false;
-                    if (SelectedFilter.Value == PlayerFilter.HaveDebt && playerVM.Balance<=0) return false;
-                }
+                    token.ThrowIfCancellationRequested();
 
-                return true;
+                    // أ. تطبيق الفلتر
+                    var query = _allPlayersList.Where(item =>
+                    {
+                        if (token.IsCancellationRequested) return false;
+
+                        // البحث النصي
+                        if (!string.IsNullOrWhiteSpace(SearchBox?.SearchText))
+                        {
+                            bool matchesSearch = item.Player?.FullName != null &&
+                                                 item.Player.FullName.Contains(SearchBox.SearchText, StringComparison.OrdinalIgnoreCase);
+                            if (!matchesSearch) return false;
+                        }
+
+                        // الفلاتر الإضافية
+                        if (SelectedFilter != null)
+                        {
+                            if (SelectedFilter.Value == PlayerFilter.GenderMale && !item.GenderMale) return false;
+                            if (SelectedFilter.Value == PlayerFilter.GenderFemale && item.GenderMale) return false;
+                            if (SelectedFilter.Value == PlayerFilter.HaveDebt && item.Balance <= 0) return false;
+                        }
+
+                        return true;
+                    });
+
+                    // ب. تطبيق الترتيب (Sorting) بناءً على اختيار المستخدم
+                    if (SelectedOrderBy != null)
+                    {
+                        switch (SelectedOrderBy)
+                        {
+                            case Order.ByName:
+                                query = query.OrderBy(x => x.FullName);
+                                break;
+                            case Order.ByDebt:
+                                query = query.OrderByDescending(x => x.Balance);
+                                break;
+                            default:
+                                query = query.OrderBy(x => x.Order);
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        query = query.OrderBy(x => x.Order);
+                    }
+
+                    return query.ToList();
+                }, token);
+
+                // 2. تحديث واجهة المستخدم دفعة واحدة وبأمان تام عند الانتهاء
+                if (!token.IsCancellationRequested)
+                {
+                    await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        PlayerListItemViewModels.ReplaceRange(processedList);
+                    }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+                    IsLoading = false;
+                    var sw = Stopwatch.StartNew();
+                    await System.Windows.Application.Current.Dispatcher.InvokeAsync(() => { },
+                        System.Windows.Threading.DispatcherPriority.ContextIdle);
+                    Debug.WriteLine($"[PERF] layout+render: {sw.ElapsedMilliseconds}ms");
+                    OnPropertyChanged(nameof(HasData));
+                    OnPropertyChanged(nameof(PlayersCount));
+                    OnPropertyChanged(nameof(PlayersMaleCount));
+                    OnPropertyChanged(nameof(PlayersFemaleCount));
+                }
             }
-            return false;
-        }
-        private void ApplySorting()
-        {
-            if (PlayerList == null) return;
-
-            PlayerList.SortDescriptions.Clear();
-
-            if (SelectedOrderBy != null)
+            catch (OperationCanceledException)
             {
-                switch (_selectedOrderBy)
-                {
-                    case Order.ByName:
-                        PlayerList.SortDescriptions.Add(new SortDescription(nameof(PlayerListItemViewModel.FullName), ListSortDirection.Ascending));
-                        break;
-                    case Order.ByDebt:
-                        PlayerList.SortDescriptions.Add(new SortDescription(nameof(PlayerListItemViewModel.Balance), ListSortDirection.Descending));
-                        break;
-                }
-              
+                // إلغاء طبيعي في حال كتابة سريعة أو تبديل فلاتر متلاحق
             }
-            else
+            catch (Exception ex)
             {
-                PlayerList.SortDescriptions.Add(new SortDescription(nameof(PlayerListItemViewModel.Order), ListSortDirection.Ascending));
+                System.Diagnostics.Debug.WriteLine($"Filter/Sort Exception: {ex.Message}");
+            }
+            finally
+            {
+                if (!token.IsCancellationRequested)
+                {
+                    IsLoading = false;
+                    OnPropertyChanged(nameof(HasData));
+                    OnPropertyChanged(nameof(PlayersCount));
+                    OnPropertyChanged(nameof(PlayersMaleCount));
+                    OnPropertyChanged(nameof(PlayersFemaleCount));
+                }
             }
         }
         private void SearchBox_SearchedText(string? obj)
         {
-            PlayerList.Refresh();
+            _ = ApplyFilterAndSortAsync();
         }
 
         public override void Dispose()
@@ -180,11 +238,11 @@ namespace Uniceps.ViewModels.PlayersViewModels
         private void PlayerStore_PlayerDeleted(int id)
         {
             _logger.LogInformation("{Flags}player deleted", Flags);
-            PlayerListItemViewModel? itemViewModel = playerListItemViewModels.FirstOrDefault(y => y.Player?.Id == id);
+            PlayerListItemViewModel? itemViewModel = PlayerListItemViewModels.FirstOrDefault(y => y.Player?.Id == id);
 
             if (itemViewModel != null)
             {
-                playerListItemViewModels.Remove(itemViewModel);
+                PlayerListItemViewModels.Remove(itemViewModel);
             }
             OnPropertyChanged(nameof(HasData));
         }
@@ -193,7 +251,7 @@ namespace Uniceps.ViewModels.PlayersViewModels
         {
             _logger.LogInformation("{Flags}player updated", Flags);
             PlayerListItemViewModel? playerViewModel =
-                   playerListItemViewModels.FirstOrDefault(y => y.Player.Id == player.Id);
+                   PlayerListItemViewModels.FirstOrDefault(y => y.Player.Id == player.Id);
 
             if (playerViewModel != null)
             {
@@ -208,23 +266,42 @@ namespace Uniceps.ViewModels.PlayersViewModels
             AddPlayer(player);
         }
 
-        private void PlayerStore_PlayersLoaded()
+        private async void PlayerStore_PlayersLoaded()
         {
-            playerListItemViewModels.Clear();
-            foreach (Player player in _playerStore.Players)
+            var sw = Stopwatch.StartNew();
+            var players = _playerStore.Players.ToList();
+
+            // تجهيز الـ ViewModels في الخلفية
+            var viewModelsList = await Task.Run(() =>
             {
-                AddPlayer(player);
-            }
+                var list = new List<PlayerListItemViewModel>();
+                int order = 1;
+                foreach (var player in players)
+                {
+                    var vm = new PlayerListItemViewModel(player, _playerStore, _dialogService);
+                    vm.Order = order++;
+                    list.Add(vm);
+                }
+                return list;
+            });
+            Debug.WriteLine($"[PERF] build VMs: {sw.ElapsedMilliseconds}ms"); sw.Restart();
+
+
+            _allPlayersList.Clear();
+            _allPlayersList.AddRange(viewModelsList);
+
+            await ApplyFilterAndSortAsync();
+            Debug.WriteLine($"[PERF] filter+replace: {sw.ElapsedMilliseconds}ms");
         }
-       
+
         private void AddPlayer(Player player)
         {
             _logger.LogInformation("{Flags}add Player list item model", Flags);
 
             PlayerListItemViewModel itemViewModel =
                 new(player, _playerStore, _dialogService);
-            playerListItemViewModels.Add(itemViewModel);
-            itemViewModel.Order = playerListItemViewModels.Count;
+            PlayerListItemViewModels.Add(itemViewModel);
+            itemViewModel.Order = PlayerListItemViewModels.Count;
             OnPropertyChanged(nameof(HasData));
         }
     }

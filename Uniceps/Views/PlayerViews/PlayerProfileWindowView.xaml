@@ -30,66 +30,59 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
     </Window.Resources>
-    <Border>
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="auto"/>
-            </Grid.ColumnDefinitions>
-            <ctrl:InfoCard Grid.Column="1" Grid.RowSpan="2" Grid.Row="0"  DataContext="{Binding Player,UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TabControl Grid.Column="0" 
-                         Style="{StaticResource ModernTabControlStyle}"
-                        Background="{DynamicResource Brush.Background}"  BorderBrush="{DynamicResource Brush.Border}"  SelectedIndex="{Binding SelectedTabIndex, UpdateSourceTrigger=PropertyChanged}" Margin="5">
-               
-                <!-- 1. الصفحة الشخصية -->
-                <TabItem >
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="Account"/>
-                            <TextBlock  Text="الصفحة الشخصية" />
-                        </StackPanel>
-                    </TabItem.Header>
-                    <view:PlayerMainPage DataContext="{Binding PlayerMainPageViewModel}"/>
-                </TabItem>
+    <!-- بطاقة اللاعب يمين، والتابات يسار (مثل التصميم) -->
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-                <!-- 2. إضافة دفعة -->
-                <TabItem >
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal" >
-                            <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="AccountCashOutline" />
-                            <TextBlock Text="اضافة دفعة"  />
+        <ctrl:InfoCard Grid.Column="0" DataContext="{Binding Player, UpdateSourceTrigger=PropertyChanged}"/>
 
-                        </StackPanel>
-                    </TabItem.Header>
-                    <payview:PaymentListView DataContext="{Binding PaymentListViewModel}"/>
-                </TabItem>
+        <TabControl Grid.Column="1" Margin="20 0 0 0" Style="{StaticResource Ui.PillTabControl}"
+                    SelectedIndex="{Binding SelectedTabIndex, UpdateSourceTrigger=PropertyChanged}">
 
-                <!-- 3. القياسات -->
-                <TabItem >
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="ChartArc" />
-                            <TextBlock Text="القياسات"  />
+            <TabItem Style="{StaticResource Ui.PillTabItem}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="Account" Width="16" Height="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="الصفحة الشخصية" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <view:PlayerMainPage DataContext="{Binding PlayerMainPageViewModel}"/>
+            </TabItem>
 
-                        </StackPanel>
-                    </TabItem.Header>
-                    <metricview:MetricsCardView DataContext="{Binding MetricReportViewModel}"/>
-                </TabItem>
+            <TabItem Style="{StaticResource Ui.PillTabItem}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="CreditCardOutline" Width="16" Height="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="إضافة دفعة" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <payview:PaymentListView DataContext="{Binding PaymentListViewModel}"/>
+            </TabItem>
 
-                <!-- 4. جدول الدوام -->
-                <TabItem >
-                    <TabItem.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="ChartBarStacked" />
-                            <TextBlock Text="جدول الدوام" />
+            <TabItem Style="{StaticResource Ui.PillTabItem}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="ChartLine" Width="16" Height="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="القياسات" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <metricview:MetricsCardView DataContext="{Binding MetricReportViewModel}"/>
+            </TabItem>
 
-                        </StackPanel>
-                    </TabItem.Header>
-                    <attenview:PlayerAttendenceView DataContext="{Binding PlayerAttendenceViewModel}"/>
-                </TabItem>
+            <TabItem Style="{StaticResource Ui.PillTabItem}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="CalendarMonthOutline" Width="16" Height="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="جدول الدوام" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <attenview:PlayerAttendenceView DataContext="{Binding PlayerAttendenceViewModel}"/>
+            </TabItem>
 
-            </TabControl>
-        </Grid>
-    </Border>
+        </TabControl>
+    </Grid>
 </Window>

@@ -21,178 +21,198 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="covNum"/>
     </UserControl.Resources>
-    <Grid Grid.Column="1">
+
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
 
-        <Border Style="{DynamicResource StaticCardBorderStyle}" Grid.Row="1" Margin="0 10 0 0" Grid.Column="0" Grid.ColumnSpan="3" >
+        <!-- العنوان + زر الإضافة -->
+        <Grid Grid.Row="0" Margin="0 0 0 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="الاشتراكات" Style="{StaticResource Ui.Text.PageTitle}" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Style="{StaticResource Ui.Button.Primary}" Command="{Binding AddSubscriptionCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="إضافة اشتراك" Margin="8 0 0 0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
 
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Grid>
-                    <TextBlock Text="الاشتراكات"  HorizontalAlignment="Left" Margin="10" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" DockPanel.Dock="Top"/>
-                    <Button Grid.Column="0" Margin="10 0"  Command="{Binding AddSubscriptionCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}" HorizontalAlignment="Right">
+        <Grid Grid.Row="1">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
 
-                        <StackPanel Orientation="Horizontal">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <!-- كل اشتراك = كرت (مثل التصميم). الأوامر من DataContext تبع الصفحة -->
+                    <ItemsControl ItemsSource="{Binding SubscriptionList}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Ui.Card}" Margin="0 0 0 14">
+                                    <StackPanel>
 
-                            <TextBlock Text="أضافة اشتراك" />
-                            <Icon:PackIconMaterial Kind="Plus"
-                 Width="11"
-                 Height="11"
-                 Margin="8 0 0 1"
-                 VerticalAlignment="Center"/>
-                        </StackPanel>
+                                        <!-- الرأس: أيقونة + رياضة + مدرب | حالة الدفع + قائمة -->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
 
-                    </Button>
-                </Grid>
-                <Grid  Grid.Row="1">
-                    <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                    <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
-
-                        <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                        <DataGrid   Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}" 
-                                    FlowDirection="RightToLeft" ItemsSource="{Binding SubscriptionList}" 
-                                    CanUserReorderColumns="True"
-                                SelectedItem="{Binding SelectedSubscription}"
-                                    x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                    CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                    ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-                          
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" IsReadOnly="True"
-                                    Width="auto"
-                                    Binding="{Binding Order,UpdateSourceTrigger=PropertyChanged}"
-                                    CanUserResize="False"/>
-
-                                <DataGridTemplateColumn Header="الرياضة" Width="1.5*" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <!--<Border Width="10" Height="10" Margin="0 0 0 0" Background="{Binding IsSubscribed}" CornerRadius="50">
-                                                        </Border>-->
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding SportName}" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding Trainer}"
-                                                                  Foreground="{DynamicResource Brush.Foreground}" FontSize="13" VerticalAlignment="Center"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="46" Height="46" CornerRadius="{DynamicResource Radius.Medium}"
+                                                        Background="{DynamicResource Brush.Tile}">
+                                                    <Icon:PackIconMaterial Kind="Dumbbell" Width="20" Height="20"
+                                                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                                                </Border>
+                                                <StackPanel Margin="14 0 0 0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding SportName}" Style="{StaticResource Ui.Text.Section}" FontSize="16"/>
+                                                    <TextBlock Text="{Binding Trainer}" Style="{StaticResource Ui.Text.Caption}"/>
+                                                </StackPanel>
                                             </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
 
-                                <!--<DataGridTextColumn Header="المدرب" IsReadOnly="True"
-                                     Binding="{Binding Trainer}"
-                                    Width="*"
-                                    />-->
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <!-- حالة الدفع: مسدد بالكامل أو متبقي -->
+                                                <Border VerticalAlignment="Center" Margin="0 0 10 0">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border" BasedOn="{StaticResource Ui.Badge.Warning}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RestValue}" Value="0">
+                                                                    <Setter Property="Background" Value="{DynamicResource Brush.SuccessBg}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock FontSize="12" FontWeight="SemiBold">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Ui.Text.Warning}">
+                                                                <Setter Property="Text" Value="{Binding RestValue, Converter={StaticResource covNum}, StringFormat='متبقي {0}'}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding RestValue}" Value="0">
+                                                                        <Setter Property="Text" Value="مسدد بالكامل"/>
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Success}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
 
-                                <DataGridTextColumn Header="تاريخ الاشتراك" IsReadOnly="True"
-                                     Binding="{Binding RollDate}"
-                                    Width="*"
-                                    />
-                                <DataGridTextColumn Header="السعر" IsReadOnly="True"
-                                     Binding="{Binding PriceAfterOffer,Converter={StaticResource covNum}}"
-                                    Width="auto"
-                                    />
-
-
-                              
-                                        <DataGridTextColumn Header="الحسم" IsReadOnly="True"
-                                     Binding="{Binding OfferValue,Converter={StaticResource covNum}}"
-                                    Width="auto"
-                                    />
-                                <DataGridTextColumn Header="الباقي" IsReadOnly="True"
- Binding="{Binding RestValue,Converter={StaticResource covNum}}"
-Width="auto"
-/>
-
-
-                                <DataGridTextColumn Header="تاريخ نهاية الاشتراك" IsReadOnly="True"
-                                     Binding="{Binding EndDate}"
-                                    Width="*"
-                                    />
-                                <DataGridTextColumn Header="كود الدخول" IsReadOnly="True"
- Binding="{Binding Code}"
-Width="auto"
-/>
-                                <DataGridTemplateColumn Header="عمليات" Width="80" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" x:Name="menu">
-                                                <CheckBox    Style="{StaticResource MenuTopBtn}" IsChecked="{Binding IsOpen,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="left" Grid.Row="0" Grid.Column="2">
-
-                                                    <Icon:PackIconMaterial Kind="Menu" Style="{StaticResource GridBtnIcon}"/>
-                                                </CheckBox>
-                                                <!-- Popup control -->
-                                                <Popup StaysOpen="False" AllowsTransparency="True" Name="MyPopup" IsOpen="{Binding IsOpen,UpdateSourceTrigger=PropertyChanged}" PlacementTarget="{Binding RelativeSource={RelativeSource Self}}">
-                                                    <!-- Customize the popup content here -->
-                                                    <Border Style="{DynamicResource StaticCardBorderStyle}">
-
+                                                <ToggleButton x:Name="menuBtn" Style="{StaticResource Ui.ToggleButton.Icon}" Width="36" Height="36"
+                                                              IsChecked="{Binding IsOpen, UpdateSourceTrigger=PropertyChanged}">
+                                                    <Icon:PackIconMaterial Kind="Menu" Width="16" Height="16"/>
+                                                </ToggleButton>
+                                                <Popup StaysOpen="False" AllowsTransparency="True" Placement="Bottom" VerticalOffset="4"
+                                                       PlacementTarget="{Binding ElementName=menuBtn}"
+                                                       IsOpen="{Binding IsOpen, UpdateSourceTrigger=PropertyChanged}">
+                                                    <Border Style="{StaticResource Ui.Menu.Panel}">
                                                         <StackPanel>
-                                                            <Button HorizontalAlignment="Stretch"
-                                                                     Command="{Binding DataContext.EditSubscriptionCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                                    CommandParameter="{Binding}" 
-                                                                    Style="{StaticResource GridEditBtn}">
-                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                                                    <Icon:PackIconMaterial Margin="0 0 10 0" Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
-                                                                    <TextBlock Text="تعديل" FontSize="12" Foreground="{DynamicResource Brush.Foreground}"/>
+                                                            <Button Style="{StaticResource Ui.Menu.Item}"
+                                                                    Command="{Binding DataContext.EditSubscriptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                    CommandParameter="{Binding}">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Icon:PackIconMaterial Style="{StaticResource Ui.Grid.Icon}" Kind="Pencil"/>
+                                                                    <TextBlock Margin="10 0 0 0" Text="تعديل"/>
                                                                 </StackPanel>
                                                             </Button>
-                                                            <Button HorizontalAlignment="Stretch"
-                                                                    Command="{Binding DataContext.PrintSubscriptionCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                                    CommandParameter="{Binding}" 
-                                                                    Style="{StaticResource GridEditBtn}">
-                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                                                    <Icon:PackIconMaterial Margin="0 0 10 0" Kind="Printer" Style="{StaticResource GridBtnIcon}"/>
-                                                                    <TextBlock Text="طباعة" FontSize="12" Foreground="{DynamicResource Brush.Foreground}"/>
+                                                            <Button Style="{StaticResource Ui.Menu.Item}"
+                                                                    Command="{Binding DataContext.PrintSubscriptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                    CommandParameter="{Binding}">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Icon:PackIconMaterial Style="{StaticResource Ui.Grid.Icon}" Kind="Printer"/>
+                                                                    <TextBlock Margin="10 0 0 0" Text="طباعة"/>
                                                                 </StackPanel>
                                                             </Button>
-
-
-                                                            <Button  HorizontalAlignment="Stretch" Command="{Binding StopSubscriptionCommand}" Style="{StaticResource GridEditBtn}">
-                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                                                    <Icon:PackIconMaterial Margin="0 0 10 0" Kind="BookCancel" Style="{StaticResource GridBtnIcon}"/>
-                                                                    <TextBlock Text="ايقاف الاشتراك" FontSize="12" Foreground="{DynamicResource Brush.Foreground}"/>
-
+                                                            <Button Style="{StaticResource Ui.Menu.Item}" Command="{Binding StopSubscriptionCommand}">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Icon:PackIconMaterial Style="{StaticResource Ui.Grid.Icon}" Kind="BookCancel"/>
+                                                                    <TextBlock Margin="10 0 0 0" Text="ايقاف الاشتراك"/>
                                                                 </StackPanel>
                                                             </Button>
-                                                            <Button HorizontalAlignment="Stretch" Command="{Binding DeleteCommand}"
-                                                                    CommandParameter="{Binding Id}" Style="{StaticResource GridEditBtn}">
-                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                                                    <Icon:PackIconMaterial Margin="0 0 10 0" Kind="TrashCanOutline" Style="{StaticResource GridBtnIcon}"/>
-                                                                    <TextBlock Text="حذف" FontSize="12" Foreground="{DynamicResource Brush.Foreground}"/>
+                                                            <Button Style="{StaticResource Ui.Menu.Item}" Foreground="{DynamicResource Brush.Danger}"
+                                                                    Command="{Binding DeleteCommand}" CommandParameter="{Binding Id}">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Icon:PackIconMaterial Style="{StaticResource Ui.Grid.Icon}" Kind="TrashCanOutline"/>
+                                                                    <TextBlock Margin="10 0 0 0" Text="حذف"/>
                                                                 </StackPanel>
                                                             </Button>
                                                         </StackPanel>
-
                                                     </Border>
                                                 </Popup>
                                             </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                                        </Grid>
 
-                        <!--<Border Background="#fff">
-                            
-                        </Border>-->
-                    </Grid>
-                </Grid>
+                                        <!-- ثلاث بلاطات: تاريخ البداية / النهاية / كود الدخول -->
+                                        <UniformGrid Columns="3" Margin="-4 16 -4 0">
+                                            <Border Style="{StaticResource Ui.Panel}" Margin="4 0">
+                                                <StackPanel>
+                                                    <TextBlock Text="تاريخ الاشتراك" Style="{StaticResource Ui.Text.Label}"/>
+                                                    <TextBlock Text="{Binding RollDate}" FontSize="15" FontWeight="SemiBold" Margin="0 4 0 0"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource Ui.Panel}" Margin="4 0">
+                                                <StackPanel>
+                                                    <TextBlock Text="تاريخ نهاية الاشتراك" Style="{StaticResource Ui.Text.Label}"/>
+                                                    <TextBlock Text="{Binding EndDate}" FontSize="15" FontWeight="SemiBold" Margin="0 4 0 0"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource Ui.Panel}" Margin="4 0">
+                                                <StackPanel>
+                                                    <TextBlock Text="كود الدخول" Style="{StaticResource Ui.Text.Label}"/>
+                                                    <TextBlock Text="{Binding Code}" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Margin="0 4 0 0"
+                                                               Foreground="{DynamicResource Brush.AccentText}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </UniformGrid>
+
+                                        <Border Style="{StaticResource Ui.Divider}" Margin="0 16"/>
+
+                                        <!-- السعر / الحسم / الباقي -->
+                                        <UniformGrid Columns="3">
+                                            <StackPanel>
+                                                <TextBlock Text="السعر" Style="{StaticResource Ui.Text.Label}"/>
+                                                <TextBlock Text="{Binding PriceAfterOffer, Converter={StaticResource covNum}}"
+                                                           FontSize="15" FontWeight="Bold" Margin="0 4 0 0"/>
+                                            </StackPanel>
+                                            <StackPanel>
+                                                <TextBlock Text="الحسم" Style="{StaticResource Ui.Text.Label}"/>
+                                                <TextBlock Text="{Binding OfferValue, Converter={StaticResource covNum}}"
+                                                           FontSize="15" FontWeight="Bold" Margin="0 4 0 0"/>
+                                            </StackPanel>
+                                            <StackPanel>
+                                                <TextBlock Text="الباقي" Style="{StaticResource Ui.Text.Label}"/>
+                                                <TextBlock FontSize="15" FontWeight="Bold" Margin="0 4 0 0"
+                                                           Foreground="{DynamicResource Brush.Warning}"
+                                                           Text="{Binding RestValue, Converter={StaticResource covNum}}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RestValue}" Value="0">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Success}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </UniformGrid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </Grid>
-        </Border>
-
-
+        </Grid>
     </Grid>
 
 </UserControl>

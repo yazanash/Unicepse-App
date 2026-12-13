@@ -41,7 +41,8 @@ namespace Uniceps.Commands.RoutineSystemCommands.RoutineModelCommands
             RoutineModel routineModel = new()
             {
                 Name = _createRoutineViewModel.Name!,
-                Level = _createRoutineViewModel.Level!
+                Level = _createRoutineViewModel.Level!,
+                Description = _createRoutineViewModel.Description??""
             };
             await _routineTempDataStore.Add(routineModel);
             _createRoutineViewModel.OnRoutineCreated();

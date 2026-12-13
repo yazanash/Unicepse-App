@@ -813,6 +813,10 @@ namespace Uniceps.Entityframework.Migrations.SqlServer
                     b.Property<int>("DayId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ExerciseId")
                         .HasColumnType("int");
 
@@ -841,6 +845,10 @@ namespace Uniceps.Entityframework.Migrations.SqlServer
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");

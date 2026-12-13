@@ -15,10 +15,6 @@
             <subprintvs:SubscriptionPrintView />
         </DataTemplate>
       
-       
-        <DataTemplate DataType="{x:Type subprintvms:TrainerDetiledReportViewModel }">
-            <subprintvs:TrainerDetailedReport />
-        </DataTemplate>
     </Window.Resources>
         <Border Style="{DynamicResource StaticCardBorderStyle}">
         <!--<views:HomeView/>-->
@@ -28,7 +24,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left">
-                <Button IsDefault="True" Style="{StaticResource AddBtn}" Content="Print" Click="Button_Click" Height="50"   />
+                <Button IsDefault="True" Style="{StaticResource Ui.Button.PrimarySm}" Content="طباعة" Click="Button_Click" Height="50"   />
 
             </StackPanel>
 

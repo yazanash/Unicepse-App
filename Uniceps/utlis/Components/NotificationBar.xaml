@@ -18,7 +18,7 @@
              HorizontalAlignment="Left" Foreground="{DynamicResource Brush.Foreground}"
              VerticalAlignment="Center"  FontSize="12"
              Text="{Binding Notification,UpdateSourceTrigger=PropertyChanged}"/>
-            <Button Style="{StaticResource IconBtn}" Margin="10 0" Content="{Binding ActionTitle}" Command="{Binding NotificationCommand}"/>
+            <Button Style="{StaticResource Ui.Button.Icon}" Margin="10 0" Content="{Binding ActionTitle}" Command="{Binding NotificationCommand}"/>
 
         </StackPanel>
     </Border>

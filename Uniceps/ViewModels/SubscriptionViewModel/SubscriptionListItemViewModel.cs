@@ -49,6 +49,22 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
         public DateTime EndDateFull => Subscription.EndDate;
         public DateTime RollDateFull => Subscription.RollDate;
         public string EndDate => Subscription.EndDate.ToShortDateString();
+        public double DaysCount
+        {
+            get
+            {
+                // 1. أخذ تاريخ انتهاء الاشتراك وتاريخ اليوم بدون ساعات ولا دقائق (.Date)
+                DateTime endDate = Subscription.EndDate.Date;
+                DateTime startDate = Subscription.RollDate.Date;
+
+                // 2. حساب الفرق بالأيام الحقيقية (Calendar Days)
+                int remainingDays = (endDate - startDate).Days;
+
+                // 3. إرجاع عدد الأيام المتبقية (شاملة يوم الانتهاء نفسه)
+                // إذا كان اليوم 31/07 والانتهاء 01/08 فالنتيجة = 1 + 1 = 2 أيام (اليوم وبكرا)
+                return remainingDays >= 0 ? remainingDays + 1 : 0;
+            }
+        }
         public double RestDays
         {
             get
@@ -150,7 +166,7 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
                     break;
 
                 case SubscriptionStatus.Active:
-                    SubscriptionStatusString = "فعال";
+                    SubscriptionStatusString =  $"{RestDays} يوم";
                     SubscriptionStatusColor = Brushes.LightBlue;
                     SubscriptionStatusIcon = "CheckDecagramOutline";
                     break;

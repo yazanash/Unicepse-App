@@ -11,6 +11,7 @@ namespace Uniceps.Core.Models.RoutineModels
     {
         public string? Name { get; set; }
         public RoutineLevel Level { get; set; }
+        public string Description { get; set; } = string.Empty;
         public virtual List<DayGroup> Days { get; set; } = new List<DayGroup>();
 
     }

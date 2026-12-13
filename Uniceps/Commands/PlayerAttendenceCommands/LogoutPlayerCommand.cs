@@ -1,10 +1,11 @@
-﻿using Uniceps.Core.Models.DailyActivity;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using Uniceps.Commands;
+using Uniceps.Core.Models.DailyActivity;
 using Uniceps.Stores;
 
 namespace Uniceps.Commands.PlayerAttendenceCommands
@@ -20,13 +21,23 @@ namespace Uniceps.Commands.PlayerAttendenceCommands
 
         public override async Task ExecuteAsync(object? parameter)
         {
-            if (_playersAttendenceStore.SelectedDailyPlayerReport != null)
+            try
             {
-                _playersAttendenceStore.SelectedDailyPlayerReport!.logoutTime = DateTime.Now;
-                _playersAttendenceStore.SelectedDailyPlayerReport!.IsLogged = false;
-                await _playersAttendenceStore.LogOutPlayer(_playersAttendenceStore.SelectedDailyPlayerReport!);
-            }
+                AttendanceTarget? target = parameter switch
+                {
+                    AttendanceTarget t => t,
+                    DailyPlayerReport r => AttendanceTarget.ByLog(r.Id),
+                    int logId => AttendanceTarget.ByLog(logId),
+                    _ => null
+                };
+                if (target == null) return;
 
+                await _playersAttendenceStore.ToggleAsync(target.Value);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

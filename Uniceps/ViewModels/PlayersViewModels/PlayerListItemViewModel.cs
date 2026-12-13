@@ -12,6 +12,9 @@ namespace Uniceps.ViewModels.PlayersViewModels
 {
     public class PlayerListItemViewModel : ViewModelBase
     {
+        private static readonly Brush GreenBrush = Brushes.Green;
+        private static readonly Brush RedBrush = Brushes.Red;
+
         public Player Player;
         private readonly IDialogService? _dialogService;
         private readonly PlayersDataStore? _playersDataStore;
@@ -30,7 +33,9 @@ namespace Uniceps.ViewModels.PlayersViewModels
         public string Gendertext => Player.GenderMale ? "ذكر" : "انثى";
         public bool GenderMale => Player.GenderMale;
         public string? MediclStatus => Player.MediclStatus;
-        public Brush BalanceColor => Balance >= 0 ? Brushes.Green : Brushes.Red;
+
+        // استخدام الفرش المخزنة مؤقتاً لتجنب إعادة الإنشاء البصري الثقيل
+        public Brush BalanceColor => Balance >= 0 ? GreenBrush : RedBrush;
 
         private bool _isActive;
         public bool IsActive
@@ -40,7 +45,6 @@ namespace Uniceps.ViewModels.PlayersViewModels
         }
 
         public double Balance => Player.Balance;
-
 
         private bool _isVerified;
         public bool IsVerified
@@ -52,35 +56,7 @@ namespace Uniceps.ViewModels.PlayersViewModels
         public ICommand? EditCommand { get; }
         public ICommand? DeleteCommand { get; }
         public ICommand? OpenProfileCommand => new RelayCommand(ExecuteOpenPlayerProfile);
-        public ICommand? CatchFingerPrint { get; }
-        private void ExecuteOpenPlayerProfile()
-        {
-            if (_dialogService != null)
-            {
-                var navParams = new Dictionary<string, object>
-                {
-                    { "PlayerId", Player.Id }
-                };
-                _dialogService.ShowDialog<PlayerProfileWindowView, PlayerProfileViewModel>(navParams);
-            }
-          
-
-        }
-     
-
-        private void OpenFingerprintView()
-        {
-            if (_dialogService != null)
-            {
-                var navParams = new Dictionary<string, object>
-                {
-                    { "Player", Player }
-                };
-                _dialogService.ShowDialog<CaptureFingerPrintWindowView, EnrollFingerprintViewModel>(navParams);
-            }
-        }
-
-        public ICommand? CaptureFingerprintCommand { get; }
+        public ICommand? Capture_FingerprintCommand { get; }
 
         private bool _fingerDataAvailable = false;
         public bool FingerDataAvailable
@@ -89,45 +65,58 @@ namespace Uniceps.ViewModels.PlayersViewModels
             set { _fingerDataAvailable = value; OnPropertyChanged(nameof(FingerDataAvailable)); }
         }
 
-        public PlayerListItemViewModel(Player player)
+        public PlayerListItemViewModel(Player player) : this(player, null!, null!) { }
+
+        public PlayerListItemViewModel(Player player, PlayersDataStore playersDataStore, IDialogService dialogService)
         {
             Player = player;
-            IsVerified = Player.UID != null;
-        }
-        public PlayerListItemViewModel(Player player,
-        PlayersDataStore playersDataStore, IDialogService dialogService)
-        {
-            Player = player;
-            IsVerified = Player.UID != null;
+            IsVerified = !string.IsNullOrEmpty(Player.UID);
             _playersDataStore = playersDataStore;
+            _dialogService = dialogService;
             EditCommand = new RelayCommand(ExecuteOpenEditCommand);
             DeleteCommand = new DeletePlayerCommand(_playersDataStore);
-            CaptureFingerprintCommand = new RelayCommand(OpenFingerprintView);
+            Capture_FingerprintCommand = new RelayCommand(OpenFingerprintView);
+
+            // تجنب معالجة النصوص الطويلة إن لم تكن ضرورية جداً أثناء الإنشاء الجماعي
             FingerDataAvailable = string.IsNullOrEmpty(Player.FingerprintData);
-            _dialogService = dialogService;
         }
+
+        private void ExecuteOpenPlayerProfile()
+        {
+            if (_dialogService != null)
+            {
+                var navParams = new Dictionary<string, object> { { "PlayerId", Player.Id } };
+                _dialogService.ShowDialog<PlayerProfileWindowView, PlayerProfileViewModel>(navParams);
+            }
+        }
+
+        private void OpenFingerprintView()
+        {
+            if (_dialogService != null)
+            {
+                var navParams = new Dictionary<string, object> { { "Player", Player } };
+                _dialogService.ShowDialog<CaptureFingerPrintWindowView, EnrollFingerprintViewModel>(navParams);
+            }
+        }
+
         public void ExecuteOpenEditCommand()
         {
             if (_dialogService != null)
             {
-                var navParams = new Dictionary<string, object>
-                {
-                    { "Player", Player }
-                };
+                var navParams = new Dictionary<string, object> { { "Player", Player } };
                 _dialogService.ShowDialog<PlayerDetailWindowView, AddPlayerViewModel>(navParams);
             }
         }
-        
 
         public void Update(Player player)
         {
             Player = player;
-            IsVerified = Player.UID != null;
-            FingerDataAvailable = string.IsNullOrEmpty(Player.FingerprintData);
+            IsVerified = !string.IsNullOrEmpty(Player.UID);
+            FingerDataAvailable = !string.IsNullOrEmpty(Player.FingerprintData);
             OnPropertyChanged(nameof(FullName));
             OnPropertyChanged(nameof(Balance));
+            OnPropertyChanged(nameof(BalanceColor));
             OnPropertyChanged(nameof(FingerDataAvailable));
         }
-
     }
 }

@@ -22,75 +22,41 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
 
+
     <Grid>
-        <TabControl Style="{DynamicResource ModernTabControlStyle}" SelectedIndex="{Binding SelectedTabIndex, UpdateSourceTrigger=PropertyChanged}">
+        <TabControl Style="{StaticResource Ui.TabControl}"
+                SelectedIndex="{Binding SelectedTabIndex, UpdateSourceTrigger=PropertyChanged}">
 
             <!-- 1. الحركة اليومية -->
-            <TabItem Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="CashMultiple" />
-                        <TextBlock Text="الحركة اليومية"  />
-
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="الحركة اليومية"
+                 Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
                 <views:AccountingState DataContext="{Binding AccountingStateViewModel}"/>
             </TabItem>
 
             <!-- 2. المصاريف -->
-            <TabItem >
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="CashRegister"/>
-                        <TextBlock  Text="المصاريف" />
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="المصاريف">
                 <expviews:ExpansesListView DataContext="{Binding ExpensesListViewModel}"/>
             </TabItem>
 
             <!-- 3. إيرادات أخرى -->
-            <TabItem Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="CashRegister"/>
-                        <TextBlock  Text="ايرادات اخرى" />
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="إيرادات أخرى"
+                 Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
                 <reviews:RevenueListView DataContext="{Binding RevenueListViewModel}"/>
             </TabItem>
 
             <!-- 4. تقرير المصاريف -->
-            <TabItem >
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="CashFast"/>
-                        <TextBlock  Text="تقربر المصاريف" />
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="تقرير المصاريف">
                 <views:ExpensesReport DataContext="{Binding ExpensesReportViewModel}"/>
             </TabItem>
 
             <!-- 5. تقرير الإيرادات -->
-            <TabItem>
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" >
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="AccountCashOutline" />
-                        <TextBlock Text="تقرير الايرادات"  />
-
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="تقرير الإيرادات">
                 <views:IncomeReportView DataContext="{Binding IncomeReportViewModel}"/>
             </TabItem>
 
             <!-- 6. ملخص الدخل الشهري -->
-            <TabItem  Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
-                <TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <Icon:PackIconMaterial Style="{StaticResource MenuButtonIcon}" Kind="CashMultiple" />
-                        <TextBlock Text="ملخص الدخل الشهري"  />
-
-                    </StackPanel>
-                </TabItem.Header>
+            <TabItem Style="{StaticResource Ui.TabItem}" Header="ملخص الدخل الشهري"
+                 Visibility="{Binding IsFullVersion, Converter={StaticResource BoolToVis}}">
                 <views:NetIncomeView DataContext="{Binding MounthlyReportViewModel}"/>
             </TabItem>
 

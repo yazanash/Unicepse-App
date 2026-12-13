@@ -8,112 +8,132 @@
              FontFamily="Segoe UI"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              d:DesignHeight="450" d:DesignWidth="800">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource Brush.Background}">
-        <Grid Margin="15">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource Brush.Background}">
+        <Grid Margin="20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="400"/>
-                <RowDefinition Height="400"/>
-                <RowDefinition Height="400"/>
             </Grid.RowDefinitions>
 
-            <WrapPanel Grid.Row="0" Margin="0,0,0,20">
-                <Border Width="180" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="إيرادات اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding TodayRevenue, StringFormat={}{0:N0}}" Foreground="#2ECC71" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            <!-- 1. بطاقات الإحصائيات السريعة (KPI Cards) -->
+            <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                <!-- إيرادات اليوم -->
+                <Border Width="175" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="إيرادات اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding TodayRevenue, StringFormat={}{0:N0}}" Foreground="#2ECC71" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
-                <Border Width="180" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="مصاريف اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding TodayExpenses, StringFormat={}{0:N0}}" Foreground="#E74C3C" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
-                    </StackPanel>
-                </Border>
-                <Border Width="180" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="مدفوعات اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding TodayCredits, StringFormat={}{0:N0}}" Foreground="#E74C3C" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                <!-- مصاريف اليوم -->
+                <Border Width="175" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="مصاريف اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding TodayExpenses, StringFormat={}{0:N0}}" Foreground="#E74C3C" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
-                <Border Width="180" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="المتواجدون حالياً" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding CurrentPresentPlayers}" Foreground="#3498DB" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                <!-- مدفوعات اليوم -->
+                <Border Width="175" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="مدفوعات اليوم" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding TodayCredits, StringFormat={}{0:N0}}" Foreground="#E74C3C" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
-                <Border Width="150" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="الموظفون" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding StaffCount}" Foreground="#F39C12" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                <!-- المتواجدون حالياً -->
+                <Border Width="175" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="المتواجدون حالياً" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding CurrentPresentPlayers}" Foreground="#3498DB" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
-                <Border Width="150" Height="100" Style="{DynamicResource CardBorderStyle}" Margin="0,0,15,15">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="المدربون" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" HorizontalAlignment="Center"/>
-                        <TextBlock Text="{Binding TrainersCount}" Foreground="#9B59B6" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                <!-- الموظفون -->
+                <Border Width="160" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="الموظفون" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding StaffCount}" Foreground="#F39C12" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- المدربون -->
+                <Border Width="160" Height="95" Style="{DynamicResource CardBorderStyle}" Margin="0,0,12,12">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="المدربون" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding TrainersCount}" Foreground="#9B59B6" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
             </WrapPanel>
 
-            <Grid Grid.Row="1" Margin="0,0,0,20">
+            <!-- 2. قسم المخططات والرسوم البيانية (Charts Section) -->
+            <Grid Grid.Row="1" Margin="0,5,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="320"/>
+                    <RowDefinition Height="320"/>
+                    <RowDefinition Height="340"/>
+                </Grid.RowDefinitions>
 
-                <Border Grid.Column="0" Style="{DynamicResource CardBorderStyle}" Margin="0,0,10,0" Height="300">
+                <!-- توزيع المشتركين (جنس) -->
+                <Border Grid.Row="0" Grid.Column="0" Style="{DynamicResource CardBorderStyle}" Margin="0,0,8,12">
                     <Grid Margin="15">
                         <TextBlock Text="توزيع المشتركين (جنس)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
                         <lvc:PieChart LegendTextPaint="{Binding LabelPaint}" Series="{Binding GenderSeries}" Foreground="{DynamicResource Brush.Foreground}" FlowDirection="LeftToRight" Margin="0,25,0,0" LegendPosition="Bottom"/>
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="1" Style="{DynamicResource CardBorderStyle}" Margin="10,0,0,0" Height="300">
+                <!-- الرياضات الأكثر طلباً -->
+                <Border Grid.Row="0" Grid.Column="1" Style="{DynamicResource CardBorderStyle}" Margin="8,0,0,12">
                     <Grid Margin="15">
                         <TextBlock Text="الرياضات الأكثر طلباً" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
-                        <lvc:PieChart LegendTextPaint="{Binding LabelPaint}" Series="{Binding SportPopularitySeries}" Foreground="{DynamicResource Brush.Foreground}" FlowDirection="LeftToRight" Margin="0,25,0,0" LegendPosition="Bottom"/>
+                        <lvc:PieChart LegendTextPaint="{Binding LabelPaint}" Series="{Binding SportPopularitySeries}" Foreground="{DynamicResource Brush.Foreground}" FlowDirection="LeftToRight" Margin="0,25,0,0" LegendPosition="Hidden"/>
+                    </Grid>
+                </Border>
+
+                <!-- ساعات الذروة -->
+                <Border Grid.Row="1" Grid.Column="0" Style="{DynamicResource CardBorderStyle}" Margin="0,0,8,12">
+                    <Grid Margin="15">
+                        <TextBlock Text="ساعات الذروة (متوسط أسبوعي - ذكر/أنثى)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
+                        <lvc:CartesianChart Series="{Binding PeakHoursSeries}" Foreground="{DynamicResource Brush.Foreground}"
+                                            XAxes="{Binding XAxesPeak}" 
+                                            YAxes="{Binding YAxesInteger}"
+                                            LegendPosition="Right"
+                                            TooltipPosition="Top" 
+                                            FlowDirection="LeftToRight"
+                                            LegendTextPaint="{Binding LabelPaint}"
+                                            Margin="0,30,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- إحصائية الحضور خلال أيام الأسبوع -->
+                <Border Grid.Row="1" Grid.Column="1" Style="{DynamicResource CardBorderStyle}" Margin="8,0,0,12">
+                    <Grid Margin="15">
+                        <TextBlock Text="إحصائية الحضور خلال أيام الأسبوع (ذكر/أنثى)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
+                        <lvc:CartesianChart Series="{Binding WeeklyDaysSeries}" 
+                                            XAxes="{Binding XAxesDays}" 
+                                            YAxes="{Binding YAxesInteger}" 
+                                            Foreground="{DynamicResource Brush.Foreground}"
+                                            LegendPosition="Right"
+                                            TooltipPosition="Top" 
+                                            FlowDirection="LeftToRight"
+                                            LegendTextPaint="{Binding LabelPaint}"
+                                            Margin="0,30,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- التدفق المالي (6 أشهر) -->
+                <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Style="{DynamicResource CardBorderStyle}" Margin="0,0,0,0">
+                    <Grid Margin="15">
+                        <TextBlock Text="التدفق المالي (6 أشهر)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
+                        <lvc:CartesianChart LegendTextPaint="{Binding LabelPaint}" Series="{Binding FinancialSeries}" Foreground="{DynamicResource Brush.Foreground}" FlowDirection="LeftToRight" XAxes="{Binding XAxesFinancial}" LegendPosition="Bottom" Margin="0,30,0,0"/>
                     </Grid>
                 </Border>
             </Grid>
-
-            <Border Grid.Row="2" Style="{DynamicResource CardBorderStyle}" Margin="0,0,0,20">
-                <Grid Margin="15">
-                    <TextBlock Text="ساعات الذروة (متوسط أسبوعي - ذكر/أنثى)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
-                    <lvc:CartesianChart Series="{Binding PeakHoursSeries}"  Foreground="{DynamicResource Brush.Foreground}"
-                    XAxes="{Binding XAxesPeak}" 
-                    YAxes="{Binding YAxesInteger}"
-                    LegendPosition="Right"
-                    TooltipPosition="Top" 
-                    FlowDirection="LeftToRight"
-                                        LegendTextPaint="{Binding LabelPaint}"
-                    Margin="0,30,0,0"/>
-                </Grid>
-            </Border>
-            <Border Grid.Row="3" Style="{DynamicResource CardBorderStyle}" Margin="0,0,0,20">
-                <Grid Margin="15">
-                    <TextBlock Text="إحصائية الحضور خلال أيام الأسبوع (ذكر/أنثى)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
-                    <lvc:CartesianChart Series="{Binding WeeklyDaysSeries}" 
-                                    XAxes="{Binding XAxesDays}" 
-                                    YAxes="{Binding YAxesInteger}" Foreground="{DynamicResource Brush.Foreground}"
-                                    LegendPosition="Right"
-                                    TooltipPosition="Top" 
-                                    FlowDirection="LeftToRight"
-                                        LegendTextPaint="{Binding LabelPaint}"
-                                    Margin="0,30,0,0"/>
-                </Grid>
-            </Border>
-            <Border Grid.Row="4" Style="{DynamicResource CardBorderStyle}">
-                <Grid Margin="15">
-                    <TextBlock Text="التدفق المالي (6 أشهر)" Foreground="{DynamicResource Brush.Foreground}" FontWeight="SemiBold" VerticalAlignment="Top"/>
-                    <lvc:CartesianChart LegendTextPaint="{Binding LabelPaint}" Series="{Binding FinancialSeries}" Foreground="{DynamicResource Brush.Foreground}" FlowDirection="LeftToRight" XAxes="{Binding XAxesFinancial}" LegendPosition="Bottom" Margin="0,30,0,0"/>
-                </Grid>
-            </Border>
         </Grid>
     </ScrollViewer>
 </UserControl>

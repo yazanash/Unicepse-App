@@ -23,7 +23,7 @@
                               Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="13"/>
-                    <TextBox Text="{Binding CreditValue, UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" Style="{StaticResource textBoxStyle}"/>
+                    <TextBox Text="{Binding CreditValue, UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" Style="{StaticResource Ui.TextBox}"/>
 
                 </StackPanel>
                 <StackPanel  Grid.Row="0" Grid.Column="1" Margin="5">
@@ -31,7 +31,7 @@
                                Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="13"/>
-                    <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                    <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="0"  Margin="5">
@@ -40,13 +40,13 @@
                                 Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 5"
                                 FontSize="13"/>
-                    <DatePicker
+                    <DatePicker Style="{StaticResource Ui.DatePicker}"
                                  SelectedDate="{Binding CreditDate, UpdateSourceTrigger=PropertyChanged}"
                                
                                 />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5 10">
-                    <Button Command="{Binding SubmitCommand}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.Row="4"   Content="حفظ"  HorizontalAlignment="Right">
+                    <Button Command="{Binding SubmitCommand}" Style="{StaticResource Ui.Button.PrimarySm}" Width="200" Grid.Column="0" Grid.Row="4"   Content="حفظ"  HorizontalAlignment="Right">
                     </Button>
                 </StackPanel>
 

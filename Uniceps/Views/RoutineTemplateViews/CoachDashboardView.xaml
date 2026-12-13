@@ -15,89 +15,71 @@
         <Converters:EnumDisplayNameConverter x:Key="EnumToText"/>
         <Converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
     </UserControl.Resources>
-    <Border Padding="5">
-        <Grid>
+
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0 0 0 20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="1"  Padding="5">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="250" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="auto" />
-                        </Grid.ColumnDefinitions>
-                        <Border CornerRadius="{DynamicResource Radius.Small}" Margin="10 5"  Grid.Row="0"  Grid.Column="0"  VerticalAlignment="Top">
-                            <cs:CustomTextBox Hint="ابحث هنا"  DataContext="{Binding SearchBox,UpdateSourceTrigger=PropertyChanged}"/>
-                        </Border>
-                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="5" Orientation="Horizontal"  VerticalAlignment="Center">
-                            <ComboBox Style="{DynamicResource ComboBoxStyle1}" 
-                               ItemsSource="{Binding RoutineLevels,UpdateSourceTrigger=PropertyChanged}"
-                               SelectedItem="{Binding SelectedLevel,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
-                               ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}"
-                                      Tag="المستوى :">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                        </StackPanel>
-                        <Button Content="أضافة برنامج" Command="{Binding AddRoutineCommand}" Grid.Column="3" Style="{StaticResource AddBtn}">
-                           
-                        </Button>
-                    </Grid>
-
-                    <Border Style="{DynamicResource StaticCardBorderStyle}" Grid.Row="2">
-                        <DataGrid Grid.Row="2" FlowDirection="RightToLeft" ItemsSource="{Binding RoutineList}"
-               CanUserReorderColumns="True"
-               x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-               CellStyle="{DynamicResource DataGridCellStyle1}" 
-               ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" IsReadOnly="True"
-               Width="auto"
-               Binding="{Binding Order}"
-               CanUserResize="False"/>
-                                <DataGridTemplateColumn Header="اسم البرنامج" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding Name}" FontSize="16"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-
-                                <DataGridTextColumn Header="المستوى" IsReadOnly="True"
- Binding="{Binding Level, Converter={StaticResource EnumToText}}"
-Width="auto"
-/>
-
-                                <DataGridTemplateColumn  Width="*" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" x:Name="menu">
-                                                <Button Command="{Binding OpenProfileCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <TextBlock Text="عرض البرنامج" FontSize="12"/>
-                                                </Button>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Border>
-                    <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="2" Title="لا يوجد برامج رياضية بعد" 
-                        Caption="اضغط على زر اضافة برنامج تجيز البرامج الرياضية للاعبين"/>
-                </Grid>
-            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="البرامج الرياضية" Style="{StaticResource Ui.Text.PageTitle}"/>
+                <TextBlock Text="برامج التدريب الجاهزة للاعبين" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+            </StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource Ui.Button.Primary}" Command="{Binding AddRoutineCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="أضافة برنامج" Margin="8 0 0 0"/>
+                </StackPanel>
+            </Button>
         </Grid>
-    </Border>
+
+        <Grid Grid.Row="1" Margin="0 0 0 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cs:CustomTextBox Hint="ابحث هنا" DataContext="{Binding SearchBox, UpdateSourceTrigger=PropertyChanged}"/>
+            <ComboBox Grid.Column="1" Style="{StaticResource Ui.Select}" Width="230" Margin="12 0 0 0" Tag="المستوى:"
+                      ItemsSource="{Binding RoutineLevels, UpdateSourceTrigger=PropertyChanged}"
+                      SelectedItem="{Binding SelectedLevel, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                      ItemsSource="{Binding RoutineList}" CanUserReorderColumns="True">
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick"
+                      Command="{Binding SelectedItem.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                      CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                </DataGrid.InputBindings>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Width="70" IsReadOnly="True" CanUserResize="False"
+                                        Binding="{Binding Order}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                    <DataGridTextColumn Header="اسم البرنامج" Width="2*" IsReadOnly="True"
+                                        Binding="{Binding Name}" ElementStyle="{StaticResource Ui.Cell.Strong}"/>
+                    <DataGridTextColumn Header="المستوى" Width="*" IsReadOnly="True"
+                                        Binding="{Binding Level, Converter={StaticResource EnumToText}}"
+                                        ElementStyle="{StaticResource Ui.Cell.Text}"/>
+                   
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Comp:CaptinUniForEmpty Visibility="{Binding HasData, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                    Title="لا يوجد برامج رياضية بعد"
+                                    Caption="اضغط على زر اضافة برنامج تجيز البرامج الرياضية للاعبين"/>
+        </Grid>
+    </Grid>
 </UserControl>

@@ -11,28 +11,23 @@
         Background="Transparent"
         FlowDirection="RightToLeft"
         mc:Ignorable="d" Width="500" Height="300">
-    <Border Margin="5" Background="{DynamicResource Brush.Card}" CornerRadius="{DynamicResource Radius.Medium}" Padding="10">
-        <StackPanel Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Stretch" Margin="10">
-            <Border FlowDirection="LeftToRight" Grid.Column="0" HorizontalAlignment="Center"
-                            Margin="0 0 0 5"
-                        Padding="5"
-                         BorderThickness="0" >
-
-                <Image Stretch="Uniform" Source="../Resources/Assets/logo.png" 
-                                    RenderOptions.BitmapScalingMode="HighQuality"
-                                                Height="100" Width="100"         RenderOptions.EdgeMode="Aliased"/>
-
-
+    <Border Margin="5" Padding="20"
+            Background="{DynamicResource Brush.Background}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
+            CornerRadius="{DynamicResource Radius.Large}">
+        <StackPanel VerticalAlignment="Center">
+            <Border FlowDirection="LeftToRight" HorizontalAlignment="Center" Margin="0 0 0 6">
+                <Image Stretch="Uniform" Source="../Resources/Assets/logo.png" Height="100" Width="100"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
             </Border>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="Uniceps" FontWeight="Bold"  VerticalAlignment="Center" FontSize="20" Foreground="{DynamicResource Brush.Foreground}"/>
-               
-            </StackPanel>
-            <StackPanel >
-                <TextBlock Text="{Binding Message,UpdateSourceTrigger=PropertyChanged}" TextAlignment="Left" Margin="0 0 10 0" VerticalAlignment="Center" FontSize="16" Foreground="{DynamicResource Brush.Foreground}"/>
-                <ProgressBar IsIndeterminate="{Binding IsLoading,UpdateSourceTrigger=PropertyChanged}" Margin="0 10" Value="{Binding Progress,UpdateSourceTrigger=PropertyChanged}" Height="5" Foreground="{DynamicResource Brush.Primary}" Background="#fff"/>
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}" HorizontalAlignment="Center" Text="Powered by Trioverse" FontWeight="Bold" FontSize="14" />
-            </StackPanel>
+            <TextBlock Text="Uniceps" Style="{StaticResource Ui.Text.Section}" FontSize="22" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.PageSubtitle}"
+                       HorizontalAlignment="Center" Margin="0 14 0 0"/>
+            <ProgressBar Style="{StaticResource Ui.ProgressBar.Loading}" Margin="0 12"
+                         IsIndeterminate="{Binding IsLoading, UpdateSourceTrigger=PropertyChanged}"
+                         Value="{Binding Progress, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Powered by Trioverse" Style="{StaticResource Ui.Text.Caption}" HorizontalAlignment="Center"/>
         </StackPanel>
     </Border>
 

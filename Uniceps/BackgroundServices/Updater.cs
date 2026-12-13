@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.Configuration;
+using System;
 using System.Configuration;
 using System.Diagnostics;
 using System.Net.Http;
@@ -23,6 +24,10 @@ namespace Uniceps.BackgroundServices
     public static class Updater
     {
         private const string UpdateUrl = "Release/app/1/latest/1";
+        private static readonly IConfigurationRoot _configuration = new ConfigurationBuilder()
+        .SetBasePath(AppContext.BaseDirectory)
+        .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+        .Build();
         public static async Task RunUpdater()
         {
             try
@@ -43,7 +48,7 @@ namespace Uniceps.BackgroundServices
         {
             try
             {
-                string? apiUrl = ConfigurationManager.AppSettings["ApiUrl"];
+                string? apiUrl = _configuration["HostSettings:BaseUrl"];
                 using var client = new HttpClient();
                 client.BaseAddress = new Uri(apiUrl!);
                 client.DefaultRequestHeaders.Add("User-Agent", "Uniceps-WPF-Client");
@@ -81,7 +86,7 @@ namespace Uniceps.BackgroundServices
         {
             try
             {
-                string? apiUrl = ConfigurationManager.AppSettings["ApiUrl"];
+                string? apiUrl = _configuration["HostSettings:BaseUrl"];
                 string trackingUrl =  $"{apiUrl}Release/download/{releaseId}";
 
                 Process.Start(new ProcessStartInfo

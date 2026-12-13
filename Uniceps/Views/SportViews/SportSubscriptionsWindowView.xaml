@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Uniceps.Views.SportViews"
+         xmlns:utils="clr-namespace:Uniceps.utlis.common"
         mc:Ignorable="d"
           xmlns:cs="clr-namespace:Uniceps.Components"
   xmlns:Comp="clr-namespace:Uniceps.utlis.Components"
@@ -18,162 +19,154 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="covNum"/>
         <converters:EnumDisplayNameConverter x:Key="EnumToText"/>
+        <converters:InitialConverter x:Key="Initial"/>
     </Window.Resources>
 
-    <Border  Grid.Row="1" Padding="10" Grid.Column="0" Grid.ColumnSpan="3" >
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Border>
-                <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Margin="5" VerticalAlignment="Center">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="الاشتراكات" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" DockPanel.Dock="Top"/>
+        <StackPanel Grid.Row="0" Margin="0 0 0 20">
+            <TextBlock Text="اشتراكات الرياضات" Style="{StaticResource Ui.Text.PageTitle}"/>
+            <TextBlock Text="الاشتراكات حسب الرياضة والمدرب والتاريخ" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+        </StackPanel>
 
-                    <ComboBox Style="{DynamicResource ComboBoxStyle1}" 
-ItemsSource="{Binding SportsList,UpdateSourceTrigger=PropertyChanged}"
-SelectedItem="{Binding SelectedSport,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
-ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}"
-       Tag=" الرياضة :" Grid.Column="1" Margin="5 0">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding SportName}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <ComboBox Style="{DynamicResource ComboBoxStyle1}" 
-ItemsSource="{Binding TrainersList,UpdateSourceTrigger=PropertyChanged}"
-SelectedItem="{Binding SelectedTrainer,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
-ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}"
-       Tag=" المدرب :" Grid.Column="2"  Margin="5 0">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding TrainerName}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <StackPanel Orientation="Horizontal" Grid.Column="3" >
-                        <TextBlock Text="التاريخ" VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource Brush.Foreground}"/>
-                        <DatePicker VerticalAlignment="Center" SelectedDate="{Binding Date,UpdateSourceTrigger=PropertyChanged}" Margin="10 0"/>
-                    </StackPanel>
-                    <Button Grid.Column="4"  Margin="10 0" Command="{Binding ClearFiltersCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource IconBtn}" HorizontalAlignment="Right">
+        <!-- الفلاتر -->
+        <Grid Grid.Row="1" Margin="0 0 0 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                        <StackPanel Orientation="Horizontal">
+            <ComboBox Grid.Column="0" Style="{StaticResource Ui.Select}" Margin="0 0 12 0"
+                      Tag="الرياضة:" utils:UiAssist.Placeholder="الكل"
+                      ItemsSource="{Binding SportsList, UpdateSourceTrigger=PropertyChanged}"
+                      SelectedItem="{Binding SelectedSport, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding SportName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox Grid.Column="1" Style="{StaticResource Ui.Select}" Margin="0 0 12 0"
+                      Tag="المدرب:" utils:UiAssist.Placeholder="الكل"
+                      ItemsSource="{Binding TrainersList, UpdateSourceTrigger=PropertyChanged}"
+                      SelectedItem="{Binding SelectedTrainer, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding TrainerName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
 
-                            <TextBlock Text="مسح الفلترة" />
-                            <Icon:PackIconMaterial Kind="FilterOff"
-Width="11"
-Height="11"
-Margin="8 0 0 1"
-VerticalAlignment="Center"/>
-                        </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0 0 12 0">
+                <TextBlock Text="التاريخ" Style="{StaticResource Ui.Text.Label}" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <DatePicker Style="{StaticResource Ui.DatePicker}" Width="180"
+                            SelectedDate="{Binding Date, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
 
-                    </Button>
-                </Grid>
-            </Border>
-            <Border Grid.Row="1" Style="{DynamicResource StaticCardBorderStyle}">
-
-
-                <Grid  Grid.Row="1">
-                    <custom:LoadingSpinner
-             IsLoading="{Binding IsLoading}"
-             Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                    <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
-
-                        <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                        <DataGrid   Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}" 
-                                    
-                                 FlowDirection="RightToLeft" ItemsSource="{Binding SubscriptionsList}" 
-                                 CanUserReorderColumns="True"
-                                 x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                 CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                     EnableRowVirtualization="True"
-    EnableColumnVirtualization="True"
-    VirtualizingPanel.IsVirtualizing="True"
-    VirtualizingPanel.VirtualizationMode="Recycling"
-                                 ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" IsReadOnly="True"
-          Binding="{Binding Order}"
-         Width="auto"
-         />
-                                <DataGridTemplateColumn Header="اسم اللاعب" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding PlayerName}" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding PlayerPhone,UpdateSourceTrigger=PropertyChanged}"
-               Foreground="#888" FontSize="13" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="الرياضة" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding SportName}" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding Trainer}"
-                                                               Foreground="#888" FontSize="13" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-
-                                <DataGridTemplateColumn Header="تاريخ الاشتراك" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding RollDate}" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="تاريخ انتهاء الاشتراك" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding EndDate}" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-
-
-                                <DataGridTemplateColumn Header="السعر" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Vertical">
-                                                <TextBlock Margin="10 0 0 0"  FontSize="15"  Text="{Binding PriceAfterOffer,Converter={StaticResource covNum}}" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding RestValue,Converter={StaticResource covNum}}"
-                                                               Foreground="#888" FontSize="13" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-
-                                <DataGridTextColumn Header="الايام المتبقية" IsReadOnly="True"
-                                         Binding="{Binding RestDays}"
-                                        Width="auto"
-                                        />
-
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Grid>
-                </Grid>
-            </Border>
-            <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="1" Title="لا يوجد اشتراكات" 
-                                        Caption="لا يوجد اشتراكات مطابقة للبحث"/>
+            <Button Grid.Column="3" Style="{StaticResource Ui.Button.Ghost}" Command="{Binding ClearFiltersCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="FilterOff" Width="12" Height="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="مسح الفلترة" Margin="8 0 0 0"/>
+                </StackPanel>
+            </Button>
         </Grid>
-    </Border>
+
+        <!-- الجدول -->
+        <Grid Grid.Row="2">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
+
+                <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                          ItemsSource="{Binding SubscriptionsList}" CanUserReorderColumns="True"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Width="Auto" IsReadOnly="True" Binding="{Binding Order}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+
+                        <DataGridTemplateColumn Header="اللاعب" Width="1.4*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Style="{StaticResource Ui.Avatar}">
+                                            <TextBlock Text="{Binding PlayerName, Converter={StaticResource Initial}}"
+                                                       Style="{StaticResource Ui.Text.Accent}" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Margin="12 0 0 0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding PlayerName}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding PlayerPhone, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Caption}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="الرياضة والمدرب" Width="1.3*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding SportName}" FontSize="14"/>
+                                        <TextBlock Text="{Binding Trainer}" Style="{StaticResource Ui.Text.Caption}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="تاريخ الاشتراك" Width="*" IsReadOnly="True" Binding="{Binding RollDate}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="تاريخ الانتهاء" Width="*" IsReadOnly="True" Binding="{Binding EndDate}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+
+                        <DataGridTemplateColumn Header="السعر" Width="*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding PriceAfterOffer, Converter={StaticResource covNum}}" FontSize="14" FontWeight="SemiBold"/>
+                                        <TextBlock FontSize="12">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource Ui.Text.Warning}">
+                                                    <Setter Property="Text" Value="{Binding RestValue, Converter={StaticResource covNum}, StringFormat='متبقي {0}'}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding RestValue}" Value="0">
+                                                            <Setter Property="Text" Value="مدفوع بالكامل"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Success}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="الأيام المتبقية" Width="*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center">
+                                        <Run Text="{Binding RestDays, Mode=OneWay}"/><Run Text=" يوم"/>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <Comp:CaptinUniForEmpty Visibility="{Binding HasData, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                    Title="لا يوجد اشتراكات" Caption="لا يوجد اشتراكات مطابقة للبحث"/>
+        </Grid>
+    </Grid>
 </Window>

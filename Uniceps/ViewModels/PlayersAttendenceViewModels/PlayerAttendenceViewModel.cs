@@ -1,54 +1,82 @@
-﻿using Uniceps.Commands.PlayerAttendenceCommands;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Uniceps.Stores;
-using Uniceps.ViewModels;
+using Uniceps.Commands;
 using Uniceps.Core.Models.DailyActivity;
 using Uniceps.navigation.Extensions;
+using Uniceps.Stores;
 
 namespace Uniceps.ViewModels.PlayersAttendenceViewModels
 {
     public class PlayerAttendenceViewModel : ListingViewModelBase,IQueryAttributable
     {
-        private readonly ObservableCollection<PlayerAttendenceListItemViewModel> _playerAttendenceListItemViewModels;
+        private readonly ObservableCollection<PlayerAttendenceListItemViewModel> _playerAttendenceListItemViewModels = new();
         private readonly PlayersAttendenceStore _playersAttendenceStore;
+
         public IEnumerable<PlayerAttendenceListItemViewModel> PlayerAttendence => _playerAttendenceListItemViewModels;
         public int PlayerId;
-        public PlayerAttendenceViewModel(PlayersAttendenceStore playersAttendenceStore)
-        {  
-            _playersAttendenceStore = playersAttendenceStore;
-            _playerAttendenceListItemViewModels = new ObservableCollection<PlayerAttendenceListItemViewModel>();
-            _playersAttendenceStore.PlayerLoggingLoaded += _playersAttendenceStore_Loaded;
-            LoadDailyReport = new GetPlayerLoggingCommand(_playersAttendenceStore);
-           
-        }
         public ICommand LoadDailyReport { get; }
-        private void _playersAttendenceStore_Loaded()
-        {
-            _playerAttendenceListItemViewModels.Clear();
 
-            foreach (DailyPlayerReport dailyPlayerReport in _playersAttendenceStore.PlayersAttendence.OrderByDescending(x => x.Date).ThenByDescending(x => x.loginTime))
-            {
-                AddDailyPlayerLog(dailyPlayerReport);
-            }
-        }
-        private void AddDailyPlayerLog(DailyPlayerReport dailyPlayerReport)
+        public PlayerAttendenceViewModel(PlayersAttendenceStore playersAttendenceStore)
         {
-            PlayerAttendenceListItemViewModel itemViewModel =
-             new PlayerAttendenceListItemViewModel(dailyPlayerReport, _playersAttendenceStore);
-            _playerAttendenceListItemViewModels.Add(itemViewModel);
-            itemViewModel.IdSort = _playerAttendenceListItemViewModels.Count();
+            _playersAttendenceStore = playersAttendenceStore;
+            LoadDailyReport = new AsyncRelayCommand(LoadAsync);
+
+            _playersAttendenceStore.LoggedIn += OnLogChanged;
+            _playersAttendenceStore.LoggedOut += OnLogChanged;
+            _playersAttendenceStore.KeyChanged += OnLogChanged;
         }
+
+        private async Task LoadAsync()
+        {
+            if (PlayerId <= 0) return;
+
+            int requested = PlayerId;
+            var logs = await _playersAttendenceStore.GetPlayerHistoryAsync(requested);
+            if (requested != PlayerId) return;       
+
+            _playerAttendenceListItemViewModels.Clear();
+            foreach (var log in logs.OrderByDescending(x => x.Date).ThenByDescending(x => x.loginTime))
+                AddDailyPlayerLog(log);
+        }
+
+        private void OnLogChanged(DailyPlayerReport report)
+        {
+            if (report.PlayerId != PlayerId) return;
+
+            var existing = _playerAttendenceListItemViewModels.FirstOrDefault(x => x.dailyPlayerReport?.Id == report.Id);
+            if (existing != null)
+            {
+                existing.Update(report);
+                return;
+            }
+
+            var item = new PlayerAttendenceListItemViewModel(report);
+            _playerAttendenceListItemViewModels.Insert(0, item);
+            RenumberList();
+        }
+
+        private void AddDailyPlayerLog(DailyPlayerReport report)
+        {
+            var item = new PlayerAttendenceListItemViewModel(report);
+            _playerAttendenceListItemViewModels.Add(item);
+            item.IdSort = _playerAttendenceListItemViewModels.Count;
+        }
+
+        private void RenumberList()
+        {
+            int n = 1;
+            foreach (var item in _playerAttendenceListItemViewModels)
+                item.IdSort = n++;
+        }
+
         public override void Dispose()
         {
-
-            _playersAttendenceStore.PlayerLoggingLoaded -= _playersAttendenceStore_Loaded;
-
+            _playersAttendenceStore.LoggedIn -= OnLogChanged;
+            _playersAttendenceStore.LoggedOut -= OnLogChanged;
+            _playersAttendenceStore.KeyChanged -= OnLogChanged;
             base.Dispose();
         }
 
@@ -57,7 +85,7 @@ namespace Uniceps.ViewModels.PlayersAttendenceViewModels
             if (query.TryGetValue<int>("PlayerId", out var playerId))
             {
                 PlayerId = playerId;
-                LoadDailyReport.Execute(PlayerId);
+                LoadDailyReport.Execute(null);
             }
         }
     }

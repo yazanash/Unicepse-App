@@ -11,69 +11,53 @@
     <UserControl.Resources>
         <converters:NumberFormatConverter x:Key="convertNum"/>
     </UserControl.Resources>
-    <Border  Style="{DynamicResource StaticCardBorderStyle}"  Width="220">
-        <!--<Border.Effect>
-            <DropShadowEffect BlurRadius="5" ShadowDepth="0.5"/>
-        </Border.Effect>-->
 
-        <StackPanel Orientation="Vertical" >
-            <Button HorizontalAlignment="Left" Command="{Binding EditCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource EditBtn}">
+    <Border Style="{StaticResource Ui.Card}" Width="300" Padding="20">
+        <StackPanel>
+            <Border Width="88" Height="88" CornerRadius="44" Background="{DynamicResource Brush.Tile}" HorizontalAlignment="Center">
+                <icon:PackIconMaterial Kind="Account" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Brush.AccentText}"/>
+            </Border>
+            <TextBlock Text="{Binding FullName}" Style="{StaticResource Ui.Text.Section}" FontSize="22"
+                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0 14 0 16"/>
 
+            <Button Style="{StaticResource Ui.Button.Outline}" Command="{Binding EditCommand}" Margin="0 0 0 16">
                 <StackPanel Orientation="Horizontal">
-
-                    <TextBlock Text="تعديل"  VerticalAlignment="Center"/>
-                    <icon:PackIconMaterial Kind="Pen"
-                                       Width="11"
-                                       Height="11"
-                                       Margin="8 0 0 0"
-                                       VerticalAlignment="Center"/>
+                    <icon:PackIconMaterial Kind="Pen" Width="12" Height="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="تعديل" Margin="8 0 0 0"/>
                 </StackPanel>
-
             </Button>
 
-            <Border Width="60" Background="{DynamicResource Brush.Primary}" CornerRadius="50" Height="60" Margin="5" HorizontalAlignment="Center">
-                <icon:PackIconMaterial Width="40" Height="40" Foreground="{DynamicResource Brush.OnPrimary}" Kind="Account" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            <Border Style="{StaticResource Ui.Row}" BorderThickness="0 1 0 1">
+                <Grid>
+                    <TextBlock Text="رقم الهاتف" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding Phone}" Style="{StaticResource Ui.Text.Body}" HorizontalAlignment="Right"/>
+                </Grid>
             </Border>
-            <TextBlock  Text="{Binding FullName}" Foreground="{DynamicResource Brush.Foreground}" FontSize="15" TextWrapping="Wrap" Margin="5" HorizontalAlignment="Center" />
-            <StackPanel>
-                <Border  Style="{DynamicResource CardBorderStyle}" Margin="5" Padding="10 0">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock Text="رقم الهاتف" FontSize="12" Foreground="{DynamicResource Brush.Primary}"/>
-                        <TextBlock Text="{Binding Phone}"  FontSize="13" Foreground="{DynamicResource Brush.Foreground}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{DynamicResource CardBorderStyle}" Margin="5" Padding="10 0">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock Text="الجنس" FontSize="14" Foreground="{DynamicResource Brush.Primary}"/>
-                        <TextBlock Text="{Binding Gendertext}" FontSize="14" Foreground="{DynamicResource Brush.Foreground}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{DynamicResource CardBorderStyle}" Margin="5" Padding="10 0">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock Text="سنة الميلاد" FontSize="14" Foreground="{DynamicResource Brush.Primary}"/>
-                        <TextBlock Text="{Binding BirthDate}" FontSize="14" Foreground="{DynamicResource Brush.Foreground}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{DynamicResource CardBorderStyle}" Margin="5" Padding="10 0">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock Text="تاريخ الاشتراك" FontSize="14" Foreground="{DynamicResource Brush.Primary}"/>
-                        <TextBlock Text="{Binding SubscribeDate}" FontSize="14" Foreground="{DynamicResource Brush.Foreground}"/>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-            <Button HorizontalAlignment="Center"  Command="{Binding DeleteCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource DeleteBtn}">
+            <Border Style="{StaticResource Ui.Row}">
+                <Grid>
+                    <TextBlock Text="الجنس" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding Gendertext}" Style="{StaticResource Ui.Text.Body}" HorizontalAlignment="Right"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Ui.Row}">
+                <Grid>
+                    <TextBlock Text="سنة الميلاد" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding BirthDate}" Style="{StaticResource Ui.Text.Body}" HorizontalAlignment="Right"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Ui.Row}">
+                <Grid>
+                    <TextBlock Text="تاريخ الاشتراك" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding SubscribeDate}" Style="{StaticResource Ui.Text.Body}" HorizontalAlignment="Right"/>
+                </Grid>
+            </Border>
 
+            <Button Style="{StaticResource Ui.Button.Danger}" Command="{Binding DeleteCommand}" Margin="0 20 0 0">
                 <StackPanel Orientation="Horizontal">
-
-                    <TextBlock Text="حذف الحساب"  VerticalAlignment="Center"/>
-                    <icon:PackIconMaterial Kind="TrashCan"
-                                       Width="11"
-                                       Height="11"
-                                       Margin="8 0 0 0"
-                                           Foreground="#fff"
-                                       VerticalAlignment="Center"/>
+                    <icon:PackIconMaterial Kind="TrashCan" Width="13" Height="13" VerticalAlignment="Center"/>
+                    <TextBlock Text="حذف الحساب" Margin="8 0 0 0"/>
                 </StackPanel>
-
             </Button>
         </StackPanel>
     </Border>

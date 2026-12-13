@@ -18,149 +18,150 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="convertNum"/>
     </UserControl.Resources>
-    <Border  Padding="5">
-        <Grid >
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان + التاريخ -->
+        <Grid Grid.Row="0" Margin="0 0 0 20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-
-            <Grid Grid.Column="0" Grid.RowSpan="2" >
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Border Margin="5"  Grid.Row="1"  Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Top">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <!--<ColumnDefinition Width="300"/>-->
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Orientation="Horizontal" >
-                            <TextBlock Text="التاريخ" VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource Brush.Foreground}"/>
-                            <DatePicker IsEnabled="{Binding HasPermission,Converter={StaticResource BoolToVis}}" VerticalAlignment="Center" SelectedDate="{Binding SelectedDate,UpdateSourceTrigger=PropertyChanged}" Margin="10 0"/>
-                        </StackPanel>
-                        
-
-                       
-                    </Grid>
-                </Border>
-                <Border Style="{DynamicResource CardBorderStyle}" Grid.ColumnSpan="3" Grid.Row="3" Margin="5" >
-                    
-                    <DockPanel>
-
-                        <Grid >
-                            <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                            <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="13*"/>
-                                    <ColumnDefinition Width="20*"/>
-                                    <ColumnDefinition Width="7*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                                <DataGrid  SelectedItem="{Binding SelectedDailyPlayerReport,UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding PlayerAttendence,UpdateSourceTrigger=PropertyChanged}" x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3" Margin="0,16,0,-6">
-
-                                    <DataGrid.Columns>
-                                        <DataGridTemplateColumn  Width="auto" IsReadOnly="True">
-                                            <DataGridTemplateColumn.HeaderTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Icon:PackIconMaterial Kind="Key" Style="{StaticResource GridBtnIcon}"/>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </DataGridTemplateColumn.HeaderTemplate>
-                                            <DataGridTemplateColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Visibility="{Binding IsTakenKey,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource BoolToVis}}"  ToolTip="رقم المفتاح" Text="{Binding Key,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </DataGridTemplateColumn.CellTemplate>
-                                        </DataGridTemplateColumn>
-                                        
-                                        
-                                        <DataGridTemplateColumn Header="الاسم" Width="1.2*" IsReadOnly="True">
-                                            <DataGridTemplateColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Border Width="10" Height="10" Margin="0 0 0 0" Background="{Binding IsLoggedBrush,UpdateSourceTrigger=PropertyChanged}" CornerRadius="50">
-                                                        </Border>
-                                                        <TextBlock Margin="10 0 0 0" Text="{Binding PlayerName,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </DataGridTemplateColumn.CellTemplate>
-                                        </DataGridTemplateColumn>
-
-                                
-
-                                        <DataGridTextColumn Header="اسم الاشتراك" IsReadOnly="True"
-                                     Binding="{Binding SportName,UpdateSourceTrigger=PropertyChanged}"
-                                    Width="*"
-                                    />
-                                        <DataGridTextColumn Header="كود الدخول" IsReadOnly="True"
- Binding="{Binding Code,UpdateSourceTrigger=PropertyChanged}"
-Width="*"
-/>
-                                        <DataGridTextColumn Header="التاريخ" IsReadOnly="True"
-                                     Binding="{Binding Date,UpdateSourceTrigger=PropertyChanged}"
-                                    Width="*"
-                                    />
-                                        <DataGridTextColumn Header="وقت الدخول" IsReadOnly="True"
-                                     Binding="{Binding loginTime,UpdateSourceTrigger=PropertyChanged}"
-                                    Width="auto"
-                                    />
-                                        <DataGridTextColumn Header="وقت الخروج" IsReadOnly="True"
-                                     Binding="{Binding logoutTime,UpdateSourceTrigger=PropertyChanged}"
-                                    Width="*"
-                                    />
-                                        <DataGridTemplateColumn Header="عمليات" Width="auto" IsReadOnly="True">
-                                            <DataGridTemplateColumn.CellTemplate>
-                                                <DataTemplate>
-
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <Button ToolTip="تسجيل خروج اللاعب" Visibility="{Binding IsLogged,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource BoolToVis}}" Command="{Binding LogoutCommand}" Style="{StaticResource GridremoveBtn}">
-                                                            <Icon:PackIconMaterial Kind="LogoutVariant"  Style="{StaticResource GridBtnIcon}"/>
-                                                        </Button>
-                                                        <Button ToolTip="عرض الصفحة الشخصية" Command="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-CommandParameter="{Binding}"  Style="{StaticResource GridremoveBtn}">
-                                                            <Icon:PackIconMaterial Kind="Account"  Style="{StaticResource GridBtnIcon}"/>
-                                                        </Button>
-                                                        <Button ToolTip="اضافة مفتاح" Visibility="{Binding IsLogged,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource BoolToVis}}" Command="{Binding AddKeyCommand}" Style="{StaticResource GridremoveBtn}">
-                                                            <Icon:PackIconMaterial Kind="KeyPlus"  Style="{StaticResource GridBtnIcon}"/>
-                                                        </Button>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </DataGridTemplateColumn.CellTemplate>
-                                        </DataGridTemplateColumn>
-                                    </DataGrid.Columns>
-                                </DataGrid>
-                            </Grid>
-                        </Grid>
-                    </DockPanel>
-
-                </Border>
-
-
-            </Grid>
-
-            <!--<Viewbox Margin="5 0" VerticalAlignment="Top" Stretch="Uniform" Grid.Row="0" Grid.Column="1" >
-                <Calendar x:Name="calender" Background="{DynamicResource Brush.Card}" Foreground="{DynamicResource Brush.Foreground}" LostFocus="Calendar_LostFocus" SelectedDate="{Binding SelectedDate,UpdateSourceTrigger=PropertyChanged}" CalendarButtonStyle="{DynamicResource CalendarCalendarButtonStyle1}" CalendarDayButtonStyle="{DynamicResource CalendarCalendarDayButtonStyle1}" CalendarItemStyle="{DynamicResource CalendarCalendarItemStyle1}" Style="{DynamicResource CalendarStyle1}" />
-            </Viewbox>-->
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="الحضور اليومي" Style="{StaticResource Ui.Text.PageTitle}"/>
+                <TextBlock Text="من داخل النادي الآن ومن خرج اليوم" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="التاريخ" Style="{StaticResource Ui.Text.Label}" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <!-- كان IsEnabled مربوط بـ BoolToVis (يرجّع Visibility مو bool). صلّحتو -->
+                <DatePicker Style="{StaticResource Ui.DatePicker}" Width="190"
+                            IsEnabled="{Binding HasPermission}"
+                            SelectedDate="{Binding SelectedDate, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
         </Grid>
-    </Border>
+
+        <!-- الجدول -->
+        <Grid Grid.Row="1">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
+
+                <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                          SelectedItem="{Binding SelectedDailyPlayerReport, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                          ItemsSource="{Binding PlayerAttendence, UpdateSourceTrigger=PropertyChanged}"
+                          CanUserReorderColumns="True"
+                          Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <DataGrid.Columns>
+
+                        <!-- رقم المفتاح -->
+                        <DataGridTemplateColumn Header="رقم المفتاح" Width="110" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Visibility="{Binding IsTakenKey, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}"
+                                            Background="{DynamicResource Brush.Tile}" CornerRadius="{DynamicResource Radius.Small}"
+                                            Padding="10 4" HorizontalAlignment="Left" ToolTip="رقم المفتاح">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}" FontWeight="SemiBold"/>
+                                            <Icon:PackIconMaterial Kind="Key" Width="12" Height="12" Margin="6 0 0 0"
+                                                                   VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource Brush.AccentText}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- اللاعب: نقطة حالة + اسم -->
+                        <DataGridTemplateColumn Header="اللاعب" Width="1.2*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="9" Height="9" VerticalAlignment="Center"
+                                                 Fill="{Binding IsLoggedBrush, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <TextBlock Margin="10 0 0 0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="الاشتراك" Width="*" IsReadOnly="True"
+                                            Binding="{Binding SportName, UpdateSourceTrigger=PropertyChanged}"
+                                            ElementStyle="{StaticResource Ui.Cell.Text}"/>
+
+                        <DataGridTemplateColumn Header="كود الدخول" Width="*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" FontSize="13"
+                                               Foreground="{DynamicResource Brush.ForegroundSecondary}" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="وقت الدخول" Width="*" IsReadOnly="True"
+                                            Binding="{Binding loginTime, UpdateSourceTrigger=PropertyChanged}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+
+                        <!-- الحالة: لسا بالنادي = حبّة خضراء، وإلا وقت الخروج -->
+                        <DataGridTemplateColumn Header="الحالة" Width="1.2*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Border Style="{StaticResource Ui.Badge.Success}"
+                                                Visibility="{Binding IsLogged, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource Brush.Success}"/>
+                                                <TextBlock Text="لم يسجل خروج بعد" Margin="6 0 0 0" FontSize="12" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Brush.Success}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Ui.Cell.Muted}"
+                                                   Visibility="{Binding IsLogged, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                                   Text="{Binding logoutTime, UpdateSourceTrigger=PropertyChanged, StringFormat='خرج {0}'}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- العمليات -->
+                        <DataGridTemplateColumn Header="" Width="1.2*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button ToolTip="تسجيل خروج اللاعب" Style="{StaticResource Ui.Button.PrimarySm}"
+                                                Command="{Binding DataContext.LogoutCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding }"
+                                                Visibility="{Binding IsLogged, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Icon:PackIconMaterial Kind="LogoutVariant" Style="{StaticResource Ui.Grid.Icon}"/>
+                                                <TextBlock Text="تسجيل خروج" Margin="8 0 0 0"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button ToolTip="إضافة مفتاح" Style="{StaticResource Ui.Button.Icon}" Margin="8 0 0 0"
+                                                Command="{Binding DataContext.AddKeyCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding }"  Visibility="{Binding IsLogged, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                                            <Icon:PackIconMaterial Kind="KeyPlus" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button ToolTip="عرض الصفحة الشخصية" Style="{StaticResource Ui.Button.Icon}" Margin="8 0 0 0"
+                                                Command="{Binding DataContext.OpenProfileCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}">
+                                            <Icon:PackIconMaterial Kind="Account" Width="14" Height="14"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
 </UserControl>

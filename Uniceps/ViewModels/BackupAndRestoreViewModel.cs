@@ -77,9 +77,9 @@ namespace Uniceps.ViewModels
             OnPropertyChanged(nameof(ProgressMessage));
         }
 
-        private void _dataExportStore_ProgressChanged(int obj)
+        private void _dataExportStore_ProgressChanged((int Percent, string Message) p)
         {
-            Progress = obj;
+            Progress = p.Percent;
             OnPropertyChanged(nameof(Progress));
         }
 

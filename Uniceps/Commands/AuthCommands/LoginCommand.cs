@@ -14,7 +14,7 @@ namespace Uniceps.Commands.AuthCommands
 {
     public class LoginCommand : AsyncCommandBase
     {
-        private readonly AuthenticationStore? _authenticationStore;
+        private readonly AuthenticationStore _authenticationStore;
         private readonly LoginViewModel _loginViewModel;
         public LoginCommand( AuthenticationStore authenticationStore, LoginViewModel loginViewModel)
         {
@@ -27,7 +27,7 @@ namespace Uniceps.Commands.AuthCommands
             {
                 if (string.IsNullOrEmpty(_loginViewModel.UserName) || string.IsNullOrEmpty(_loginViewModel.Password))
                     MessageBox.Show("يرجى ادخال اسم المستخدم وكلمة المرور");
-                await _authenticationStore!.Login(_loginViewModel!.UserName!, _loginViewModel.Password!);
+                await _authenticationStore.Login(_loginViewModel!.UserName!, _loginViewModel.Password!);
                 if (_authenticationStore.CurrentAccount != null)
                 {
                     _loginViewModel!.OnLoginAction();

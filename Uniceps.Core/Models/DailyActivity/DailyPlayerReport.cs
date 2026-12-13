@@ -8,9 +8,19 @@ using Uniceps.Core.Common;
 
 namespace Uniceps.Core.Models.DailyActivity
 {
+    public enum AttendanceAction { LoggedIn, LoggedOut }
+
+    public sealed record AttendanceResult(AttendanceAction Action, DailyPlayerReport Report);
+
+    public readonly record struct AttendanceTarget(string? Code = null, int? PlayerId = null, int? SubscriptionId = null, int? LogId = null)
+    {
+        public static AttendanceTarget ByCode(string code) => new(Code: code);
+        public static AttendanceTarget ByPlayer(int playerId) => new(PlayerId: playerId);
+        public static AttendanceTarget BySubscription(int subscriptionId) => new(SubscriptionId: subscriptionId);
+        public static AttendanceTarget ByLog(int logId) => new(LogId: logId);
+    }
     public class DailyPlayerReport : DomainObject
     {
-
         public DateTime Date { get; set; }
         public DateTime loginTime { get; set; }
         public DateTime logoutTime { get; set; }
@@ -41,6 +51,55 @@ namespace Uniceps.Core.Models.DailyActivity
             KeyNumber = dailyPlayerReport.KeyNumber;
             IsTakenKey = dailyPlayerReport.IsTakenKey;
             IsLogged = dailyPlayerReport.IsLogged;
+        }
+        public static DailyPlayerReport Open(Subscription.Subscription sub, DateTime now) => new()
+        {
+            Date = now,
+            loginTime = now,
+            logoutTime = now,
+            IsLogged = true,
+            PlayerId = sub.PlayerId,
+            PlayerSyncId = sub.PlayerSyncId,
+            SubscriptionId = sub.Id,
+            SubscriptionSyncId = sub.SyncId,
+            PlayerName = sub.Player?.FullName ?? "",
+            SportName = sub.SportName ?? "",
+            Code = sub.Code ?? "",
+            DataStatus = DataStatus.ToCreate,
+        };
+
+        public void Close(DateTime now)
+        {
+            IsLogged = false;
+            logoutTime = now;
+            Touch();
+        }
+
+        public void AssignKey(int number)
+        {
+            if (number <= 0) throw new ArgumentOutOfRangeException(nameof(number));
+            KeyNumber = number;
+            IsTakenKey = true;
+            Touch();
+        }
+
+        public void ReturnKey()   
+        {
+            IsTakenKey = false;
+            Touch();
+        }
+
+        public void CancelKey() 
+        {
+            KeyNumber = 0;
+            IsTakenKey = false;
+            Touch();
+        }
+
+        private void Touch()
+        {
+            if (DataStatus != DataStatus.ToCreate)
+                DataStatus = DataStatus.ToUpdate;
         }
     }
 }

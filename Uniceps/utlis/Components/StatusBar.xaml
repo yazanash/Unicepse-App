@@ -8,49 +8,48 @@
           FlowDirection="RightToLeft"   mc:Ignorable="d" >
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="boolToVis"/>
+        <!-- فاصل عمودي رفيع بدل Separator القديم -->
+        <Style x:Key="BarDivider" TargetType="Border">
+            <Setter Property="Width" Value="1"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="Margin" Value="14 0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Border}"/>
+        </Style>
     </UserControl.Resources>
-    <Border Style="{DynamicResource StaticCardBorderStyle}" Padding="10 0" >
-    <Grid >
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
 
-            </Grid.ColumnDefinitions>
-            <StackPanel Margin="5 0" Orientation="Horizontal" Grid.Column="0">
-                <TextBlock Text="اسم المستخدم : " FontSize="12" Margin="0 0 5 0" Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding UserName,UpdateSourceTrigger=PropertyChanged}" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            </StackPanel>
-            <StackPanel Margin="5 0" Orientation="Horizontal" Grid.Column="1">
-                <TextBlock Text="مالك الحساب : " FontSize="12" Margin="0 0 5 0" Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding OwnerName,UpdateSourceTrigger=PropertyChanged}" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            </StackPanel>
+    <Border Background="{DynamicResource Brush.Card}" BorderBrush="{DynamicResource Brush.Border}"
+            BorderThickness="0 1 0 0" Padding="16 8">
+        <StackPanel Orientation="Horizontal">
 
-            <StackPanel Margin="5 0" Orientation="Horizontal" Grid.Column="2">
-                <TextBlock Text="الوظيفة : " FontSize="12" Foreground="{DynamicResource Brush.Foreground}" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding Position,UpdateSourceTrigger=PropertyChanged}" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            </StackPanel>
+            <TextBlock Text="اسم المستخدم:" Style="{StaticResource Ui.Text.Caption}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Body}"
+                       FontSize="12" Margin="6 0 0 0" VerticalAlignment="Center"/>
+            <Border Style="{StaticResource BarDivider}"/>
 
+            <TextBlock Text="مالك الحساب:" Style="{StaticResource Ui.Text.Caption}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding OwnerName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Body}"
+                       FontSize="12" Margin="6 0 0 0" VerticalAlignment="Center"/>
+            <Border Style="{StaticResource BarDivider}"/>
 
-            <StackPanel Orientation="Horizontal" Margin="5 0" Grid.Column="3">
-                <Border Background="{Binding Connection,UpdateSourceTrigger=PropertyChanged}" Width="7" VerticalAlignment="Center" Height="7" Margin="0 0 5 0" CornerRadius="50"/>
-                <TextBlock Text="{Binding BackMessage,UpdateSourceTrigger=PropertyChanged}" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Foreground="{DynamicResource Brush.Foreground}" />
-            </StackPanel>
-            <StackPanel Visibility="{Binding SyncState ,Converter={StaticResource boolToVis}}" Orientation="Horizontal" Margin="5 0" Grid.Column="4">
-                <TextBlock Text="{Binding SyncMessage, UpdateSourceTrigger=PropertyChanged}" Foreground="{DynamicResource Brush.Foreground}" FontSize="12" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                <ProgressBar IsIndeterminate="{Binding SyncState}" Height="3" Width="100" Foreground="{DynamicResource Brush.Primary}" Background="#fff"/>
-            </StackPanel>
+            <TextBlock Text="الوظيفة:" Style="{StaticResource Ui.Text.Caption}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Body}"
+                       FontSize="12" Margin="6 0 0 0" VerticalAlignment="Center"/>
+            <Border Style="{StaticResource BarDivider}"/>
 
-        </Grid>
+            <!-- حالة الاتصال: لون النقطة من الـ VM -->
+            <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{Binding Connection, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="{Binding BackMessage, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Body}"
+                       FontSize="12" Margin="6 0 0 0" VerticalAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal"
+                        Visibility="{Binding SyncState, Converter={StaticResource boolToVis}}">
+                <Border Style="{StaticResource BarDivider}"/>
+                <TextBlock Text="{Binding SyncMessage, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Body}"
+                           FontSize="12" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ProgressBar Style="{StaticResource Ui.ProgressBar.Loading}" Width="100" Height="3" VerticalAlignment="Center"
+                             IsIndeterminate="{Binding SyncState}"/>
+            </StackPanel>
+        </StackPanel>
     </Border>
 </UserControl>
