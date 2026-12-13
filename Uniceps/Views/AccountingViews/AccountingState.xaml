@@ -20,103 +20,100 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="convertNum"/>
     </UserControl.Resources>
-    <Border>
-        <Grid Grid.Column="0" Margin="5 0" Grid.RowSpan="2" >
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Border Grid.Column="0"  Grid.ColumnSpan="3" Grid.Row="0" >
-                <StackPanel Orientation="Horizontal" Margin="10">
-                        <TextBlock Text="التاريخ" Foreground="{DynamicResource Brush.Foreground}" Margin="0 0 20 0" FontSize="16" VerticalAlignment="Center" DockPanel.Dock="Top"/>
-                        <DatePicker 
-                                    SelectedDate="{Binding Date, UpdateSourceTrigger=PropertyChanged}"
-                                   />
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                    </StackPanel>
-            </Border>
-            <TabControl  Style="{DynamicResource ModernTabControlStyle}" Grid.ColumnSpan="3" Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" FlowDirection="RightToLeft">
+        <!-- العنوان + التاريخ -->
+        <Grid Grid.Row="0" Margin="0 0 0 20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                <!-- تبويب الاشتراكات -->
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel >
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="الحركة اليومية" Style="{StaticResource Ui.Text.PageTitle}"/>
+                <TextBlock Text="ملخص الإيرادات والمصاريف لليوم المحدد" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+            </StackPanel>
 
-                            <StackPanel Orientation="Horizontal">
-                                <Icon:PackIconMaterial Kind="AccountGroup"  Foreground="{DynamicResource Brush.Primary}"  Width="25" Height="25" />
-                                <TextBlock 
-Text="الاشتراكات" FontWeight="Heavy" FontSize="16" HorizontalAlignment="Center"  Margin="5 0"/>
-                            </StackPanel>
-                          
-                                <TextBlock 
-       TextAlignment="Center" Text="{Binding SubscriptionsCard,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" FontWeight="DemiBold" FontSize="20" />
-                               
-                        </StackPanel>
-                    </TabItem.Header>
-                    <views:SubscriptionsCardView DataContext="{Binding SubscriptionsViewModel}" />
-                </TabItem>
-
-                <!-- تبويب المدفوعات -->
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel >
-
-                            <StackPanel Orientation="Horizontal">
-                                <Icon:PackIconMaterial Kind="CashRefund"   Foreground="{DynamicResource Brush.Primary}" Width="25" Height="25" VerticalAlignment="Center" />
-                                <TextBlock 
-Text="المدفوعات" Margin="5 0"
- FontWeight="Heavy" FontSize="16"/>
-                            </StackPanel>
-
-                            <TextBlock Margin="0 0 0 10"
-TextAlignment="Center" Text="{Binding CreditsCard,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" FontWeight="DemiBold" FontSize="20" />
-                       
-                        </StackPanel>
-                    </TabItem.Header>
-                    <views:CreditsCardView DataContext="{Binding CreditsViewModel}" />
-                </TabItem>
-
-                <!-- تبويب الإيرادات -->
-                <TabItem>
-                    <TabItem.Header>
-                        <StackPanel >
-
-                            <StackPanel Orientation="Horizontal">
-                                <Icon:PackIconMaterial Kind="CashPlus" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Primary}" Width="25" Height="25" />
-                                <TextBlock  Margin="5 0"
-Text="الايرادات" FontWeight="Heavy" FontSize="16"/>
-                            </StackPanel>
-
-                            <TextBlock Margin="0 0 0 10"
-TextAlignment="Center" Text="{Binding PaymentsCard,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" FontWeight="DemiBold" FontSize="20" Foreground="{DynamicResource Brush.Primary}" />
-                       
-                        </StackPanel>
-                    </TabItem.Header>
-                    <views:PaymentsCardView DataContext="{Binding PaymentsViewModel}" />
-                </TabItem>
-
-                <!-- تبويب المصاريف -->
-                <TabItem >
-                    <TabItem.Header>
-                        <StackPanel >
-
-                            <StackPanel Orientation="Horizontal">
-                                <Icon:PackIconMaterial Kind="CashMinus" Foreground="{DynamicResource Brush.Primary}" Width="25" Height="25" VerticalAlignment="Center"/>
-                                <TextBlock   Margin="5 0"
-Text="المصاريف" FontWeight="Heavy" FontSize="16" />
-                            </StackPanel>
-
-                            <TextBlock Margin="0 0 0 10"
-TextAlignment="Center" Text="{Binding ExpensesCard,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" FontWeight="DemiBold" FontSize="20" Foreground="{DynamicResource Brush.Primary}" />
-                       
-                        </StackPanel>
-                        
-                    </TabItem.Header>
-                    <views:ExpensesCardView DataContext="{Binding ExpensesViewModel}" />
-                </TabItem>
-
-            </TabControl>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="التاريخ" Style="{StaticResource Ui.Text.Label}" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <DatePicker Style="{StaticResource Ui.DatePicker}" Width="190"
+                            SelectedDate="{Binding Date, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
         </Grid>
-    </Border>
+
+        <!-- الكروت الأربعة = تابات. المحدد بيعرض جدوله تحتها -->
+        <TabControl Grid.Row="1" Style="{StaticResource Ui.StatTabControl}"
+                    SelectedIndex="{Binding SelectedTabIndex}">
+
+            <!-- الاشتراكات -->
+            <TabItem Style="{StaticResource Ui.StatTabItem}">
+                <TabItem.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Icon:PackIconMaterial Kind="AccountGroup" Width="16" Height="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="الاشتراكات" FontSize="14" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Ui.Text.Stat}" Margin="0 6 0 0"
+                                   Text="{Binding SubscriptionsCard, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource convertNum}}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:SubscriptionsCardView DataContext="{Binding SubscriptionsViewModel}"/>
+            </TabItem>
+
+            <!-- المدفوعات -->
+            <TabItem Style="{StaticResource Ui.StatTabItem}">
+                <TabItem.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Icon:PackIconMaterial Kind="Cash" Width="16" Height="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="المدفوعات" FontSize="14" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Ui.Text.Stat}" Margin="0 6 0 0"
+                                   Text="{Binding CreditsCard, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource convertNum}}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:CreditsCardView DataContext="{Binding CreditsViewModel}"/>
+            </TabItem>
+
+            <!-- الإيرادات: لون النجاح -->
+            <TabItem Style="{StaticResource Ui.StatTabItem}">
+                <TabItem.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Icon:PackIconMaterial Kind="ArrowUp" Width="16" Height="16" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource Brush.Success}"/>
+                            <TextBlock Text="الإيرادات" FontSize="14" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Brush.Success}"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Ui.Text.Stat}" Margin="0 6 0 0"
+                                   Text="{Binding PaymentsCard, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource convertNum}}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:PaymentsCardView DataContext="{Binding PaymentsViewModel}"/>
+            </TabItem>
+
+            <!-- المصاريف: لون الخطر -->
+            <TabItem Style="{StaticResource Ui.StatTabItem}">
+                <TabItem.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Icon:PackIconMaterial Kind="ArrowDown" Width="16" Height="16" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource Brush.Danger}"/>
+                            <TextBlock Text="المصاريف" FontSize="14" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Brush.Danger}"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Ui.Text.Stat}" Margin="0 6 0 0"
+                                   Text="{Binding ExpensesCard, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource convertNum}}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:ExpensesCardView DataContext="{Binding ExpensesViewModel}"/>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
 </UserControl>
  

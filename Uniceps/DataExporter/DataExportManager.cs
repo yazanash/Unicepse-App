@@ -18,7 +18,7 @@ namespace Uniceps.DataExporter
         {
             _exportDataProvider = exportDataProvider;
         }
-        public async Task<bool> RunExportProcess(string userSelectedPath, IProgress<int>? progress = null)
+        public async Task<bool> RunExportProcess(string userSelectedPath, IProgress<(int Percent, string Message)>? progress = null)
         {
             UnxExportUnitOfWork? uow = null;
             try
@@ -30,25 +30,25 @@ namespace Uniceps.DataExporter
                 var employees = await _exportDataProvider.GetEmployeesAsync();
                 var refContainer = FilesExportDataService.LoadReferancesData(sports.ToList(), employees.ToList());
                 uow.AddFile(refContainer, "references", "References");
-                progress?.Report(25);
+                progress?.Report((25, " تصدير  الرياضات والمدربين "));
 
                 // 2. اللاعبين (الشجرة الكبرى)
                 var players = await _exportDataProvider.GetFullPlayersDataAsync();
                 var playerContainer = FilesExportDataService.LoadPlayerData(players.ToList());
                 uow.AddFile(playerContainer, "players", "PlayersFull");
-                progress?.Report(50);
+                progress?.Report((50, " تصدير اللاعبين "));
 
                 var routines = await _exportDataProvider.GetAllRoutines();
                 var routinesContainer = FilesExportDataService.LoadRoutinesData(routines.ToList());
                 uow.AddFile(routinesContainer, "routines", "Routines");
-                progress?.Report(70);
+                progress?.Report((70, " تصدير  البرامج الرياضية "));
 
                 // 3. التقارير والقياسات (الملفات الملحقة باللاعب)
                 var attendances = await _exportDataProvider.GetAllAttendencesAsync();
                 var metrics = await _exportDataProvider.GetAllMetricsAsync();
                 var playerRefs = FilesExportDataService.LoadPlayerReferancesData(attendances.ToList(), metrics.ToList());
                 uow.AddFile(playerRefs, "player_referances", "PlayerReferances");
-                progress?.Report(75);
+                progress?.Report((70, " تصدير الحضور الانصراف "));
 
                 // 4. المحاسبة
                 var expenses = await _exportDataProvider.GetAllExpensesAsync();
@@ -58,7 +58,7 @@ namespace Uniceps.DataExporter
 
                 // 5. الختام
                 uow.Complete(userSelectedPath);
-                progress?.Report(100);
+                progress?.Report((100, " تم التصدير بنجاح "));
                 return true;
             }
             catch (Exception ex)

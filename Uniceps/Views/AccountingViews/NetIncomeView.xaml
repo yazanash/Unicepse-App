@@ -35,7 +35,7 @@
                     <StackPanel Orientation="Horizontal">
                         <StackPanel Orientation="Horizontal" Margin="0 0 10 0">
                             <TextBlock Text="تاريخ التقرير" Foreground="{DynamicResource Brush.Foreground}" Margin="0 0 20 0" FontSize="16" VerticalAlignment="Center" DockPanel.Dock="Top"/>
-                            <DatePicker 
+                            <DatePicker Style="{StaticResource Ui.DatePicker}" Width="200"
                                     SelectedDate="{Binding Date, UpdateSourceTrigger=PropertyChanged}"
                                    />
 
@@ -43,7 +43,7 @@
                         
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal"  >
-                        <Button Grid.Column="0" Margin="10 0"  Command="{Binding GetReport}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}" HorizontalAlignment="Stretch">
+                        <Button Grid.Column="0" Margin="10 0"  Command="{Binding GetReport}"  FlowDirection="LeftToRight"  Style="{StaticResource Ui.Button.Primary}" HorizontalAlignment="Stretch">
 
                             <StackPanel Orientation="Horizontal">
 

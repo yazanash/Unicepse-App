@@ -17,204 +17,180 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="convertNum"/>
         <converters:EnumDisplayNameConverter x:Key="EnumToText"/>
+        <converters:InitialConverter x:Key="Initial"/>
 
+        <!-- السيرة المرضية: سطر واحد والنص الكامل بالـ ToolTip -->
+        <Style x:Key="MedicalCellStyle" TargetType="TextBlock" BasedOn="{StaticResource Ui.Cell.Muted}">
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding MediclStatus}"/>
+        </Style>
+        <!-- الرصيد: اللون من الـ VM -->
+        <Style x:Key="BalanceCellStyle" TargetType="TextBlock" BasedOn="{StaticResource Ui.Cell.Strong}">
+            <Setter Property="Foreground" Value="{Binding BalanceColor, Mode=OneWay}"/>
+        </Style>
+        <!-- حبّة عدّاد -->
+        <Style x:Key="CountPill" TargetType="Border" BasedOn="{StaticResource Ui.Badge}">
+            <Setter Property="Padding" Value="12 6"/>
+            <Setter Property="Margin" Value="0 0 8 0"/>
+        </Style>
     </UserControl.Resources>
 
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-
-    <Border Padding="5" x:Name="parent">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-
-            <Border Grid.ColumnSpan="2"  FlowDirection="RightToLeft" CornerRadius="10" Margin="5" >
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-                    <Border CornerRadius="{DynamicResource Radius.Small}" Margin="10 5"   Grid.Column="0"  VerticalAlignment="Top">
-                        <cs:CustomTextBox Hint="ابحث هنا"  DataContext="{Binding SearchBox,UpdateSourceTrigger=PropertyChanged}"/>
-                    </Border>
-                    <ComboBox Width="200" SelectedItem="{Binding SelectedOrderBy, UpdateSourceTrigger=PropertyChanged}"
-                              VerticalAlignment="Center" Margin="5 0 5 0" Tag="الترتيب حسب"
-                              ItemsSource="{Binding OrderByList}"
-                              ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}"
-                              Grid.Column="2"
-                               FlowDirection="RightToLeft" Style="{DynamicResource ComboBoxStyle1}" >
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <ComboBox Width="200" SelectedItem="{Binding SelectedFilter, UpdateSourceTrigger=PropertyChanged}" 
-                               VerticalAlignment="Center" ItemsSource="{Binding FiltersList}"
-                               ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}" 
-                               Tag="التصنيف حسب" Grid.Column="3" FlowDirection="RightToLeft" Style="{DynamicResource ComboBoxStyle1}" >
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <StackPanel  Margin="0 5" Orientation="Horizontal" HorizontalAlignment="Center" Grid.Column="4" Grid.Row="1" >
-                        <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5 0">
-                            <StackPanel Orientation="Horizontal" Margin="5 0" Grid.Column="0">
-                                <Icon:PackIconMaterial Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" Margin="0 0 5 0"  Kind="HumanMale" Width="30" Height="30"/>
-                                <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" FontSize="18" Text="{Binding PlayersMaleCount}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5 0">
-                            <StackPanel Orientation="Horizontal" Margin="5 0" Grid.Column="0">
-                                <Icon:PackIconMaterial Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" Margin="0 0 5 0"  Kind="HumanFemale" Width="30" Height="30"/>
-                                <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" FontSize="18" Text="{Binding PlayersFemaleCount}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5 0">
-                            <StackPanel Orientation="Horizontal" Margin="5 0"  Grid.Column="0">
-                                <Icon:PackIconMaterial Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" Margin="0 0 5 0"  Kind="AccountGroup" Width="30" Height="30"/>
-                                <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" VerticalAlignment="Center" FontSize="18" Text="{Binding PlayersCount}"/>
-                            </StackPanel>
-                        </Border>
-
+        <!-- 1) العنوان + الأزرار -->
+        <Grid Grid.Row="0" Margin="0 0 0 20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="اللاعبين" Style="{StaticResource Ui.Text.PageTitle}"/>
+                <TextBlock Text="إدارة ملفات اللاعبين وبياناتهم" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button ToolTip="طباعة الى جدول excel" Style="{StaticResource Ui.Button.Outline}" Margin="0 0 10 0"
+                        Command="{Binding ExportToExcelCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="FileExcel" Width="14" Height="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="تصدير Excel" Margin="8 0 0 0"/>
                     </StackPanel>
-
-                    <Grid Grid.Column="5">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Margin="5,16,5,17"  Command="{Binding AddPlayerCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}" HorizontalAlignment="Stretch">
-
-                            <StackPanel Orientation="Horizontal">
-
-                                <TextBlock Text="أضافة لاعب" />
-                                <Icon:PackIconMaterial Kind="Plus"
-                                       Width="11"
-                                       Height="11"
-                                       Margin="8 0 0 1"
-                                       VerticalAlignment="Center"/>
-                            </StackPanel>
-
-                        </Button>
-                        <Button Grid.Column="1" ToolTip="طباعة الى جدول excel" Grid.Row="1" Command="{Binding ExportToExcelCommand}" Width="50"  FlowDirection="LeftToRight" Margin="5 0" HorizontalAlignment="Center"  Style="{StaticResource AddBtn}">
-                            <StackPanel Orientation="Horizontal">
-                                <Icon:PackIconMaterial Kind="FileExcel"/>
-                            </StackPanel>
-                        </Button>
-                       
-                    </Grid>
-
-
-
-                </Grid>
-
-            </Border>
-
-
-
-            <Border  Grid.Row="4" Margin="5 10" Style="{DynamicResource StaticCardBorderStyle}">
-                <Grid  Grid.Row="4">
-                    <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                    <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="13*"/>
-                            <ColumnDefinition Width="20*"/>
-                            <ColumnDefinition Width="7*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                        <DataGrid   Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}" 
-                                    FlowDirection="RightToLeft" ItemsSource="{Binding PlayerList}" 
-                                    CanUserReorderColumns="True"
-                                    x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                    CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                    ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" IsReadOnly="True"
-                                    Width="auto"
-                                    Binding="{Binding Order}"
-                                    CanUserResize="False"/>
-
-                                <DataGridTemplateColumn Header="الاسم" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="10" Height="10" Margin="0 0 0 0" Background="Green" CornerRadius="50">
-                                                </Border>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding FullName}" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="تاريخ الميلاد" IsReadOnly="True"
-                                     Binding="{Binding BirthDate}"
-                                    Width="auto"
-                                    />
-                                <DataGridTextColumn Header="الجنس" IsReadOnly="True"
-                                     Binding="{Binding Gendertext}"
-                                    Width="auto"
-                                    />
-                                <DataGridTemplateColumn Header="السيرة المرضية" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding MediclStatus}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" MaxHeight="60"  TextTrimming="WordEllipsis" MaxWidth="200"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="رصيد الحساب" Width="auto" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Margin="10 0 0 0" Foreground="{Binding BalanceColor,UpdateSourceTrigger=PropertyChanged}" Text="{Binding Balance,Converter={StaticResource convertNum}}" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn  Width="*" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" x:Name="menu">
-                                                <!--<Button Command="{Binding EditCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
-                                                </Button>-->
-                                                <!--<Button Command="{Binding TrainingProgramCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="Dumbbell"  Style="{StaticResource GridBtnIcon}"/>
-                                                </Button>-->
-                                                <Button Command="{Binding OpenProfileCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <TextBlock Text="عرض الصفحة الشخصية" FontSize="12"/>
-                                                </Button>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Grid>
-                </Grid>
-            </Border>
-            <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="4" Title="لا يوجد لاعبين بعد" 
-                        Caption="اضغط على زر اضافة لاعب وسجل اول لاعب من لاعبينك"/>
-            
+                </Button>
+                <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding AddPlayerCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <Icon:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="أضافة لاعب" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
         </Grid>
-    </Border>
+
+        <!-- 2) البحث + الترتيب + التصنيف -->
+        <Grid Grid.Row="1" Margin="0 0 0 14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <cs:CustomTextBox Grid.Column="0" Hint="ابحث بالاسم أو رقم الهاتف" DataContext="{Binding SearchBox}"/>
+
+            <ComboBox Grid.Column="1" Style="{StaticResource Ui.Select}" Width="230" Margin="12 0 0 0"
+                      Tag="الترتيب حسب:" ItemsSource="{Binding OrderByList}" SelectedItem="{Binding SelectedOrderBy}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <ComboBox Grid.Column="2" Style="{StaticResource Ui.Select}" Width="230" Margin="12 0 0 0"
+                      Tag="التصنيف حسب:"  ItemsSource="{Binding FiltersList}" SelectedItem="{Binding SelectedFilter}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <!-- 3) عدّادات -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0 0 0 16">
+            <Border Style="{StaticResource CountPill}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="AccountGroup" Width="14" Height="14" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                    <TextBlock Text="الإجمالي" Style="{StaticResource Ui.Text.Caption}" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding PlayersCount}" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CountPill}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="HumanMale" Width="14" Height="14" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                    <TextBlock Text="ذكور" Style="{StaticResource Ui.Text.Caption}" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding PlayersMaleCount}" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CountPill}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="HumanFemale" Width="14" Height="14" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                    <TextBlock Text="إناث" Style="{StaticResource Ui.Text.Caption}" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding PlayersFemaleCount}" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 4) الجدول. نقاط الأداء محافَظ عليها: ارتفاع صف ثابت، Recycling، بدون قياس لكل الصفوف -->
+        <Grid Grid.Row="3">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
+
+                <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                          ItemsSource="{Binding PlayerListItemViewModels}"
+                          CanUserReorderColumns="True"
+                          RowHeight="64"
+                          ScrollViewer.IsDeferredScrollingEnabled="False"
+                          VirtualizingPanel.ScrollUnit="Item"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="False"
+                          Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Width="60" CanUserResize="False"
+                                            Binding="{Binding Order, Mode=OneWay}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+
+                        <DataGridTemplateColumn Header="الاسم" Width="2*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Style="{StaticResource Ui.Avatar}">
+                                            <TextBlock Text="{Binding FullName, Mode=OneWay, Converter={StaticResource Initial}}"
+                                                       Style="{StaticResource Ui.Text.Accent}" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Margin="12 0 0 0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" Text="{Binding FullName, Mode=OneWay}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="تاريخ الميلاد" Width="120"
+                                            Binding="{Binding BirthDate, Mode=OneWay}"
+                                            ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="الجنس" Width="90"
+                                            Binding="{Binding Gendertext, Mode=OneWay}"
+                                            ElementStyle="{StaticResource Ui.Cell.Text}"/>
+                        <DataGridTextColumn Header="السيرة المرضية" Width="1.5*"
+                                            Binding="{Binding MediclStatus, Mode=OneWay}"
+                                            ElementStyle="{StaticResource MedicalCellStyle}"/>
+                        <DataGridTextColumn Header="رصيد الحساب" Width="140"
+                                            Binding="{Binding Balance, Mode=OneWay, Converter={StaticResource convertNum}}"
+                                            ElementStyle="{StaticResource BalanceCellStyle}"/>
+
+                        <DataGridTemplateColumn Header="" Width="190">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding OpenProfileCommand}" Style="{StaticResource Ui.Button.OutlineSm}">
+                                        <TextBlock Text="عرض الصفحة الشخصية"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
 </UserControl>

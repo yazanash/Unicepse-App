@@ -16,93 +16,66 @@
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="convertNum"/>
     </UserControl.Resources>
-    <Border  Style="{DynamicResource StaticCardBorderStyle}" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"  >
 
-        <DockPanel DockPanel.Dock="Top" >
-            <Grid DockPanel.Dock="Top">
-                <TextBlock Text="الدفعات" Foreground="{DynamicResource Brush.Foreground}" HorizontalAlignment="Left" Margin="10"  FontSize="18" DockPanel.Dock="Left"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                <Button HorizontalAlignment="Right" Grid.Column="0" Margin="5 0"  Command="{Binding AddPaymentsCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}">
+        <Grid Grid.Row="0" Margin="0 0 0 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="الدفعات" Style="{StaticResource Ui.Text.PageTitle}" FontSize="20" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Style="{StaticResource Ui.Button.Primary}" Command="{Binding AddPaymentsCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="أضافة دفعة" Margin="8 0 0 0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
 
-                    <StackPanel Orientation="Horizontal">
+        <Grid Grid.Row="1">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
 
-                        <TextBlock Text="أضافة دفعة" />
-                        <Icon:PackIconMaterial Kind="Plus"
-                                       Width="11"
-                                       Height="11"
-                                       Margin="8 0 0 1"
-                                       VerticalAlignment="Center"/>
-                    </StackPanel>
-
-                </Button>
+                <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                          ItemsSource="{Binding GroupedTasks.View}" CanUserReorderColumns="True"
+                          Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Width="70" IsReadOnly="True" CanUserResize="False"
+                                            Binding="{Binding Order}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="قيمة الدفعة" Width="*" IsReadOnly="True"
+                                            Binding="{Binding Value, Converter={StaticResource convertNum}}"
+                                            ElementStyle="{StaticResource Ui.Cell.Strong}"/>
+                        <DataGridTextColumn Header="تاريخ الدفعة" Width="*" IsReadOnly="True"
+                                            Binding="{Binding Date}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="البيان" Width="1.5*" IsReadOnly="True"
+                                            Binding="{Binding Description}" ElementStyle="{StaticResource Ui.Cell.Text}"/>
+                        <DataGridTemplateColumn Header="" Width="Auto" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button ToolTip="حذف الدفعة" Style="{StaticResource Ui.Button.Icon}"
+                                            Command="{Binding DataContext.DeletePaymentsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            Foreground="{DynamicResource Brush.Danger}" BorderBrush="{DynamicResource Brush.DangerBorder}">
+                                        <Icon:PackIconMaterial Kind="TrashCan" Width="14" Height="14"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
             </Grid>
-            <Grid  Grid.Row="4">
-                <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
 
-                    <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                    <DataGrid   Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}" 
-                                    FlowDirection="RightToLeft" ItemsSource="{Binding GroupedTasks.View}" 
-                                    CanUserReorderColumns="True"
-                                     
-                                    x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                    CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                    ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="#" IsReadOnly="True"
-                                    Width="auto"
-                                    Binding="{Binding Order}"
-                                    CanUserResize="False"/>
-
-
-                         
-                            <DataGridTextColumn Header="قيمة الدفعة" IsReadOnly="True"
-                                     Binding="{Binding Value,Converter={StaticResource convertNum}}"
-                                    Width="auto"
-                                    />
-
-
-
-                            <DataGridTextColumn Header="تاريخ الدفعة" IsReadOnly="True"
-                                     Binding="{Binding Date}"
-                                    Width="*"
-                                    />
-
-                            <DataGridTextColumn Header="البيان" IsReadOnly="True"
-                                     Binding="{Binding Description}"
-                                    Width="*"
-                                    />
-
-                            <DataGridTemplateColumn Header="عمليات" Width="80" IsReadOnly="True">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" x:Name="menu">
-                                            <!--<Button Command="{Binding DataContext.UpdatePaymentsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource GridEditBtn}">
-                                                <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
-                                            </Button>-->
-                                            <Button Command="{Binding DataContext.DeletePaymentsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource GridEditBtn}">
-                                                <Icon:PackIconMaterial Kind="TrashCan" Style="{StaticResource GridBtnIcon}"/>
-                                            </Button>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
-
-                    <!--<Border Background="#fff">
-                            
-                        </Border>-->
-                </Grid>
-                <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="4" Title="لا يوجد دفعات لهذا اللاعب" 
-              Caption=""/>
-            </Grid>
-            
-        </DockPanel>
-    </Border>
+            <Comp:CaptinUniForEmpty Visibility="{Binding HasData, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                    Title="لا يوجد دفعات لهذا اللاعب" Caption=""/>
+        </Grid>
+    </Grid>
 </UserControl>

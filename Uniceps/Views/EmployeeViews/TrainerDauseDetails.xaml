@@ -56,15 +56,15 @@ FlowDirection="RightToLeft"
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,15">
-            <TextBlock Text="كشف الحساب التفصيلي" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Brush.Primary}"/>
-            <TextBlock Text="مراجعة شاملة للنسب، الرواتب، والعمليات المالية للفترة الحالية" FontSize="12" Foreground="#888"/>
+            <TextBlock Text="كشف الحساب التفصيلي" Style="{StaticResource Text.PageTitle}"/>
+            <TextBlock Text="مراجعة شاملة للنسب، الرواتب، والعمليات المالية للفترة الحالية" Style="{StaticResource Ui.Text.PageSubtitle}"/>
         </StackPanel>
 
-        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+        <TabControl Grid.Row="1" Background="Transparent" Style="{StaticResource Ui.TabControl}" BorderThickness="0">
 
-            <TabItem Style="{StaticResource ModernTabItemStyle}" Header="عمولات الاشتراكات">
+            <TabItem Style="{StaticResource Ui.PillTabItem}" Header="عمولات الاشتراكات">
                 
-                <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="0,10,0,0" Padding="10">
+                <Border  Margin="0,10,0,0" Padding="10">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -75,10 +75,7 @@ FlowDirection="RightToLeft"
 
                         <DataGrid Grid.Row="1"
                               ItemsSource="{Binding Details, UpdateSourceTrigger=PropertyChanged}" 
-                              Style="{DynamicResource DataGridStyle1}"
-                              CellStyle="{DynamicResource DataGridCellStyle1}" 
-                              ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" 
-                              RowStyle="{DynamicResource DataGridRowStyle1}"
+                           Style="{StaticResource Ui.DataGrid.Embedded}"
                               AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
 
                             <DataGrid.Columns>
@@ -117,7 +114,7 @@ FlowDirection="RightToLeft"
                 </Border>
             </TabItem>
 
-            <TabItem Style="{StaticResource ModernTabItemStyle}" Header="تفاصيل الرواتب">
+            <TabItem Style="{StaticResource Ui.PillTabItem}" Header="تفاصيل الرواتب">
                 <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="0,10,0,0" Padding="10">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -129,10 +126,7 @@ FlowDirection="RightToLeft"
 
                         <DataGrid Grid.Row="1"
                 ItemsSource="{Binding SalaryDetails, UpdateSourceTrigger=PropertyChanged}" 
-                Style="{DynamicResource DataGridStyle1}"
-                CellStyle="{DynamicResource DataGridCellStyle1}" 
-                ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" 
-                RowStyle="{DynamicResource DataGridRowStyle1}"
+              Style="{StaticResource Ui.DataGrid.Embedded}"
                 AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
 
                             <DataGrid.Columns>
@@ -166,7 +160,7 @@ FlowDirection="RightToLeft"
                 </Border>
             </TabItem>
 
-            <TabItem Style="{StaticResource ModernTabItemStyle}" Header="سجل المسحوبات">
+            <TabItem Style="{StaticResource Ui.PillTabItem}" Header="سجل المسحوبات">
                 <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="0,10,0,0" Padding="10">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -178,10 +172,7 @@ FlowDirection="RightToLeft"
 
                         <DataGrid Grid.Row="1"
   ItemsSource="{Binding CreditsDetails, UpdateSourceTrigger=PropertyChanged}" 
-  Style="{DynamicResource DataGridStyle1}"
-  CellStyle="{DynamicResource DataGridCellStyle1}" 
-  ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" 
-  RowStyle="{DynamicResource DataGridRowStyle1}"
+Style="{DynamicResource Ui.DataGrid.Embedded}"
   AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
 
                             <DataGrid.Columns>

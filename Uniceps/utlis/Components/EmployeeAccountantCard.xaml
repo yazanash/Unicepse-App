@@ -7,150 +7,123 @@
              mc:Ignorable="d" 
              xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
              FlowDirection="RightToLeft">
-    <Grid Margin="5">
+    <Grid Margin="4">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
+        <!-- أربع كروت إحصائيات -->
         <UniformGrid Grid.Row="0" Columns="4">
 
-            <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5" Padding="12">
+            <Border Style="{StaticResource Ui.Card}" Margin="4" Padding="16">
                 <StackPanel>
-                    <icon:PackIconMaterial Kind="History" Foreground="#9b59b6" Width="18" Height="18" Margin="0,0,0,8"/>
-                    <TextBlock Text="رصيد سابق" FontSize="13" Foreground="#888"/>
-                    <TextBlock Text="{Binding BalanceForward, StringFormat={}{0:N0}}" Foreground="{DynamicResource Brush.Foreground}" FontSize="20" FontWeight="Bold" Margin="0,4"/>
-                    <Border Style="{DynamicResource CardBorderStyle}">
+                    <icon:PackIconMaterial Kind="History" Width="18" Height="18" HorizontalAlignment="Left" Margin="0 0 0 8"
+                                           Foreground="{DynamicResource Brush.ForegroundSecondary}"/>
+                    <TextBlock Text="رصيد سابق" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding BalanceForward, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="22" Margin="0 4"/>
+                    <TextBlock Text="{Binding LastClosingDate, StringFormat='آخر ترصيد: {0:yyyy/MM/dd}'}" Style="{StaticResource Ui.Text.Caption}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Ui.Card}" Margin="4" Padding="16">
+                <StackPanel>
+                    <icon:PackIconMaterial Kind="ChartPie" Width="18" Height="18" HorizontalAlignment="Left" Margin="0 0 0 8"
+                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                    <TextBlock Text="إجمالي عمولة الاشتراكات" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding TotalSubscriptions, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="22" Margin="0 4"/>
+                    <Border Style="{StaticResource Ui.Badge.Warning}" Margin="0 2 0 6" HorizontalAlignment="Left">
                         <StackPanel Orientation="Horizontal">
-                            <icon:PackIconMaterial Kind="CalendarCheck" Width="15" Height="15" VerticalAlignment="Center" Foreground="#8e44ad" Margin="0,0,5,0"/>
-                            <TextBlock Text="{Binding LastClosingDate, StringFormat='آخر ترصيد: {0:yyyy/MM/dd}'}" FontSize="10" Foreground="#8e44ad"/>
+                            <TextBlock Text="المستحق لتاريخ" FontSize="11" Foreground="{DynamicResource Brush.Warning}"/>
+                            <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" Margin="5 0" FontSize="11" Foreground="{DynamicResource Brush.Warning}"/>
+                            <TextBlock Text="{Binding TotalEarnedUntilNow, StringFormat={}{0:N0}}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Brush.Warning}"/>
                         </StackPanel>
                     </Border>
+                    <TextBlock Text="{Binding CountSubscription, StringFormat='العدد: {0}'}" Style="{StaticResource Ui.Text.Caption}"/>
                 </StackPanel>
             </Border>
 
-            <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5" Padding="12">
+            <Border Style="{StaticResource Ui.Card}" Margin="4" Padding="16">
                 <StackPanel>
-                    <icon:PackIconMaterial Kind="ChartPie" Foreground="{DynamicResource Brush.Primary}" Width="18" Height="18" Margin="0,0,0,8"/>
-                    <TextBlock Text="إجمالي عمولة الاشتراكات" FontSize="13" Foreground="#888"/>
-                    <TextBlock Text="{Binding TotalSubscriptions, StringFormat={}{0:N0}}" Foreground="{DynamicResource Brush.Foreground}" FontSize="20" FontWeight="Bold" Margin="0,4"/>
-
-                    <Border Style="{DynamicResource CardBorderStyle}">
+                    <icon:PackIconMaterial Kind="BankTransfer" Width="18" Height="18" HorizontalAlignment="Left" Margin="0 0 0 8"
+                                           Foreground="{DynamicResource Brush.AccentText}"/>
+                    <TextBlock Text="إجمالي الرواتب (ذمة)" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding Salaries, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="22" Margin="0 4"/>
+                    <Border Style="{StaticResource Ui.Badge}" Margin="0 2 0 6" HorizontalAlignment="Left" Background="{DynamicResource Brush.Tile}" BorderBrush="Transparent">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="المستحق لتاريخ" FontSize="11" Foreground="#D35400" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" Margin="5 0" FontSize="11" Foreground="#D35400" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding TotalEarnedUntilNow, StringFormat={}{0:N0}}" FontSize="11" Foreground="#D35400" FontWeight="Bold" Margin="5,0"/>
+                            <TextBlock Text="مستحق لتاريخ" FontSize="11" Style="{StaticResource Ui.Text.Accent}"/>
+                            <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" Margin="5 0" FontSize="11" Style="{StaticResource Ui.Text.Accent}"/>
+                            <TextBlock Text="{Binding TotalSalaryDebt, StringFormat={}{0:N0}}" FontSize="11" FontWeight="Bold" Style="{StaticResource Ui.Text.Accent}"/>
                         </StackPanel>
                     </Border>
-
-                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                        <TextBlock Text="{Binding CountSubscription, StringFormat='العدد: {0}'}" FontSize="10" Foreground="#999"/>
-                    </StackPanel>
-                    
+                    <TextBlock Text="{Binding Salary, StringFormat='الراتب الشهري: {0:N0}'}" Style="{StaticResource Ui.Text.Caption}"/>
                 </StackPanel>
             </Border>
 
-            <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5" Padding="12">
+            <Border Style="{StaticResource Ui.Card}" Margin="4" Padding="16">
                 <StackPanel>
-                    <icon:PackIconMaterial Kind="BankTransfer" Foreground="#3498db" Width="18" Height="18" Margin="0,0,0,8"/>
-                    <TextBlock Text="إجمالي الرواتب (ذمة)" FontSize="13" Foreground="#888"/>
-                    <TextBlock Text="{Binding Salaries, StringFormat={}{0:N0}}" Foreground="{DynamicResource Brush.Foreground}" FontSize="20" FontWeight="Bold" Margin="0,4"/>
-
-                    <Border Style="{DynamicResource CardBorderStyle}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="مستحق لتاريخ" FontSize="11" Foreground="#2980b9" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" Margin="5 0" FontSize="11" Foreground="#2980b9" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding TotalSalaryDebt , StringFormat={}{0:N0}}" FontSize="11" Foreground="#2980b9" FontWeight="Bold" Margin="5,0"/>
-                        </StackPanel>
-                    </Border>
-
-                    <TextBlock Text="{Binding Salary, StringFormat='الراتب الشهري: {0:N0}'}" FontSize="10" Foreground="#999" Margin="0,5,0,0"/>
+                    <icon:PackIconMaterial Kind="CashRemove" Width="18" Height="18" HorizontalAlignment="Left" Margin="0 0 0 8"
+                                           Foreground="{DynamicResource Brush.Danger}"/>
+                    <TextBlock Text="إجمالي المسحوبات" Style="{StaticResource Ui.Text.Label}"/>
+                    <TextBlock Text="{Binding Credits, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="22" Margin="0 4"
+                               Foreground="{DynamicResource Brush.Danger}"/>
+                    <TextBlock Text="{Binding CreditsCount, StringFormat='عدد العمليات: {0}'}" Style="{StaticResource Ui.Text.Caption}"/>
                 </StackPanel>
             </Border>
-
-            <Border Style="{DynamicResource StaticCardBorderStyle}" Margin="5" Padding="12">
-                <StackPanel>
-                    <icon:PackIconMaterial Kind="CashRemove" Foreground="#e74c3c" Width="18" Height="18" Margin="0,0,0,8"/>
-                    <TextBlock Text="إجمالي المسحوبات" FontSize="13" Foreground="#888"/>
-                    <TextBlock Text="{Binding Credits, StringFormat={}{0:N0}}" Foreground="#e74c3c" FontSize="20" FontWeight="Bold" Margin="0,4"/>
-                    <TextBlock Text="{Binding CreditsCount, StringFormat='عدد العمليات: {0}'}" FontSize="11" Foreground="#666" Margin="0,4,0,0"/>
-                </StackPanel>
-            </Border>
-
         </UniformGrid>
 
-        <Border Grid.Row="1">
-            <Grid>
-                <Grid.RowDefinitions >
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                </Grid.RowDefinitions>
-                <UniformGrid Grid.Row="0" Columns="2" VerticalAlignment="Center">
+        <!-- بطاقتا الرصيد -->
+        <UniformGrid Grid.Row="1" Columns="2" Margin="0 4 0 0">
+            <Border Style="{StaticResource Ui.Card}" Margin="4" Padding="18">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                        <icon:PackIconMaterial Kind="Wallet" Width="18" Height="18" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Brush.AccentText}"/>
+                        <TextBlock Text="إجمالي رصيد المحفظة" Style="{StaticResource Ui.Text.Label}" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding FinalBalance, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="26"/>
+                    <TextBlock Text="الحق المالي الكلي المسجل للمدرب" Style="{StaticResource Ui.Text.Caption}" Margin="0 6 0 0"/>
+                </StackPanel>
+            </Border>
 
-                    <Border Style="{DynamicResource StaticCardBorderStyle}"  Margin="5">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <icon:PackIconMaterial Kind="Wallet" Foreground="#34495e" Width="18" Height="18" Margin="0,0,8,0"/>
-                                <TextBlock Text="إجمالي رصيد المحفظة" FontSize="13" Foreground="{DynamicResource Brush.Primary}" FontWeight="SemiBold"/>
-                            </StackPanel>
+            <Border Style="{StaticResource Ui.Card.Active}" Margin="4" Padding="18">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                        <icon:PackIconMaterial Kind="CashCheck" Width="18" Height="18" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Brush.Success}"/>
+                        <TextBlock Text="المستحق للسحب حالياً" Style="{StaticResource Ui.Text.Success}" FontWeight="SemiBold" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding ActualFairBalance, StringFormat={}{0:N0}}" Style="{StaticResource Ui.Text.Stat}" FontSize="26"
+                               Foreground="{DynamicResource Brush.Success}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0 6 0 0">
+                        <TextBlock Text="حسب تاريخ:" Style="{StaticResource Ui.Text.Caption}"/>
+                        <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" Style="{StaticResource Ui.Text.Caption}" FontWeight="Bold" Margin="5 0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
 
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding FinalBalance, StringFormat={}{0:N0}}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Brush.Primary}"/>
-                            </StackPanel>
-
-                            <TextBlock Text="الحق المالي الكلي المسجل للمدرب" FontSize="10" Foreground="#bdc3c7" Margin="0,5,0,0"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Style="{DynamicResource StaticCardBorderStyle}" Padding="5"  Margin="5">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <icon:PackIconMaterial Kind="CashCheck" Foreground="#27ae60" Width="18" Height="18" Margin="0,0,8,0"/>
-                                <TextBlock Text="المستحق للسحب حالياً" FontSize="13" Foreground="#27ae60" FontWeight="Bold"/>
-                            </StackPanel>
-
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding ActualFairBalance, StringFormat={}{0:N0}}" FontSize="22" FontWeight="Black" Foreground="#1E8449"/>
-                            </StackPanel>
-
-                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                <TextBlock Text="حسب تاريخ:" FontSize="10" Foreground="#27ae60" Opacity="0.8"/>
-                                <TextBlock Text="{Binding IssueDate, StringFormat={}{0:dd/MM/yyyy}}" FontSize="10" Foreground="#27ae60" FontWeight="Bold" Margin="5,0"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                </UniformGrid>
-                <UniformGrid Grid.Row="1" Columns="3" HorizontalAlignment="Stretch" Margin="5,10">
-                    <Button Command="{Binding AddCreditCommand}" 
-             Background="#2ecc71" Foreground="White"
-             Style="{StaticResource FormButton}" >
-                        <StackPanel Orientation="Horizontal">
-                            <icon:PackIconMaterial Kind="HandCoin" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <TextBlock Text="صرف دفعة مالية" FontSize="13" FontWeight="Bold"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button Style="{StaticResource FormButton}" 
-                            Command="{Binding CloseTrainerAccountCommand}"
-             Background="#34495e" Foreground="White" Margin="10 5">
-                        <StackPanel Orientation="Horizontal">
-                            <icon:PackIconMaterial Kind="CheckAll" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <TextBlock Text="ترصيد الحساب" FontSize="13" FontWeight="Bold"/>
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding ViewDetailCommand}" 
- Background="#3498db" Foreground="White"
- Style="{StaticResource FormButton}" 
->
-                        <StackPanel Orientation="Horizontal">
-                            <icon:PackIconMaterial Kind="FileDocumentEditOutline" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <TextBlock Text="كشف حساب تفصيلي" FontSize="13" FontWeight="Bold"/>
-                        </StackPanel>
-                    </Button>
-                </UniformGrid>
-              
-            </Grid>
-        </Border>
+        <!-- الأزرار: الأساسي واحد، والباقي خط خارجي -->
+        <UniformGrid Grid.Row="2" Columns="3" Margin="0 12 0 0">
+            <Button Style="{StaticResource Ui.Button.Primary}" Margin="4 0" Command="{Binding AddCreditCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <icon:PackIconMaterial Kind="HandCoin" Width="16" Height="16" VerticalAlignment="Center"/>
+                    <TextBlock Text="صرف دفعة مالية" Margin="10 0 0 0"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Ui.Button.Outline}" Margin="4 0" Command="{Binding CloseTrainerAccountCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <icon:PackIconMaterial Kind="CheckAll" Width="16" Height="16" VerticalAlignment="Center"/>
+                    <TextBlock Text="ترصيد الحساب" Margin="10 0 0 0"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Ui.Button.Outline}" Margin="4 0" Command="{Binding ViewDetailCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <icon:PackIconMaterial Kind="FileDocumentEditOutline" Width="16" Height="16" VerticalAlignment="Center"/>
+                    <TextBlock Text="كشف حساب تفصيلي" Margin="10 0 0 0"/>
+                </StackPanel>
+            </Button>
+        </UniformGrid>
     </Grid>
 </UserControl>

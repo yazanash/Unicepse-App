@@ -14,64 +14,72 @@
         <Converters:EnumDisplayNameConverter x:Key="EnumToText"/>
         <BooleanToVisibilityConverter x:Key="boolToVis"/>
     </UserControl.Resources>
-    <Border Padding="5">
-    <Grid>
+
+    <Grid Margin="24 20">
         <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            
-            <Border Padding="10 5" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Grid.Column="0" Style="{DynamicResource BorderedIconBtn}" Command="{Binding BackCommand}" VerticalAlignment="Center" HorizontalAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <icons:PackIconMaterial VerticalAlignment="Center" HorizontalAlignment="Center" Kind="ArrowRight" Width="20" Height="20"/>
-                            <TextBlock Text="عودة" VerticalAlignment="Center" Margin="10 0" HorizontalAlignment="Center" FontSize="16" />
-                        </StackPanel>
-                    </Button>
-                    <TextBox Text="{Binding Name,UpdateSourceTrigger=PropertyChanged}" Margin="10 0" Width="200" Style="{DynamicResource textBoxStyle}"/>
-                    <ComboBox Width="150" Style="{DynamicResource ComboBoxStyle1}" 
-  ItemsSource="{Binding RoutineLevels,UpdateSourceTrigger=PropertyChanged}" Tag="المستوى"
-  SelectedItem="{Binding Level,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
-  ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}"
->
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- شريط الأدوات -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Style="{StaticResource Ui.Panel}" Margin="0 0 0 16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Style="{StaticResource Ui.Button.Outline}" Command="{Binding BackCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <icons:PackIconMaterial Kind="ArrowRight" Width="14" Height="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="عودة" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </Button>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12 0" VerticalAlignment="Center">
+                    <TextBox Width="240" Style="{StaticResource Ui.TextBox}" Tag="اسم البرنامج"
+                             Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+                    <ComboBox Width="210" Style="{StaticResource Ui.Select}" Tag="المستوى:" Margin="12 0 0 0"
+                              ItemsSource="{Binding RoutineLevels, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedItem="{Binding Level, UpdateSourceTrigger=PropertyChanged}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-
-
-                    <Button Visibility="{Binding IsEditable,Converter={StaticResource boolToVis}}" Width="100" Command="{Binding UpdateRoutineCommand}" Margin="10 0" Style="{DynamicResource AddBtn}" VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <icons:PackIconMaterial VerticalAlignment="Center" HorizontalAlignment="Center" Kind="ContentSaveOutline" Width="20" Height="20"/>
-                            <TextBlock Text="حفظ" VerticalAlignment="Center" Margin="10 0" HorizontalAlignment="Center" FontSize="16" />
-                        </StackPanel>
-                    </Button>
-                    <Button  Command="{Binding ExportCommand}" Style="{DynamicResource BorderedIconBtn}" VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <icons:PackIconMaterial VerticalAlignment="Center" HorizontalAlignment="Center" Kind="PrinterCheck" Width="20" Height="20"/>
-                            <TextBlock Text="تصدير" VerticalAlignment="Center" Margin="10 0" HorizontalAlignment="Center" FontSize="16" />
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding DeleteRoutineCommand}" Margin="10 0" Style="{DynamicResource BorderedIconBtn}" VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <icons:PackIconMaterial VerticalAlignment="Center" HorizontalAlignment="Center" Kind="TrashCan" Width="20" Height="20"/>
-                            <TextBlock Text="حذف" VerticalAlignment="Center" Margin="10 0" HorizontalAlignment="Center" FontSize="16" />
-                        </StackPanel>
-                    </Button>
-
                 </StackPanel>
-                
-            </Border>
-        <routinecomponent:DayGroupListView Grid.Column="0" Grid.Row="1" DataContext="{Binding RoutineDayGroupViewModel}"/>
-            <routinecomponent:RoutineItemsView Grid.Row="1" Grid.Column="1" DataContext="{Binding RoutineItemListViewModel}" />
 
-        </Grid>
-    </Border>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding UpdateRoutineCommand}"
+                            Visibility="{Binding IsEditable, Converter={StaticResource boolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <icons:PackIconMaterial Kind="ContentSaveOutline" Width="14" Height="14" VerticalAlignment="Center"/>
+                            <TextBlock Text="حفظ" Margin="8 0 0 0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource Ui.Button.Outline}" Margin="8 0 0 0" Command="{Binding ExportCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <icons:PackIconMaterial Kind="PrinterCheck" Width="14" Height="14" VerticalAlignment="Center"/>
+                            <TextBlock Text="تصدير" Margin="8 0 0 0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource Ui.Button.Danger}" Margin="8 0 0 0" Command="{Binding DeleteRoutineCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <icons:PackIconMaterial Kind="TrashCan" Width="14" Height="14" VerticalAlignment="Center"/>
+                            <TextBlock Text="حذف" Margin="8 0 0 0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <routinecomponent:DayGroupListView Grid.Column="0" Grid.Row="1" DataContext="{Binding RoutineDayGroupViewModel}"/>
+        <routinecomponent:RoutineItemsView Grid.Column="1" Grid.Row="1" Margin="16 0 0 0" DataContext="{Binding RoutineItemListViewModel}"/>
+    </Grid>
 </UserControl>

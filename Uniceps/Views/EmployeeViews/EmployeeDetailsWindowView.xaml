@@ -42,7 +42,7 @@
                                Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
-                            <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
 
@@ -51,7 +51,7 @@
                               Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
-                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
 
@@ -60,7 +60,7 @@
                                Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
-                            <TextBox Text="{Binding Year, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding Year, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
 
@@ -69,14 +69,14 @@
                                  Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
-                            <TextBox Text="{Binding SalaryValue, UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding SalaryValue, UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum}}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
                         <StackPanel  Grid.Row="1" Grid.Column="2" Margin="5">
                             <TextBlock Text="النسبة %"  Foreground="{DynamicResource Brush.Foreground}"
         Margin="0 0 0 8"
         FontSize="18"/>
-                            <TextBox Text="{Binding ParcentValue, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding ParcentValue, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
 
@@ -87,7 +87,7 @@
                                  Foreground="{DynamicResource Brush.Foreground}"
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
-                            <TextBox Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                            <TextBox Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.TextBox}"/>
 
                         </StackPanel>
 
@@ -97,7 +97,7 @@
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
                             <!--<TextBox Text="{Binding SubscribeDate, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>-->
-                            <DatePicker 
+                            <DatePicker  Style="{StaticResource Ui.DatePicker}"
                                  SelectedDate="{Binding StartDate, UpdateSourceTrigger=PropertyChanged}"
                                 />
                         </StackPanel>
@@ -106,7 +106,7 @@
                                 Margin="0 0 0 8"
                                 FontSize="18"/>
                             <WrapPanel Orientation="Horizontal">
-                                <RadioButton Style="{StaticResource RadioChoose}" IsChecked="{Binding IsSecertary}" >
+                                <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="{Binding IsSecertary}" >
                                     <RadioButton.Content>
                                         <!--<Border Padding="5" CornerRadius="10" BorderThickness="1" BorderBrush="#C14E00"> -->
                                         <StackPanel Orientation="Vertical">
@@ -118,7 +118,7 @@
 
                                     </RadioButton.Content>
                                 </RadioButton>
-                                <RadioButton Style="{StaticResource RadioChoose}" IsChecked="{Binding IsEmployee}">
+                                <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="{Binding IsEmployee}">
                                     <RadioButton.Content>
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock Text="موظف" TextAlignment="Center" FontSize="18"
@@ -127,7 +127,7 @@
 
                                     </RadioButton.Content>
                                 </RadioButton>
-                                <RadioButton Style="{StaticResource RadioChoose}" IsChecked="{Binding IsTrainer}">
+                                <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="{Binding IsTrainer}">
                                     <RadioButton.Content>
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock Text="مدرب" TextAlignment="Center" FontSize="18"
@@ -144,7 +144,7 @@
                                 Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
                                 FontSize="18"/>
                             <WrapPanel Orientation="Horizontal">
-                                <RadioButton Style="{StaticResource RadioChoose}" IsChecked="{Binding GenderMale}" >
+                                <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="{Binding GenderMale}" >
                                     <RadioButton.Content>
                                         <!--<Border Padding="5" CornerRadius="10" BorderThickness="1" BorderBrush="#C14E00"> -->
                                         <StackPanel Orientation="Horizontal">
@@ -157,7 +157,7 @@
 
                                     </RadioButton.Content>
                                 </RadioButton>
-                                <RadioButton Style="{StaticResource RadioChoose}" IsChecked="True">
+                                <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="True">
                                     <RadioButton.Content>
                                         <StackPanel Orientation="Horizontal">
                                             <Icon:PackIconMaterial Kind="FaceWoman" Width="25" Height="25" />
@@ -171,7 +171,7 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" HorizontalAlignment="Center">
-                            <Button Command="{Binding SubmitCommand}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.Row="4"   Content="حفظ"  HorizontalAlignment="Right">
+                            <Button Command="{Binding SubmitCommand}" Style="{StaticResource Ui.Button.PrimarySm}" Width="200" Grid.Column="0" Grid.Row="4"   Content="حفظ"  HorizontalAlignment="Right">
                             </Button>
                         </StackPanel>
                       

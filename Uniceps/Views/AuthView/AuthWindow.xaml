@@ -17,7 +17,7 @@
         WindowState="Normal"
         Background="Transparent"
         
-        Title="AuthWindow" Height="450" Width="800">
+        Title="AuthWindow" Height="450" Width="500">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
@@ -83,10 +83,9 @@
 
  </Border>-->
 
-        <Border Width="800" Height="450" CornerRadius="10" BorderThickness="1" BorderBrush="#787878">
+        <Border Width="500" Height="450" CornerRadius="10" BorderThickness="1" BorderBrush="#787878">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.5*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft" Grid.Column="0" Panel.ZIndex="1" VerticalAlignment="Top" Margin="10" HorizontalAlignment="Left">
@@ -94,54 +93,27 @@
                     <icons:PackIconMaterial Kind="WindowMinimize" Panel.ZIndex="2" MouseDown="Minimize_MouseUp" Width="15" Margin="5" Height="15" Foreground="{DynamicResource Brush.Foreground}"/>
 
                 </StackPanel>
-                <Border CornerRadius="10 0 0 10" Grid.Column="1" FlowDirection="LeftToRight">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="{DynamicResource Color.Surface}" Offset="0"/>
-                            <GradientStop Color="{DynamicResource Color.Surface}" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <Grid>
-                        <Canvas>
-                            <Polygon Points="0,20 230,140 0,270" Fill="{DynamicResource Brush.Primary}"/>
-                            <Polygon Points="100,400 200,370 180,450" Fill="{DynamicResource Brush.Primary}"/>
-                            <Ellipse Margin="250 400 0 0" Height="40" Width="40" Fill="{DynamicResource Brush.Primary}" />
-                            <Ellipse Margin="50 350 0 0" Height="20" Width="20" Fill="{DynamicResource Brush.Primary}" />
-                        </Canvas>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Uniceps" Style="{StaticResource textTitle}" />
-                            <TextBlock Text="login and join our verse" Style="{StaticResource normalText}" />
-                            <TextBlock Text="Welcome to TrioVesre" Style="{StaticResource normalText}" />
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
+                
 
                 <Border Background="{DynamicResource Brush.Surface}" CornerRadius="10 0 0 10" Grid.Column="0">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="اهلا بك من جديد" Style="{StaticResource textTitle}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0 20 " HorizontalAlignment="Center">
-
-                        </StackPanel>
-                        <TextBlock Text="تسجيل الدخول" Style="{StaticResource normalText}" Margin="0 10 0 15" Foreground="{DynamicResource Brush.Foreground}"/>
-                        <Border Style="{DynamicResource CardBorderStyle}" Padding="5 0" Margin=" 70 7">
-                            <Grid Margin="9 0">
+                    <StackPanel VerticalAlignment="Center" >
+                        <TextBlock Text="اهلا بك من جديد" HorizontalAlignment="Center" Style="{StaticResource Text.PageTitle}"/>
+ 
+                        <TextBlock Text="تسجيل الدخول" HorizontalAlignment="Center" Style="{StaticResource Text.Section}" Margin="0 10 0 15" Foreground="{DynamicResource Brush.Foreground}"/>
+                       
+                            <Grid  Margin=" 70 7">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <icons:PackIconMaterial Kind="AccountOutline" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" Width="20" Height="20"/>
-                                <!--<TextBlock Text="ادخل اسم المستخدم" Style="{StaticResource hintText}"
-                                   x:Name="lbl_username"
-                                    MouseDown="email_MouseDown"/>-->
-                                <!--<TextBox x:Name="email_txt"
-                                  Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"
-                                  TextChanged="email_txt_TextChanged" TabIndex="0"
-                                  Style="{StaticResource loginTextbox}" />-->
-                                <ComboBox Background="Transparent" BorderThickness="0"
+                                <Border Style="{StaticResource CardBorderStyle}"  Padding="15 3">
+                                    <icons:PackIconMaterial Kind="AccountOutline" VerticalAlignment="Center" Style="{StaticResource Ui.Nav.Icon}" Foreground="{DynamicResource Brush.Foreground}"/>
+                                </Border>
+                                
+                                <ComboBox 
                                    ItemsSource="{Binding Users}"
                                    SelectedItem="{Binding UserName}"
-                                   Margin="10 0 0 0 " Style="{DynamicResource ComboBoxStyle1}" Grid.Column="1">
+                                   Margin="10 0 0 0 " Style="{DynamicResource Ui.ComboBox}" Grid.Column="1">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding }" FontSize="18" Foreground="{DynamicResource Brush.Foreground}"/>
@@ -149,21 +121,21 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </Grid>
-                        </Border>
+                    
 
-                        <Border Style="{DynamicResource CardBorderStyle}" Margin=" 70 7">
-                            <Grid Margin="9 7">
+                            <Grid Margin=" 70 7">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <icons:PackIconMaterial Kind="LockOutline" Foreground="{DynamicResource Brush.Foreground}" Width="20" Height="20"/>
-                                <TextBlock x:Name="lbl_password" Text="ادخل كلمة المرور" Style="{StaticResource hintText}"
-                                   MouseDown="password_MouseDown" />
-                                <PasswordBox x:Name="password_txt" TabIndex="1"  PasswordChanged="password_txt_PasswordChanged" Style="{StaticResource loginPassTextbox}" />
+                            <Border Style="{StaticResource CardBorderStyle}"  Padding="15 3">
+                                <icons:PackIconMaterial Kind="LockOutline" VerticalAlignment="Center" Style="{StaticResource Ui.Nav.Icon}" Foreground="{DynamicResource Brush.Foreground}"/>
+                            </Border>
+                                <!--<TextBlock x:Name="lbl_password" Text="ادخل كلمة المرور" Style="{StaticResource Text.Label}"
+                                   MouseDown="password_MouseDown" />-->
+                                <PasswordBox  x:Name="password_txt" TabIndex="1" Grid.Column="1" Margin="10 0 0 0"  PasswordChanged="password_txt_PasswordChanged" Style="{StaticResource Ui.PasswordBox}" HorizontalAlignment="Stretch" />
                             </Grid>
-                        </Border>
-                        <Button x:Name="login_btn" Content="تسجيل دخول" Command="{Binding LoginCommand}" Style="{StaticResource signinBtn}"/>
+                        <Button x:Name="login_btn" Content="تسجيل دخول" HorizontalAlignment="Center" Command="{Binding LoginCommand}" Style="{StaticResource Ui.Button.Primary}"/>
                     </StackPanel>
                 </Border>
             </Grid>

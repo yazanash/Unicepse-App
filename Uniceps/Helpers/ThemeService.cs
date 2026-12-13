@@ -10,8 +10,8 @@ namespace Uniceps.Helpers
 {
     public class ThemeService
     {
-        private const string LightThemePath = "Resources/Theme/LightTheme.xaml";
-        private const string DarkThemePath = "Resources/Theme/DarkTheme.xaml";
+        private const string DarkThemePath = "/utlis/Dictionaries/ThemeSystem/DarkTheme.xaml";
+        private const string LightThemePath = "/utlis/Dictionaries/ThemeSystem/LightTheme.xaml";
         public static void ApplyTheme(AppTheme theme)
         {
             var dicts = Application.Current.Resources.MergedDictionaries;

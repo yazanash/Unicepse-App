@@ -49,7 +49,7 @@ namespace Uniceps.Commands.Employee
                     ParcentValue = _addEmployeeViewModel.ParcentValue,
                     SalaryValue = _addEmployeeViewModel.SalaryValue,
                     Phone = _addEmployeeViewModel.Phone,
-                    StartDate = _addEmployeeViewModel.StartDate,
+                    StartDate = _addEmployeeViewModel.StartDate.Date.AddDays(-1),
                     Position = _addEmployeeViewModel.Position,
                 };
                 if (_addEmployeeViewModel.IsEditMode && _addEmployeeViewModel.Employee != null)

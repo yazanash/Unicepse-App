@@ -1,14 +1,15 @@
-﻿using Uniceps.ViewModels.PlayersViewModels;
+﻿using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using Microsoft.Extensions.Logging;
 using Uniceps.Commands;
-using Uniceps.ViewModels;
 using Uniceps.Stores;
+using Uniceps.ViewModels;
+using Uniceps.ViewModels.PlayersViewModels;
 
 namespace Uniceps.Commands.Player
 {
@@ -28,7 +29,9 @@ namespace Uniceps.Commands.Player
             _playerListing.IsLoading = true;
             try
             {
+                var sw = Stopwatch.StartNew();
                 await _playerStore.GetAll();
+                Debug.WriteLine($"[PERF] GetAll (DB + store): {sw.ElapsedMilliseconds}ms");
             }
             catch
             {

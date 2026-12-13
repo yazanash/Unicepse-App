@@ -18,8 +18,7 @@
         <converters:EnumDisplayNameConverter x:Key="EnumToText"/>
     </UserControl.Resources>
 
-    <Border  Padding="10">
-        <Grid>
+        <Grid  Margin="24 20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
@@ -47,8 +46,9 @@
                  
                     <ComboBox  SelectedItem="{Binding SelectedFilter, UpdateSourceTrigger=PropertyChanged}" 
                                VerticalAlignment="Center" ItemsSource="{Binding FiltersList}"
-                               ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}" 
-                               Tag="التصنيف حسب" Grid.Row="1" Grid.Column="1" FlowDirection="RightToLeft" Style="{DynamicResource ComboBoxStyle1}" >
+                             
+                               Tag="التصنيف حسب" Grid.Row="1" Grid.Column="1" FlowDirection="RightToLeft" 
+                               Style="{DynamicResource Ui.Select}" >
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Converter={StaticResource EnumToText}}"/>
@@ -63,7 +63,7 @@
                             <ColumnDefinition Width="auto"/>
                             <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding AddEmployeeCommand}" Style="{StaticResource AddBtn}">
+                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding AddEmployeeCommand}" Style="{StaticResource Ui.Button.Primary}">
                             <StackPanel Orientation="Horizontal">
 
                                 <TextBlock Text="أضافة موظف" />
@@ -87,8 +87,7 @@
 
 
 
-            <Border   Grid.Row="4" Style="{DynamicResource StaticCardBorderStyle}">
-                <Grid  Grid.Row="3">
+                <Grid  Grid.Row="4" >
                     <custom:LoadingSpinner
                 IsLoading="{Binding IsLoading}"
                 Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
@@ -101,7 +100,7 @@
 
                         <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
 
-                        <DataGrid  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding TrainerList}" x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
+                        <DataGrid  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding TrainerList}" x:Name="PlayerDataGrid" Style="{DynamicResource Ui.DataGrid}" Grid.ColumnSpan="3">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="#" IsReadOnly="True"
                                     Width="auto"
@@ -143,7 +142,7 @@
                                         <DataTemplate>
 
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Command="{Binding OpenAccountCommand}" Style="{StaticResource GridremoveBtn}">
+                                                <Button Command="{Binding OpenAccountCommand}" Style="{StaticResource Ui.Button.OutlineSm}">
                                                     <TextBlock Text="عرض الصفحة الشخصية" FontSize="12"/>
                                                 </Button>
                                              
@@ -155,9 +154,8 @@
                         </DataGrid>
                     </Grid>
                 </Grid>
-            </Border>
+        
             <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="4" Title="لا يوجد موظفين / مدربين بعد" 
                          Caption="اضغط على زر اضافة موظف / مدرب وتتبع الرواتب والمسحوبات"/>
         </Grid>
-    </Border>
 </UserControl>

@@ -7,59 +7,61 @@
         mc:Ignorable="d"
         Background="{DynamicResource Brush.Background}"
         Title="تسجيل بصمة " Height="300" Width="300">
-    <Grid>
-        <GroupBox  Foreground="{DynamicResource Brush.Foreground}" BorderBrush="{DynamicResource Brush.Card}" BorderThickness="0"  Header="حالة التسجيل" Grid.Column="2" Grid.RowSpan="2">
-            <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="اللاعب المختار:" Foreground="{DynamicResource Brush.Foreground}" HorizontalAlignment="Center"/>
-                <TextBlock Text="{Binding CurrentPlayer.FullName}"  Foreground="{DynamicResource Brush.Foreground}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" Margin="0,5,0,15"/>
+    <Window.Resources>
+        <!-- نقطة خطوة: رمادية، وخضراء لما تنفعّل -->
+        <Style x:Key="StepDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Fill" Value="{DynamicResource Brush.BorderStrong}"/>
+        </Style>
+    </Window.Resources>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-                    <!-- Step 1 Light -->
-                    <Ellipse Width="25" Height="25" Margin="5">
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Setter Property="Fill" Value="LightGray"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsStep1Active}" Value="True">
-                                        <Setter Property="Fill" Value="Green"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
+    <Border Style="{StaticResource Ui.Card}" Margin="12" Padding="20">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="حالة التسجيل" Style="{StaticResource Ui.Text.Label}" HorizontalAlignment="Center"/>
+            <TextBlock Text="اللاعب المختار" Style="{StaticResource Ui.Text.Caption}" HorizontalAlignment="Center" Margin="0 12 0 0"/>
+            <TextBlock Text="{Binding CurrentPlayer.FullName}" Style="{StaticResource Ui.Text.Section}" FontSize="17"
+                       HorizontalAlignment="Center" Margin="0 4 0 16"/>
 
-                    <!-- Step 2 Light -->
-                    <Ellipse Width="25" Height="25" Margin="5">
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Setter Property="Fill" Value="LightGray"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsStep2Active}" Value="True">
-                                        <Setter Property="Fill" Value="Green"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-
-                    <!-- Step 3 Light -->
-                    <Ellipse Width="25" Height="25" Margin="5">
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Setter Property="Fill" Value="LightGray"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsStep3Active}" Value="True">
-                                        <Setter Property="Fill" Value="Green"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
-
-                <TextBlock Text="{Binding StatusMessage}"  Foreground="{DynamicResource Brush.Foreground}" HorizontalAlignment="Center" 
-                              TextWrapping="Wrap" TextAlignment="Center" Margin="10"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 0 0 10">
+                <Ellipse Style="{StaticResource StepDot}">
+                    <Ellipse.Resources>
+                        <Style TargetType="Ellipse" BasedOn="{StaticResource StepDot}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsStep1Active}" Value="True">
+                                    <Setter Property="Fill" Value="{DynamicResource Brush.Success}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Resources>
+                </Ellipse>
+                <Ellipse>
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse" BasedOn="{StaticResource StepDot}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsStep2Active}" Value="True">
+                                    <Setter Property="Fill" Value="{DynamicResource Brush.Success}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <Ellipse>
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse" BasedOn="{StaticResource StepDot}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsStep3Active}" Value="True">
+                                    <Setter Property="Fill" Value="{DynamicResource Brush.Success}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
             </StackPanel>
-        </GroupBox>
-    </Grid>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource Ui.Text.Body}" HorizontalAlignment="Center"
+                       TextWrapping="Wrap" TextAlignment="Center" Margin="0 8 0 0"/>
+        </StackPanel>
+    </Border>
 </Window>

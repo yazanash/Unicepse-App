@@ -15,106 +15,59 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
-
-
-
     </UserControl.Resources>
 
+    <Grid Margin="24 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
+        <StackPanel Grid.Row="0" Margin="0 0 0 20">
+            <TextBlock Text="سجل الحضور" Style="{StaticResource Ui.Text.PageTitle}"/>
+            <TextBlock Text="حركة دخول وخروج اللاعبين" Style="{StaticResource Ui.Text.PageSubtitle}"/>
+        </StackPanel>
 
-    <Border  Padding="5" x:Name="parent">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+        <cs:CustomTextBox Grid.Row="1" Margin="0 0 0 16" Hint="ابحث هنا"
+                          DataContext="{Binding SearchBox, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <Border Grid.ColumnSpan="2" FlowDirection="RightToLeft"  Padding="5" Margin="0 0 0 5" >
+        <Grid Grid.Row="2">
+            <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                   Color="{DynamicResource Brush.Primary}"/>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                           Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
 
+                <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                          ItemsSource="{Binding PlayerList}" SelectedItem="{Binding SelectedPlayer}" CanUserReorderColumns="True"
+                          Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Width="70" IsReadOnly="True" CanUserResize="False"
+                                            Binding="{Binding Id}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-                    <Border CornerRadius="20" Margin="10 5"  Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Top">
-                        <cs:CustomTextBox Hint="ابحث هنا"  DataContext="{Binding SearchBox,UpdateSourceTrigger=PropertyChanged}"/>
-                    </Border>
+                        <DataGridTemplateColumn Header="الاسم" Width="1.5*" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="9" Height="9" VerticalAlignment="Center" Fill="{Binding IsLogged}"/>
+                                        <TextBlock Margin="10 0 0 0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Text="{Binding PlayerName}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
-
-
-
-                </Grid>
-
-            </Border>
-
-
-
-            <Border   Grid.Row="4" Margin="5 10" Style="{DynamicResource StaticCardBorderStyle}">
-                <Grid  Grid.Row="4">
-                    <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-                    <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="13*"/>
-                            <ColumnDefinition Width="20*"/>
-                            <ColumnDefinition Width="7*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-                        <DataGrid   Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}" 
-                                    FlowDirection="RightToLeft" ItemsSource="{Binding PlayerList}" 
-                                    CanUserReorderColumns="True"
-                                    SelectedItem="{Binding SelectedPlayer}"
-                                    x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                    CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                    ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" IsReadOnly="True"
-                                    Width="auto"
-                                    Binding="{Binding Id}"
-                                    CanUserResize="False"/>
-
-                                <DataGridTemplateColumn Header="الاسم" Width="1.5*" IsReadOnly="True">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="10" Height="10" Margin="0 0 0 0" Background="{Binding IsLogged}" CornerRadius="50">
-                                                </Border>
-                                                <TextBlock Margin="10 0 0 0" Text="{Binding PlayerName}" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="التاريخ" IsReadOnly="True"
-                                     Binding="{Binding Date}"
-                                    Width="*"
-                                    />
-                                <DataGridTextColumn Header="وقت الدخول" IsReadOnly="True"
-                                     Binding="{Binding loginTime}"
-                                    Width="*"
-                                    />
-                                <DataGridTextColumn Header="وقت الخروج" IsReadOnly="True"
-                                     Binding="{Binding logoutTime}"
-                                    Width="auto"
-                                    />
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Grid>
-                </Grid>
-            </Border>
+                        <DataGridTextColumn Header="التاريخ" Width="*" IsReadOnly="True"
+                                            Binding="{Binding Date}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="وقت الدخول" Width="*" IsReadOnly="True"
+                                            Binding="{Binding loginTime}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                        <DataGridTextColumn Header="وقت الخروج" Width="*" IsReadOnly="True"
+                                            Binding="{Binding logoutTime}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
         </Grid>
-    </Border>
+    </Grid>
 </UserControl>

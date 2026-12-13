@@ -11,74 +11,53 @@
         Background="{DynamicResource Brush.Background}"
         Title="تسجيل دفعة" Height="450" Width="700">
     <Window.Resources>
-
         <conv:NumberFormatConverter x:Key="convertNum"/>
-
     </Window.Resources>
-    <Border>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
 
-            <Border  Grid.Column="1"  Grid.Row="2" Style="{DynamicResource CardBorderStyle}"  Margin="5">
-                <DockPanel>
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="معلومات الدفع" Foreground="{DynamicResource Brush.Foreground}" Margin="5" FontSize="18" DockPanel.Dock="Top"/>
-                    <StackPanel>
-                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
-                            <TextBlock Text="قيمة الدفعة" 
-                                 Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                 FontSize="13"/>
-                            <TextBox  Text="{Binding PaymentValue, UpdateSourceTrigger=PropertyChanged,Converter={StaticResource convertNum }}" Style="{StaticResource textBoxStyle}"/>
+        <!-- الاشتراكات الغير مدفوعة.
+             SubscriptionListBoxItemContainerStyle1 ما شفته (مو من القواميس اللي بعتّها)، فتركتو كما هو.
+             ابعتلي تعريفه وبحوّله لـ DataTemplate -->
+        <Border Grid.Column="0" Style="{StaticResource Ui.Card}" Padding="16">
+            <DockPanel>
+                <TextBlock Text="الاشتراكات الغير مدفوعة" Style="{StaticResource Ui.Text.Section}" FontSize="16"
+                           DockPanel.Dock="Top" Margin="0 0 0 12"/>
+                <ListView ScrollViewer.CanContentScroll="True"
+                          SelectedItem="{Binding SelectedSubscription, UpdateSourceTrigger=PropertyChanged}"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          Background="Transparent" BorderThickness="0"
+                          ItemsSource="{Binding SubscriptionList}"
+                          ItemContainerStyle="{DynamicResource SubscriptionListBoxItemContainerStyle1}"/>
+            </DockPanel>
+        </Border>
 
-                        </StackPanel>
-                        <StackPanel  Grid.Row="0" Grid.Column="1" Margin="5">
-                            <TextBlock Text="البيان" Foreground="{DynamicResource Brush.Foreground}"
-                                 Margin="0 0 0 8"
-                                 FontSize="13"/>
-                            <TextBox Text="{Binding Descriptiones, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+        <!-- معلومات الدفع -->
+        <Border Grid.Column="1" Style="{StaticResource Ui.Card}" Padding="24" Margin="12 0 0 0">
+            <StackPanel>
+                <TextBlock Text="معلومات الدفع" Style="{StaticResource Ui.Text.Section}" Margin="0 0 0 20"/>
 
-                        </StackPanel>
-                        <StackPanel Grid.Row="1" Grid.Column="0"  Margin="5">
+                <TextBlock Text="قيمة الدفعة" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                <TextBox Style="{StaticResource Ui.TextBox}" Margin="0 0 0 16"
+                         Text="{Binding PaymentValue, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource convertNum}}"/>
 
-                            <TextBlock Text="تاريخ الدفعة" 
-                                 Margin="0 0 0 5" Foreground="{DynamicResource Brush.Foreground}"
-                                 FontSize="13"/>
-                            <DatePicker 
-                                  SelectedDate="{Binding PayDate, UpdateSourceTrigger=PropertyChanged}"
-                                 />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="2" Margin="0 20 0 0" HorizontalAlignment="Center">
-                            <Button Command="{Binding SubmitCommand}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.Row="4"  Content="حفظ"  HorizontalAlignment="Right">
-                            </Button>
-                        </StackPanel>
-                      
-                    </StackPanel>
+                <TextBlock Text="البيان" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                <TextBox Style="{StaticResource Ui.TextBox}" Margin="0 0 0 16"
+                         Text="{Binding Descriptiones, UpdateSourceTrigger=PropertyChanged}"/>
 
-                </DockPanel>
-            </Border>
-            <Border Grid.Row="0" Grid.Column="0"  Margin="5" Style="{DynamicResource StaticCardBorderStyle}">
-                <DockPanel>
-                    <TextBlock  Text="الاشتراكات الغير مدفوعة" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" Margin="5" DockPanel.Dock="Top"/>
-                    <!--<ScrollViewer DockPanel.Dock="Top" >-->
-                    <ListView ScrollViewer.CanContentScroll="True"
-                      SelectedItem="{Binding SelectedSubscription,UpdateSourceTrigger=PropertyChanged}"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0"
-                ItemsSource="{Binding SubscriptionList}" ItemContainerStyle="{DynamicResource SubscriptionListBoxItemContainerStyle1}" >
-                    </ListView>
+                <TextBlock Text="تاريخ الدفعة" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                <DatePicker Style="{StaticResource Ui.DatePicker}" Margin="0 0 0 8"
+                            SelectedDate="{Binding PayDate, UpdateSourceTrigger=PropertyChanged}"/>
 
-                </DockPanel>
-            </Border>
-        </Grid>
-
-
-
-    </Border>
+                <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding SubmitCommand}" Content="حفظ"
+                        Width="200" HorizontalAlignment="Center" Margin="0 20 0 0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
 
 </Window>

@@ -39,13 +39,8 @@ namespace Uniceps.Views.AuthView
         {
             if (!string.IsNullOrEmpty(password_txt.Password) && password_txt.Password.Length > 0)
             {
-                lbl_password.Visibility = Visibility.Hidden;
                 if (this.DataContext != null)
                 { ((dynamic)this.DataContext).Password = ((PasswordBox)sender).Password; }
-            }
-            else
-            {
-                lbl_password.Visibility = Visibility.Visible;
             }
         }
         private void email_txt_TextChanged(object sender, RoutedEventArgs e)

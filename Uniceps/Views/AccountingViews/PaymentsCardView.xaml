@@ -8,64 +8,66 @@
              xmlns:custom="clr-namespace:LoadingSpinnerControl;assembly=LoadingSpinnerControl"
              mc:Ignorable="d" 
              FlowDirection="RightToLeft"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Background="{StaticResource Brush.Background}">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
         <converters:NumberFormatConverter x:Key="convertNum"/>
     </UserControl.Resources>
-    <DockPanel>
-        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
-            <TextBlock Text="الايرادات"  HorizontalAlignment="Left" Margin="10" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" DockPanel.Dock="Left"/>
+    <Border Style="{StaticResource Ui.Card}" Padding="0" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        </StackPanel>
-
-        <Border Style="{DynamicResource StaticCardBorderStyle}">
-        <Grid >
-            <custom:LoadingSpinner
-                IsLoading="{Binding IsLoading}"
-                Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
-            <Grid Visibility="{Binding IsLoading ,Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+            <Grid Grid.Row="0" Margin="20 16">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="13*"/>
-                    <ColumnDefinition Width="20*"/>
-                    <ColumnDefinition Width="7*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-
-                <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Left" Visibility="{Binding HasErrorMessage , Converter={StaticResource BoolToVis}}" Foreground="Red" Grid.Column="2" Margin="140,0,0,0"/>
-
-
-                <DataGrid  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding PaymentsList}" x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="#" IsReadOnly="True"
-                                    Width="auto"
-                                    Binding="{Binding Order}"
-                                    CanUserResize="False"/>
-
-                        <DataGridTemplateColumn Header="اسم اللاعب" Width="*" IsReadOnly="True">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding PlayerName}" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                      
-                        <DataGridTextColumn Header="تاريخ الدفعة" IsReadOnly="True"
-                                     Binding="{Binding IssueDate}"
-                                    Width="*"
-                                    />
-                        <DataGridTextColumn Header="الدفعة" IsReadOnly="True"
-                                     Binding="{Binding PayVal,Converter={StaticResource convertNum}}"
-                                    Width="*"
-                                    />
-
-
-                    </DataGrid.Columns>
-                </DataGrid>
+                <TextBlock Text="الإيرادات" Style="{StaticResource Ui.Text.Section}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Style="{StaticResource Ui.Text.Caption}" VerticalAlignment="Center"
+                           Text="{Binding PaymentsList.Count, StringFormat='{}{0} دفعات'}"/>
             </Grid>
+
+            <Grid Grid.Row="1">
+                <custom:LoadingSpinner IsLoading="{Binding IsLoading}" Diameter="100" Thickness="3"
+                                       Color="{DynamicResource Brush.Primary}"/>
+                <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                    <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Ui.Text.Danger}"
+                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 24 0 0"
+                               Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVis}}"/>
+
+                    <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid.Embedded}"
+                              ItemsSource="{Binding PaymentsList}"
+                              Visibility="{Binding HasErrorMessage, Converter={StaticResource InverseBooleanToVisibalityConverter}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Width="Auto" IsReadOnly="True" CanUserResize="False"
+                                                Binding="{Binding Order}"
+                                                ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                            <DataGridTextColumn Header="اسم اللاعب" Width="1.4*" IsReadOnly="True"
+                                                Binding="{Binding PlayerName}"
+                                                ElementStyle="{StaticResource Ui.Cell.Strong}"/>
+                            <DataGridTextColumn Header="تاريخ الدفعة" Width="*" IsReadOnly="True"
+                                                Binding="{Binding IssueDate}"
+                                                ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+                            <DataGridTextColumn Header="الدفعة" Width="*" IsReadOnly="True"
+                                                Binding="{Binding PayVal, Converter={StaticResource convertNum}}"
+                                                ElementStyle="{StaticResource Ui.Cell.Strong}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource Ui.Table.Footer}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="الإجمالي" Style="{StaticResource Ui.Text.Body}" FontWeight="SemiBold" Margin="0 0 16 0"/>
+                    <TextBlock Style="{StaticResource Ui.Text.Accent}" FontWeight="Bold"
+                               Text="{Binding DataContext.PaymentsCard, RelativeSource={RelativeSource AncestorType={x:Type local:AccountingState}}, Converter={StaticResource convertNum}}"/>
+                </StackPanel>
+            </Border>
         </Grid>
-        </Border>
-    </DockPanel>
+    </Border>
 </UserControl>

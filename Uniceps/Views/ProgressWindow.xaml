@@ -9,34 +9,24 @@
         FlowDirection="RightToLeft"
         Background="{DynamicResource Brush.Surface}"
         Title="Updater" Width="450" Height="450" >
-    <Border  CornerRadius="10">
-        <StackPanel Margin="25">
-            
+    <Border Style="{StaticResource Ui.Card}" Margin="16" Padding="24">
+        <StackPanel>
+            <TextBlock Text="إصدار جديد متاح!" Style="{StaticResource Ui.Text.Section}" FontSize="22"
+                       Foreground="{DynamicResource Brush.AccentText}" HorizontalAlignment="Center"/>
 
-            <TextBlock Text="إصدار جديد متاح!" 
-                   FontWeight="Bold" HorizontalAlignment="Center" 
-                   FontSize="22" Foreground="{DynamicResource Brush.Primary}"/>
-
-            <Border Background="{DynamicResource Brush.Primary}" HorizontalAlignment="Center" 
-                Padding="10 2" CornerRadius="5" Margin="0 10">
-                <TextBlock  Text="{Binding AppVersion}" Foreground="White" 
-                       FontWeight="Bold" FontSize="12"/>
+            <Border Style="{StaticResource Ui.Badge}" HorizontalAlignment="Center" Margin="0 10 0 0"
+                    Background="{DynamicResource Brush.Tile}" BorderBrush="Transparent">
+                <TextBlock Text="{Binding AppVersion}" Style="{StaticResource Ui.Text.Accent}" FontWeight="Bold" FontSize="12"/>
             </Border>
 
-            <Separator Background="{DynamicResource Brush.Border}" Margin="0 10"/>
+            <Border Style="{StaticResource Ui.Divider}" Margin="0 18"/>
 
-            <TextBlock Text="ما الجديد في هذا الإصدار:" 
-                   Foreground="{DynamicResource Brush.Foreground}" 
-                   FontSize="14" FontWeight="Bold" Margin="0 5"/>
+            <TextBlock Text="ما الجديد في هذا الإصدار" Style="{StaticResource Ui.Text.Body}" FontWeight="SemiBold" Margin="0 0 0 8"/>
 
-            <Border Style="{DynamicResource CardBorderStyle}"
-                CornerRadius="5" Height="150" Padding="10">
+            <Border Style="{StaticResource Ui.Panel}" Height="150">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <TextBlock Name="changeLogText" 
-                           Text="{Binding ChangeLog}" 
-                           Foreground="{DynamicResource Brush.Foreground}" 
-                           FontSize="13" TextWrapping="Wrap" LineHeight="20"
-                          />
+                    <TextBlock Name="changeLogText" Text="{Binding ChangeLog}" Style="{StaticResource Ui.Text.Body}"
+                               TextWrapping="Wrap" LineHeight="22"/>
                 </ScrollViewer>
             </Border>
 
@@ -45,14 +35,10 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-
-                <Button Content="تحديث الآن" HorizontalAlignment="Stretch" Grid.Column="1" Margin="5 0"
-                    Style="{DynamicResource FormButton}" 
-                    Command="{Binding UpdateCommand}" Height="40"/>
-
-                <Button Content="لاحقاً" Grid.Column="0" Margin="5 0"
-                    Style="{DynamicResource ScFormButton}" 
-                    Click="Button_Click" Height="40"/>
+                <Button Grid.Column="0" Content="لاحقاً" Margin="0 0 0 0"
+                        Style="{StaticResource Ui.Button.Outline}" Click="Button_Click" MinHeight="40"/>
+                <Button Grid.Column="1" Content="تحديث الآن" Margin="8 0 0 0"
+                        Style="{StaticResource Ui.Button.Primary}" Command="{Binding UpdateCommand}" MinHeight="40"/>
             </Grid>
         </StackPanel>
     </Border>

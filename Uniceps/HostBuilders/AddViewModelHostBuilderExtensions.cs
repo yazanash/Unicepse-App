@@ -46,9 +46,9 @@ namespace Uniceps.HostBuilders
                     DataContext = s.GetRequiredService<LoginViewModel>(),
                 });
                 services.AddTransient<MainWindowViewModel>();
-                services.AddTransient<LoginViewModel>();
+                services.AddSingleton<LoginViewModel>();
                 services.AddTransient<AppInfoViewModel>();
-                services.AddTransient<SplashScreenViewModel>();
+                services.AddSingleton<SplashScreenViewModel>();
                 services.AddTransient<HomeViewModel>();
                 services.AddTransient<DashboardViewModel>();
                 services.AddTransient<PremiumViewModel>();
@@ -72,6 +72,7 @@ namespace Uniceps.HostBuilders
 
                 //attendance
                 services.AddTransient<PlayerAttendenceViewModel>();
+                services.AddTransient<KeyDialogViewModel>();
 
                 //subscriptions
                 services.AddTransient<SubscriptionMainViewModel>();
@@ -111,7 +112,7 @@ namespace Uniceps.HostBuilders
                 services.AddTransient<MounthlyReportViewModel>();
 
 
-
+                services.AddTransient<EnrollFingerprintViewModel>();
 
                 //routine
                 services.AddTransient<ExportDialogViewModel>();
@@ -122,6 +123,7 @@ namespace Uniceps.HostBuilders
                 services.AddTransient<SetModelItemsListViewModel>();
                 services.AddTransient<RoutineListViewModel>();
                 services.AddTransient<ExercisesListViewModel>();
+                services.AddTransient<CreateRoutineViewModel>();
             });
             return _hostBuilder;
         }

@@ -8,63 +8,82 @@
              FlowDirection="RightToLeft"
               xmlns:icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
              d:DesignWidth="800">
-    <Border Style="{DynamicResource CardBorderStyle}">
-        <ScrollViewer>
-            <Grid >
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                </Grid.RowDefinitions>
+    <Border Style="{StaticResource Ui.Card}" Padding="24">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
 
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="اجمالي الايرادات" FontWeight="Bold" Grid.Column="0" Margin="5"/>
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" Text="{Binding TotalIncome, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}"  Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
+                <!-- الإيرادات -->
+                <TextBlock Text="الإيرادات" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 4"/>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="إجمالي الإيرادات" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding TotalIncome, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="إيرادات محجوزة للشهر القادم" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding IncomeForNextMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="أرباح مستحقة للشهر الحالي" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding IncomeForThisMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="إيرادات محجوزة من الشهر السابق" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding IncomeFromLastMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="إيرادات أخرى" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding OtherRevenue, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}" BorderThickness="0">
+                    <Grid>
+                        <TextBlock Text="صافي الإيرادات" Style="{StaticResource Ui.Text.Success}" FontWeight="Bold" FontSize="15"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource Brush.Success}"
+                                   Text="{Binding EarnNet, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
 
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="ايرادات محجوزة للشهر القادم" FontWeight="Bold" Grid.Row="1" Grid.Column="0" Margin="5"/>
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" Text="{Binding IncomeForNextMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
+                <!-- المصاريف -->
+                <TextBlock Text="المصاريف" Style="{StaticResource Ui.Text.Label}" Margin="0 16 0 4"/>
+                <Border Style="{StaticResource Ui.Row}">
+                    <Grid>
+                        <TextBlock Text="المدفوع من الرواتب والأجور الكلي" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold"
+                                   Text="{Binding PaidSalaries, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Ui.Row}" BorderThickness="0">
+                    <Grid>
+                        <TextBlock Text="المصاريف" Style="{StaticResource Ui.Text.Body}"/>
+                        <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Danger}"
+                                   Text="{Binding Expenses, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
 
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="ارباح مستحقة للشهر الحالي" FontWeight="Bold" Grid.Row="2" Grid.Column="0" Margin="5"/>
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  Text="{Binding IncomeForThisMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
+                <!-- الصافي -->
+                <Border Style="{StaticResource Ui.Card.Active}" Margin="0 16 0 0" Padding="18 14">
+                    <Grid>
+                        <TextBlock Text="الصافي" Style="{StaticResource Ui.Text.Accent}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock HorizontalAlignment="Right" Style="{StaticResource Ui.Text.Stat}" FontSize="24"
+                                   Text="{Binding ActualNetIncome, StringFormat={}{0:C0}, ConverterCulture=ar-SY, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </Border>
 
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="ايرادات محجوزة من الشهر السابق" FontWeight="Bold" Grid.Row="3" Grid.Column="0" Margin="5"/>
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" Text="{Binding IncomeFromLastMonth, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="ايرادات اخرى" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="5"/>
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" Text="{Binding OtherRevenue, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  FontSize="16" Text="صافي الايرادات" FontWeight="Bold" Grid.Row="5" Grid.Column="0" Margin="5"/>
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  Text="{Binding EarnNet, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="5" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-
-               
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  FontSize="16" Text="المدفوع من الرواتب والاجور الكلي" FontWeight="Bold" Grid.Row="6" Grid.Column="0" Margin="5"/>
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" Text="{Binding PaidSalaries, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="6" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  FontSize="16" Text="المصاريف" FontWeight="Bold" Grid.Row="7" Grid.Column="0" Margin="5"/>
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  Text="{Binding Expenses, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="7" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-                <TextBlock  Foreground="{DynamicResource Brush.Foreground}" FontSize="16" Text="الصافي " FontWeight="Bold" Grid.Row="8" Grid.Column="0" Margin="5"/>
-                <TextBlock Foreground="{DynamicResource Brush.Foreground}"  Text="{Binding ActualNetIncome, StringFormat={}{0:C0}, ConverterCulture=ar-SY,UpdateSourceTrigger=PropertyChanged}" Grid.Row="8" Grid.Column="2" FontWeight="Bold" FontSize="16" Margin="5"/>
-
-               
-            </Grid>
+            </StackPanel>
         </ScrollViewer>
-
     </Border>
 </UserControl>

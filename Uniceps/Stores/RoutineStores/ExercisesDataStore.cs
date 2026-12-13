@@ -24,6 +24,8 @@ namespace Uniceps.Stores.RoutineStores
         private readonly List<ExerciseV2> _exercises;
         public IEnumerable<ExerciseV2> Exercises => _exercises;
 
+
+
         private readonly List<MuscleGroupV2> _muscleGroups;
         public IEnumerable<MuscleGroupV2> MuscleGroups => _muscleGroups;
 

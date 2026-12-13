@@ -35,7 +35,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="المصاريف"  HorizontalAlignment="Left" Margin="10" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" DockPanel.Dock="Left"/>
+                    <TextBlock Text="المصاريف" Style="{StaticResource Text.PageTitle}" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
 
                     <Grid Grid.Column="3">
                         <Grid.ColumnDefinitions>
@@ -44,7 +44,7 @@
                             <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight" Command="{Binding AddExpensesCommand}" Style="{StaticResource AddBtn}">
+                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight" Command="{Binding AddExpensesCommand}" Style="{StaticResource Ui.Button.Primary}">
                             <StackPanel Orientation="Horizontal">
 
                                 <TextBlock Text="أضافة مصروف" />
@@ -92,10 +92,7 @@
                         <DataGrid  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"
                                    FlowDirection="RightToLeft" ItemsSource="{Binding ExpenseList}"
                                    SelectedItem="{Binding SelectedExpenses,UpdateSourceTrigger=PropertyChanged}"
-                                   x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}"
-                                   CellStyle="{DynamicResource DataGridCellStyle1}"
-                                   ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}"
-                                   RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
+                                   x:Name="PlayerDataGrid"  Style="{StaticResource Ui.DataGrid}" Grid.ColumnSpan="3">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="#" IsReadOnly="True"
                                     Width="auto"
@@ -127,11 +124,11 @@
                                         <DataTemplate>
 
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Command="{Binding EditExpensesCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
+                                                <Button Command="{Binding EditExpensesCommand}" Style="{StaticResource Ui.Button.Icon}">
+                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource Ui.Grid.Icon}"/>
                                                 </Button>
-                                                <Button Command="{Binding DeleteExpensesCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource GridBtnIcon}"/>
+                                                <Button Command="{Binding DeleteExpensesCommand}" Style="{StaticResource Ui.Button.DangerSm}">
+                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource Ui.Grid.Icon}"/>
                                                 </Button>
                                             </StackPanel>
                                         </DataTemplate>

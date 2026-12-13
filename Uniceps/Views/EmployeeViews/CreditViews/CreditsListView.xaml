@@ -31,7 +31,7 @@
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
                         <TextBlock Text="المسحوبات" Foreground="{DynamicResource Brush.Foreground}" HorizontalAlignment="Left" Margin="10" FontSize="18" DockPanel.Dock="Left"/>
                         
-                        <Button Grid.Column="0" Margin="5 0"  Command="{Binding CreateCreditsCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}">
+                        <Button Grid.Column="0" Margin="5 0"  Command="{Binding CreateCreditsCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource Ui.Button.Primary}">
 
                             <StackPanel Orientation="Horizontal">
 
@@ -58,9 +58,7 @@
                                     FlowDirection="RightToLeft" ItemsSource="{Binding Credits}" 
                                     CanUserReorderColumns="True"
                                         SelectedItem="{Binding SelectedCredit,UpdateSourceTrigger=PropertyChanged}"
-                                    x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" 
-                                    CellStyle="{DynamicResource DataGridCellStyle1}" 
-                                    ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
+                                    x:Name="PlayerDataGrid"  Style="{StaticResource Ui.DataGrid}" Grid.ColumnSpan="3">
 
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="#" IsReadOnly="True"
@@ -93,11 +91,11 @@
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" x:Name="menu">
-                                                    <Button Command="{Binding EditCommand}" Style="{StaticResource GridEditBtn}">
-                                                        <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
+                                                    <Button Command="{Binding EditCommand}" Style="{StaticResource Ui.Button.Icon}">
+                                                        <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource Ui.Grid.Icon}"/>
                                                     </Button>
-                                                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource GridEditBtn}">
-                                                        <Icon:PackIconMaterial Kind="TrashCan" Style="{StaticResource GridBtnIcon}"/>
+                                                        <Button Command="{Binding DeleteCommand}" Style="{StaticResource Ui.Button.Icon}">
+                                                        <Icon:PackIconMaterial Kind="TrashCan" Style="{StaticResource Ui.Grid.Icon}"/>
                                                     </Button>
                                                     <!--<Button Command="{Binding DeleteCommand}" Style="{StaticResource GridremoveBtn}">
                                                     <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource GridBtnIcon}"/>

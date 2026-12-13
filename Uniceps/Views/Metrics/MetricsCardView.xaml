@@ -11,72 +11,68 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="bolToVs"/>
     </UserControl.Resources>
-    <Border  Background="{DynamicResource Brush.Background}" CornerRadius="{DynamicResource Radius.Small}" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" >
 
-                <DockPanel  >
-                    <Grid DockPanel.Dock="Top" Margin="0 0 0 5">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="auto"/>
-                </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="سجل القياسات"  HorizontalAlignment="Left" Margin="10" Foreground="{DynamicResource Brush.Foreground}" FontSize="18" DockPanel.Dock="Left"/>
-                <ComboBox Style="{DynamicResource ComboBoxStyle1}"  HorizontalAlignment="Center"
-                   ItemsSource="{Binding Metrics}" Grid.Column="1" VerticalAlignment="Center"
-             SelectedItem="{Binding SelectedMetric,UpdateSourceTrigger=PropertyChanged}"
-             ItemContainerStyle="{DynamicResource ComboBoxItemContainerStyle1}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding CheckDate}" FontSize="14" FontWeight="SemiBold"  />
-                                <Button Command="{Binding EditCommand}" Style="{StaticResource GridEditBtn}">
-                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
-                                </Button>
-                            </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+        <!-- العنوان + اختيار القياس + إضافة -->
+        <Grid Grid.Row="0" Margin="0 0 0 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="2" VerticalAlignment="Center" Margin="5 0"  Command="{Binding AddMetricsCommand}"  FlowDirection="LeftToRight"  Style="{StaticResource AddBtn}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="أضافة قياس" />
-                                <Icon:PackIconMaterial Kind="Plus"
-                                       Width="11"
-                                       Height="11"
-                                       Margin="8 0 0 1"
-                                       VerticalAlignment="Center"/>
-                            </StackPanel>
+            <TextBlock Grid.Column="0" Text="سجل القياسات" Style="{StaticResource Ui.Text.PageTitle}" FontSize="20" VerticalAlignment="Center"/>
 
-                        </Button>
-                    </Grid>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+            <ComboBox Grid.Column="1" Style="{StaticResource Ui.ComboBox}" Width="280" HorizontalAlignment="Center"
+                      ItemsSource="{Binding Metrics}"
+                      SelectedItem="{Binding SelectedMetric, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding CheckDate}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button Command="{Binding EditCommand}" Style="{StaticResource Ui.Button.Ghost}"
+                                    Padding="6" MinHeight="28" Margin="12 0 0 0" ToolTip="تعديل">
+                                <Icon:PackIconMaterial Kind="Pencil" Width="12" Height="12"/>
+                            </Button>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
 
-                <Border Style="{DynamicResource StaticCardBorderStyle}" Grid.Row="1"   Grid.Column="0">
-                         <comp:MetricCard DataContext="{Binding SelectedMetric,UpdateSourceTrigger=PropertyChanged}" />
-                    </Border>
-                <Border Grid.Row="1" Margin="10 0"  Grid.Column="1" Style="{DynamicResource StaticCardBorderStyle}" >
-                        <Image Stretch="UniformToFill" Source="pack://application:,,,/Resources/Assets/Metric/body_front.png" 
-                                    RenderOptions.BitmapScalingMode="HighQuality"
-                               HorizontalAlignment="Center"
-                                                   RenderOptions.EdgeMode="Aliased"/>
-                    </Border>
-                <Border Grid.Row="1"  Grid.Column="2" Style="{DynamicResource StaticCardBorderStyle}" >
-                        <compon:MetricCardArms DataContext="{Binding SelectedMetric,UpdateSourceTrigger=PropertyChanged}" />
-                    </Border>
-                </Grid>
-                    
+            <Button Grid.Column="2" Style="{StaticResource Ui.Button.Primary}" Command="{Binding AddMetricsCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <Icon:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="أضافة قياس" Margin="8 0 0 0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
 
-            </DockPanel>
+        <!-- القياسات: أساسية | مجسم الجسم | أطراف -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Ui.Card}" Padding="16">
+                <comp:MetricCard DataContext="{Binding SelectedMetric, UpdateSourceTrigger=PropertyChanged}"/>
             </Border>
-           
+
+            <Border Grid.Column="1" Style="{StaticResource Ui.Panel}" Margin="12 0">
+                <Image Stretch="Uniform" Source="pack://application:,,,/Resources/Assets/Metric/body_front.png"
+                       RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center"/>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Ui.Card}" Padding="16">
+                <compon:MetricCardArms DataContext="{Binding SelectedMetric, UpdateSourceTrigger=PropertyChanged}"/>
+            </Border>
+        </Grid>
+    </Grid>
+
 </UserControl>

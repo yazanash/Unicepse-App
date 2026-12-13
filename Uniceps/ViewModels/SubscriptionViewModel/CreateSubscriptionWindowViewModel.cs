@@ -13,6 +13,7 @@ using Uniceps.navigation.DialogService;
 using Uniceps.navigation.Extensions;
 using Uniceps.Stores;
 using Uniceps.utlis.common;
+using Uniceps.utlis.Components.PlayerPicker;
 using Uniceps.ViewModels.Employee.TrainersViewModels;
 using Uniceps.ViewModels.PlayersViewModels;
 using Uniceps.ViewModels.SportsViewModels;
@@ -22,19 +23,21 @@ using Uniceps.Views.SportViews;
 
 namespace Uniceps.ViewModels.SubscriptionViewModel
 {
-    public class CreateSubscriptionWindowViewModel : ErrorNotifyViewModelBase,IQueryAttributable
+    public class CreateSubscriptionWindowViewModel : ErrorNotifyViewModelBase, IQueryAttributable
     {
         private readonly IDialogService _dialogService;
         private readonly SportDataStore _sportDataStore;
         private readonly ObservableCollection<SportListItemViewModel> _sportListItemViewModels;
         private readonly ObservableCollection<SubscriptionTrainerListItem> _trainerListItemViewModels;
-        private readonly ObservableCollection<PlayerListItemViewModel> _playerListItemViewModels;
         private readonly SubscriptionDataStore _subscriptionStore;
         private readonly PlayersDataStore _playerDataStore;
         private readonly PaymentDataStore _paymentDataStore;
         private readonly EmployeeStore _employeeStore;
 
         public Subscription? ExistedSubscription;
+
+        // وحدة اختيار اللاعب (قائمة بحث). الرياضة والمدرب صاروا قوائم منسدلة عادية.
+        public PlayerPickerViewModel PlayerPicker { get; }
 
         private SportListItemViewModel? _selectedSport;
         public SportListItemViewModel? SelectedSport
@@ -81,31 +84,22 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             }
         }
 
-        private PlayerListItemViewModel? _selectedPlayer;
+        // facade: CreateMainSubscriptionCommand يقرأ/يكتب هذه الخاصية كما كان
         public PlayerListItemViewModel? SelectedPlayer
         {
-            get
-            {
-                return _selectedPlayer;
-            }
-            set
-            {
-                _selectedPlayer = value;
-                OnPropertyChanged(nameof(SelectedPlayer));
-
-            }
+            get => PlayerPicker.SelectedPlayer;
+            set => PlayerPicker.SelectedPlayer = value;
         }
+
         public IEnumerable<SportListItemViewModel> SportList => _sportListItemViewModels;
         public IEnumerable<SubscriptionTrainerListItem> TrainerList => _trainerListItemViewModels;
-        public IEnumerable<PlayerListItemViewModel> PlayersList => _playerListItemViewModels;
         public ICommand LoadSportsCommand { get; }
         public ICommand LoadTrainersCommand { get; }
         public ICommand LoadPlayersCommand { get; }
-        public ICommand AddSportCommand => new RelayCommand(()=> _dialogService.ShowDialog<SportDetailWindowView, AddSportViewModel>());
+        public ICommand AddSportCommand => new RelayCommand(() => _dialogService.ShowDialog<SportDetailWindowView, AddSportViewModel>());
         public ICommand ClearTrainerCommand => new RelayCommand(() => SelectedTrainer = null);
-        public ICommand AddTrainerCommand => new RelayCommand(()=> _dialogService.ShowDialog<EmployeeDetailsWindowView, AddEmployeeViewModel>());
-        public ICommand AddPlayerCommand => new RelayCommand(()=> _dialogService.ShowDialog<PlayerDetailWindowView, AddPlayerViewModel>());
-    
+        public ICommand AddTrainerCommand => new RelayCommand(() => _dialogService.ShowDialog<EmployeeDetailsWindowView, AddEmployeeViewModel>());
+
         private string? _playerName;
         public string? PlayerName
         {
@@ -114,23 +108,28 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
         }
         public CreateSubscriptionWindowViewModel(SportDataStore sportDataStore, SubscriptionDataStore subscriptionStore, PlayersDataStore playerDataStore, PaymentDataStore paymentDataStore, EmployeeStore employeeStore, IDialogService dialogService)
         {
+            _dialogService = dialogService;
             _sportDataStore = sportDataStore;
             _subscriptionStore = subscriptionStore;
             _playerDataStore = playerDataStore;
             _paymentDataStore = paymentDataStore;
             _employeeStore = employeeStore;
 
-            _employeeStore.Created += _employeeStore_Created;
-            _employeeStore.Loaded += _employeeStore_Loaded;
             _sportListItemViewModels = new ObservableCollection<SportListItemViewModel>();
             _trainerListItemViewModels = new ObservableCollection<SubscriptionTrainerListItem>();
-            _playerListItemViewModels = new ObservableCollection<PlayerListItemViewModel>();
+
+            // اللاعب: مشتق رفيع يملك ربط الـ store
+            PlayerPicker = new PlayerPickerViewModel(playerDataStore, dialogService);
+            PlayerPicker.PlayerSelected += _ =>
+            {
+                OnPropertyChanged(nameof(SelectedPlayer));
+                OnPropertyChanged(nameof(CanSubmit));
+            };
+
+            _employeeStore.Created += _employeeStore_Created;
+            _employeeStore.Loaded += _employeeStore_Loaded;
             _sportDataStore.Loaded += _sportDataStore_Loaded;
             _sportDataStore.Created += _sportDataStore_Created;
-            _playerDataStore.Players_loaded += _playerDataStore_Players_loaded;
-            _playerDataStore.Player_created += PlayerStore_PlayerAdded;
-            _playerDataStore.Player_update += PlayerStore_PlayerUpdated;
-            _playerDataStore.Player_deleted += PlayerStore_PlayerDeleted;
             LoadSportsCommand = new LoadSportItemsCommand(_sportDataStore);
             LoadPlayersCommand = new LoadAllPlayersCommand(_playerDataStore);
             SubmitCommand = new CreateMainSubscriptionCommand(_subscriptionStore, this, _playerDataStore, _paymentDataStore);
@@ -140,11 +139,10 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             LoadSportsCommand.Execute(null);
             LoadPlayersCommand.Execute(null);
             LoadTrainersCommand.Execute(null);
-            _dialogService = dialogService;
         }
         public ICommand? OpenScanCommand { get; }
 
-     
+
         private void _employeeStore_Loaded()
         {
             _trainerListItemViewModels.Clear();
@@ -178,10 +176,10 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             SubscribeDate = subscription.EndDate.AddDays(1);
             Code = subscription.Code;
             SubscribeDays = subscription.DaysCount;
-            if (_playerListItemViewModels.Count > 0)
-            {
-                SelectedPlayer = _playerListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.PlayerId);
-            }
+
+            // اللاعب بيتحدد والقائمة بتضل ظاهرة (الواجهة بتمرّر السكرول لعندو)
+            PlayerPicker.SelectById(subscription.PlayerId);
+
             if (_sportListItemViewModels.Count > 0)
             {
                 SelectedSport = _sportListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.SportId);
@@ -199,10 +197,9 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             SubscribeDate = subscription.RollDate;
             Code = subscription.Code;
             SubscribeDays = subscription.DaysCount;
-            if (_playerListItemViewModels.Count > 0)
-            {
-                SelectedPlayer = _playerListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.PlayerId);
-            }
+
+            PlayerPicker.SelectById(subscription.PlayerId);
+
             if (_sportListItemViewModels.Count > 0)
             {
                 SelectedSport = _sportListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.SportId);
@@ -217,38 +214,13 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             if (playerId != null)
             {
                 PlayerId = playerId;
-            }
-        }
-        private void PlayerStore_PlayerDeleted(int id)
-        {
-            PlayerListItemViewModel? itemViewModel = _playerListItemViewModels.FirstOrDefault(y => y.Player?.Id == id);
-
-            if (itemViewModel != null)
-            {
-                _playerListItemViewModels.Remove(itemViewModel);
+                PlayerPicker.SelectById(playerId);
             }
         }
 
-        private void PlayerStore_PlayerUpdated(Player player)
-        {
-            PlayerListItemViewModel? playerViewModel =
-                   _playerListItemViewModels.FirstOrDefault(y => y.Player.Id == player.Id);
-
-            if (playerViewModel != null)
-            {
-                playerViewModel.Update(player);
-            }
-        }
-
-        private void PlayerStore_PlayerAdded(Player player)
-        {
-            AddPlayer(player);
-        }
-
-       
         public string? Code { get; set; }
 
-     
+
 
         private double _paymentValue;
         public double PaymentValue
@@ -258,6 +230,7 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             {
                 _paymentValue = value;
                 OnPropertyChanged(nameof(PaymentValue));
+                OnPropertyChanged(nameof(Remaining));
                 ClearError(nameof(PaymentValue));
                 if (SelectedSport != null)
                 {
@@ -281,28 +254,15 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
 
             }
         }
+
+        // المتبقي = الإجمالي - المدفوع (للعرض بملخص الدفع)
+        public double Remaining => (Total ?? 0) - PaymentValue;
+
         private string? _descriptiones;
         public string? Descriptiones
         {
             get { return _descriptiones; }
             set { _descriptiones = value; OnPropertyChanged(nameof(Descriptiones)); }
-        }
-        private void _playerDataStore_Players_loaded()
-        {
-            _playerListItemViewModels.Clear();
-
-            foreach (Player player in _playerDataStore.Players)
-            {
-                AddPlayer(player);
-            }
-            if ((IsRenewal || IsEditMode) && ExistedSubscription != null)
-            {
-                SelectedPlayer = _playerListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.PlayerId);
-            }
-            else if (PlayerId.HasValue)
-            {
-                SelectedPlayer = _playerListItemViewModels.FirstOrDefault(x => x.Id == PlayerId);
-            }
         }
 
 
@@ -319,6 +279,7 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
                     AddError("لا يمكن ان يكون الاشتراك اقل من 0", nameof(Total));
                     OnErrorChanged(nameof(Total));
                 }
+                OnPropertyChanged(nameof(Remaining));
             }
 
         }
@@ -384,17 +345,15 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
             {
                 AddSport(sport);
             }
-            if ((IsRenewal || IsEditMode)&&ExistedSubscription!=null)
+            if ((IsRenewal || IsEditMode) && ExistedSubscription != null)
             {
                 SelectedSport = _sportListItemViewModels.FirstOrDefault(x => x.Id == ExistedSubscription.SportId);
             }
-            else
-                SelectedSport = _sportListItemViewModels.FirstOrDefault();
-
+            // بوضع الإنشاء ما في اختيار تلقائي للرياضة: الموظف لازم يختار بنفسه.
         }
         public void ClearForm()
         {
-            SelectedPlayer = null;
+            PlayerPicker.ClearSelection();
             SubscribeDate = DateTime.Now;
             PaymentValue = 0;
             OfferValue = 0;
@@ -408,16 +367,13 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
                 new SportListItemViewModel(sport);
             _sportListItemViewModels.Add(itemViewModel);
         }
-        private void AddPlayer(Player player)
-        {
-            PlayerListItemViewModel itemViewModel =
-                new PlayerListItemViewModel(player);
-            _playerListItemViewModels.Add(itemViewModel);
-        }
         public override void Dispose()
         {
-           
             _sportDataStore.Loaded -= _sportDataStore_Loaded;
+            _sportDataStore.Created -= _sportDataStore_Created;
+            _employeeStore.Created -= _employeeStore_Created;
+            _employeeStore.Loaded -= _employeeStore_Loaded;
+            PlayerPicker.Dispose();
             base.Dispose();
         }
         private void AddTrainer(Core.Models.Employee.Employee trainer)

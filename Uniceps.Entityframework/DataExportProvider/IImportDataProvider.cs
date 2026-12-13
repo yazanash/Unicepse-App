@@ -15,10 +15,10 @@ namespace Uniceps.Entityframework.DataExportProvider
 {
     public interface IImportDataProvider
     {
-        Task SyncAccounting(List<Credit> credits, List<Expenses> expenses);
-        Task SyncPlayerDetails(List<Metric> metrics, List<DailyPlayerReport> dailyPlayerReports);
-        Task SyncPlayers(List<Player> players);
-        Task SyncReferences(List<Sport> sports,List<Employee> employees);
-        Task SyncRoutines(List<RoutineModel> routines);
+        Task SyncAccounting(List<Credit> credits, List<Expenses> expenses, IProgress<(int Percent, string Message)>? progress = null);
+        Task SyncPlayerDetails(List<Metric> metrics, List<DailyPlayerReport> dailyPlayerReports, IProgress<(int Percent, string Message)>? progress = null);
+        Task SyncPlayers(List<Player> players, IProgress<(int Percent, string Message)>? progress = null);
+        Task SyncReferences(List<Sport> sports,List<Employee> employees, IProgress<(int Percent, string Message)>? progress = null);
+        Task SyncRoutines(List<RoutineModel> routines, IProgress<(int Percent, string Message)>? progress = null);
     }
 }

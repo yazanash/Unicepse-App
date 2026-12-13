@@ -1,18 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using Uniceps.Commands.Player;
-using Uniceps.Core.Models.Player;
-using Uniceps.Core.Models;
-using Uniceps.Stores;
-using Uniceps.utlis.common;
 using Uniceps.Commands.RoutineSystemCommands.RoutineModelCommands;
-using Uniceps.navigation;
-using Uniceps.ViewModels;
 using Uniceps.Stores.RoutineStores;
 using Uniceps.Core.Models.RoutineModels;
 
@@ -51,6 +40,16 @@ namespace Uniceps.ViewModels.RoutineTemplateViewModels
                     AddError("هذا الحقل مطلوب", nameof(Name));
                     OnErrorChanged(nameof(Name));
                 }
+            }
+        }
+        private string? _description;
+        public string? Description
+        {
+            get { return _description; }
+            set
+            {
+                _description = value;
+                OnPropertyChanged(nameof(Name));
             }
         }
         private RoutineLevel _level;

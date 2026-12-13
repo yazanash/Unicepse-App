@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Uniceps.Core.Models.Sport;
 
 namespace Uniceps.ViewModels.SubscriptionViewModel
 {
@@ -17,5 +18,9 @@ namespace Uniceps.ViewModels.SubscriptionViewModel
         public int Id => trainer.Id;
         public string? TrainerName => trainer.FullName;
 
+        internal void Update(Core.Models.Employee.Employee obj)
+        {
+            this.trainer = obj;
+        }
     }
 }

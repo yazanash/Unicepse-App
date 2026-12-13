@@ -29,11 +29,14 @@ namespace Uniceps.Entityframework.DataExportProvider
         {
             _contextFactory = contextFactory;
         }
-        public async Task SyncAccounting(List<Credit> credits, List<Expenses> expenses)
+        public async Task SyncAccounting(List<Credit> credits, List<Expenses> expenses, IProgress<(int Percent, string Message)>? progress = null)
         {
             using (UnicepsDbContext context = _contextFactory.CreateDbContext())
             {
                 context.ChangeTracker.Clear();
+                int totalItems = credits.Count + expenses.Count;
+                int processed = 0;
+                progress?.Report((0, "جاري البدء بمزامنة البيانات المحاسبية..."));
                 foreach (Credit credit in credits)
                 {
                     Employee? emp = await context.Set<Employee>().AsNoTracking().FirstOrDefaultAsync((e) => e.SyncId == credit.EmpPersonSyncId);
@@ -56,6 +59,9 @@ namespace Uniceps.Entityframework.DataExportProvider
 
                         EntityEntry<Credit> CreatedResult = await context.Set<Credit>().AddAsync(credit);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"جاري مزامنة الدفعات والذمم المالية ({processed}/{totalItems})..."));
                 }
                 foreach (Expenses expense in expenses)
                 {
@@ -74,17 +80,25 @@ namespace Uniceps.Entityframework.DataExportProvider
                     {
                         EntityEntry<Expenses> CreatedResult = await context.Set<Expenses>().AddAsync(expense);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"جاري مزامنة الدفعات والذمم المالية ({processed}/{totalItems})..."));
                 }
 
 
                 await context.SaveChangesAsync();
+                progress?.Report((100, "اكتملت مزامنة البيانات المحاسبية بنجاح."));
             }
         }
-        public async Task SyncPlayerDetails(List<Metric> metrics, List<DailyPlayerReport> dailyPlayerReports)
+        public async Task SyncPlayerDetails(List<Metric> metrics, List<DailyPlayerReport> dailyPlayerReports, IProgress<(int Percent, string Message)>? progress = null)
         {
             using (UnicepsDbContext context = _contextFactory.CreateDbContext())
             {
                 context.ChangeTracker.Clear();
+                int totalItems = metrics.Count + dailyPlayerReports.Count;
+                int processed = 0;
+
+                progress?.Report((0, "جاري مزامنة قياسات وتقارير اللاعبين..."));
                 foreach (Metric metric in metrics)
                 {
                     Player? player = await context.Set<Player>().AsNoTracking().FirstOrDefaultAsync((e) => e.SyncId == metric.PlayerSyncId);
@@ -106,6 +120,9 @@ namespace Uniceps.Entityframework.DataExportProvider
 
                         EntityEntry<Metric> CreatedResult = await context.Set<Metric>().AddAsync(metric);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"معالجة القياسات البدنية ({processed}/{totalItems})..."));
                 }
                 foreach (DailyPlayerReport dailyPlayerReport in dailyPlayerReports)
                 {
@@ -135,27 +152,38 @@ namespace Uniceps.Entityframework.DataExportProvider
                     {
                         EntityEntry<DailyPlayerReport> CreatedResult = await context.Set<DailyPlayerReport>().AddAsync(dailyPlayerReport);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"معالجة التقارير اليومية ({processed}/{totalItems})..."));
                 }
 
 
                 await context.SaveChangesAsync();
+                progress?.Report((100, "اكتملت مزامنة تفاصيل اللاعبين بنجاح."));
             }
         }
-        public async Task SyncPlayers(List<Player> players)
+        public async Task SyncPlayers(List<Player> players, IProgress<(int Percent, string Message)>? progress = null)
         {
             using var context = _contextFactory.CreateDbContext();
             context.ChangeTracker.Clear();
             using var transaction = await context.Database.BeginTransactionAsync();
             try
             {
+                int totalItems = players.Count;
+                int processed = 0;
+                progress?.Report((0, "جاري البدء بمزامنة شجرة اللاعبين والاشتراكات..."));
                 foreach (var incomingPlayer in players)
                 {
                     int localPlayerId = await SyncPlayer(context, incomingPlayer);
                     await ValidateSubscriptionsForPlayer(context, localPlayerId, incomingPlayer.Subscriptions.ToList());
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"معالجة اللاعبين واشتراكاتهم({ processed}/{ totalItems})..."));
                 }
 
 
                 await transaction.CommitAsync();
+                progress?.Report((100, "اكتملت مزامنة اللاعبين والاشتراكات بنجاح."));
             }
             catch (Exception)
             {
@@ -265,11 +293,15 @@ namespace Uniceps.Entityframework.DataExportProvider
                 await context.SaveChangesAsync();
             }
         }
-        public async Task SyncReferences(List<Sport> sports, List<Employee> employees)
+        public async Task SyncReferences(List<Sport> sports, List<Employee> employees, IProgress<(int Percent, string Message)>? progress = null)
         {
             using (UnicepsDbContext context = _contextFactory.CreateDbContext())
             {
                 context.ChangeTracker.Clear();
+                int totalItems = sports.Count + employees.Count;
+                int processed = 0;
+
+                progress?.Report((0, "جاري مزامنة المراجع الأساسية (الرياضات والموظفين)..."));
                 foreach (Sport sport in sports)
                 {
                     var existingSport = await context.Set<Sport>().FirstOrDefaultAsync(e => e.SyncId == sport.SyncId);
@@ -288,6 +320,9 @@ namespace Uniceps.Entityframework.DataExportProvider
                         newSport.MergeWith(sport);
                         await context.Set<Sport>().AddAsync(newSport);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"مزامنة الرياضات ({processed}/{totalItems})..."));
                 }
                 await context.SaveChangesAsync();
                 context.ChangeTracker.Clear();
@@ -310,17 +345,25 @@ namespace Uniceps.Entityframework.DataExportProvider
 
                         await context.Set<Employee>().AddAsync(newEmp);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"مزامنة الموظفين ({processed.ToString()}/{totalItems.ToString()})..."));
                 }
 
                 await context.SaveChangesAsync();
+                progress?.Report((100, "اكتملت مزامنة المراجع الأساسية بنجاح."));
             }
         }
 
-        public async Task SyncRoutines(List<RoutineModel> routines)
+        public async Task SyncRoutines(List<RoutineModel> routines, IProgress<(int Percent, string Message)>? progress = null)
         {
             using (UnicepsDbContext context = _contextFactory.CreateDbContext())
             {
                 context.ChangeTracker.Clear();
+                int totalItems = routines.Count;
+                int processed = 0;
+
+                progress?.Report((0, "جاري مزامنة الروتينات والتمارين..."));
                 foreach (RoutineModel routine in routines)
                 {
                     foreach (var day in routine.Days)
@@ -340,8 +383,12 @@ namespace Uniceps.Entityframework.DataExportProvider
                     {
                         await context.Set<RoutineModel>().AddAsync(routine);
                     }
+                    processed++;
+                    int percent = totalItems > 0 ? (processed * 100) / totalItems : 100;
+                    progress?.Report((percent, $"مزامنة البرامج الرياضية ({processed}/{totalItems})..."));
                 }
                 await context.SaveChangesAsync();
+                progress?.Report((100, "اكتملت مزامنة البرامج الرياضية بنجاح."));
             }
         }
         public async Task GetItemsExercise(UnicepsDbContext context, List<RoutineItemModel> routineItemModels)

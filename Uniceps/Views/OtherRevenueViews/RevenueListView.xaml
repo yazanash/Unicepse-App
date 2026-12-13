@@ -44,7 +44,7 @@ xmlns:nav="clr-namespace:Uniceps.utlis.Controls"
                             <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight" Command="{Binding AddExpensesCommand}" Style="{StaticResource AddBtn}">
+                        <Button  Grid.Column="0" Margin="5 0" FlowDirection="LeftToRight" Command="{Binding AddExpensesCommand}" Style="{StaticResource Ui.Button.Primary}">
                             <StackPanel Orientation="Horizontal">
 
                                 <TextBlock Text="أضافة ايراد" />
@@ -92,10 +92,7 @@ xmlns:nav="clr-namespace:Uniceps.utlis.Controls"
                         <DataGrid  Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"
                                 FlowDirection="RightToLeft" ItemsSource="{Binding RevenueList}"
                                
-                                x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}"
-                                CellStyle="{DynamicResource DataGridCellStyle1}"
-                                ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}"
-                                RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
+                                x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}" Grid.ColumnSpan="3">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="#" IsReadOnly="True"
                                  Width="auto"
@@ -145,12 +142,12 @@ xmlns:nav="clr-namespace:Uniceps.utlis.Controls"
 
                                             <StackPanel Orientation="Horizontal">
                                                 <Button Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-CommandParameter="{Binding}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
+CommandParameter="{Binding}" Style="{StaticResource Ui.Button.Icon}">
+                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource Ui.Grid.Icon}"/>
                                                 </Button>
                                                 <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-CommandParameter="{Binding}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource GridBtnIcon}"/>
+CommandParameter="{Binding}" Style="{StaticResource Ui.Button.Icon}">
+                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource Ui.Grid.Icon}"/>
                                                 </Button>
                                             </StackPanel>
                                         </DataTemplate>

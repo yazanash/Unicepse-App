@@ -11,36 +11,16 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
-    <Border Grid.Row="1" BorderBrush="#ddd" BorderThickness="0 1 1 1" Background="{StaticResource ResourceKey=colors.background.white}" Padding="5">
-       
-        <DockPanel >
-            <!--Logo-->
 
-            <StackPanel  DockPanel.Dock="Left" Orientation="Horizontal"  Grid.Column="0" >
-
-
-                <Border FlowDirection="LeftToRight"
-                        Margin="0 0 15 5"
-                    Padding="5"
-                     BorderThickness="0" >
-
-                    <Image Stretch="Fill" Source="../../Resources/Assets/logo.png" 
-                                RenderOptions.BitmapScalingMode="HighQuality"
-                            Width="30"  Height="30"
-                                                     RenderOptions.EdgeMode="Aliased"/>
-
-
-                </Border>
-                <TextBlock DockPanel.Dock="Top"
-                               Foreground="{StaticResource colors.secondry}"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               TextAlignment="Center"
-                           VerticalAlignment="Center"
-                       HorizontalAlignment="Right"
-                               Text="Uniceps" />
-            </StackPanel>
-
-        </DockPanel>
+    <!-- كان يعتمد على مفاتيح ألوان قديمة (colors.background.white / colors.secondry). صار على ألوان الثيم -->
+    <Border Background="{DynamicResource Brush.Card}" BorderBrush="{DynamicResource Brush.Border}"
+            BorderThickness="0 0 0 1" Padding="12 8">
+        <StackPanel Orientation="Horizontal">
+            <Border FlowDirection="LeftToRight" Margin="0 0 12 0">
+                <Image Stretch="Uniform" Source="../../Resources/Assets/logo.png" Width="30" Height="30"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Border>
+            <TextBlock Text="Uniceps" Style="{StaticResource Ui.Text.Section}" FontSize="16" VerticalAlignment="Center"/>
+        </StackPanel>
     </Border>
 </UserControl>

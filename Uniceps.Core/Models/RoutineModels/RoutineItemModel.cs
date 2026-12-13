@@ -17,6 +17,7 @@ namespace Uniceps.Core.Models.RoutineModels
         public virtual ExerciseV2? Exercise { get; set; }
         public int DayId { get; set; }
         public DayGroup? Day { get; set; }
+        public string Description { get; set; } = string.Empty;
         public int Order { get; set; }
         public virtual List<SetModel> Sets { get; set; } = new List<SetModel>();
     }

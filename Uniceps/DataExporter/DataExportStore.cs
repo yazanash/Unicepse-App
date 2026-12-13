@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -20,7 +21,7 @@ namespace Uniceps.DataExporter
             _importManager = importManager;
         }
 
-        public event Action<int>? ProgressChanged;
+        public event Action<(int Percent, string Message)>? ProgressChanged;
         public event Action<string>? StatusChanged;
         public event Action<bool, string>? ExportFinished;
         public event Action<bool, string>? ImportFinished;
@@ -45,10 +46,10 @@ namespace Uniceps.DataExporter
                 string fullPath = Path.Combine(folderPath, fileName);
 
                 // 4. إعداد الـ Progress
-                var progress = new Progress<int>(p =>
+                var progress = new Progress<(int Percent, string Message)>(p =>
                 {
                     ProgressChanged?.Invoke(p);
-                    UpdateStatusText(p);
+                    UpdateStatusTextForImport(p.Percent, p.Message);
                 });
 
                 StatusChanged?.Invoke("بدء تجهيز البيانات...");
@@ -73,25 +74,16 @@ namespace Uniceps.DataExporter
                 ExportFinished?.Invoke(false, $"خطأ غير متوقع: {ex.Message}");
             }
         }
-        private void UpdateStatusText(int progress)
-        {
-            if (progress <= 25) StatusChanged?.Invoke("جاري جلب بيانات الموظفين والرياضات...");
-            else if (progress <= 50) StatusChanged?.Invoke("جاري معالجة بيانات اللاعبين والاشتراكات...");
-            else if (progress <= 75) StatusChanged?.Invoke("جاري استخراج السجلات المالية والتقارير...");
-            else if (progress < 100) StatusChanged?.Invoke("جاري ضغط الملف النهائي وحفظه...");
-            else StatusChanged?.Invoke("اكتملت العملية.");
-        }
         public async Task StartImportAsync(string filePath)
         {
             try
             {
                 StatusChanged?.Invoke("جاري فك ضغط الحزمة والتحقق من الملفات...");
-                ProgressChanged?.Invoke(0);
 
-                var progress = new Progress<int>(p =>
+                var progress = new Progress<(int Percent, string Message)>(p =>
                 {
                     ProgressChanged?.Invoke(p);
-                    UpdateStatusTextForImport(p);
+                    UpdateStatusTextForImport(p.Percent,p.Message);
                 });
 
 
@@ -107,13 +99,9 @@ namespace Uniceps.DataExporter
                 ImportFinished?.Invoke(false, $"خطأ غير متوقع: {ex.Message}");
             }
         }
-        private void UpdateStatusTextForImport(int progress)
+        private void UpdateStatusTextForImport(int Percent, string Message)
         {
-            if (progress <= 25) StatusChanged?.Invoke("جاري استعادة بيانات الموظفين والرياضات...");
-            else if (progress <= 50) StatusChanged?.Invoke("جاري معالجة بيانات اللاعبين والاشتراكات...");
-            else if (progress <= 75) StatusChanged?.Invoke("جاري اضافة السجلات المالية والتقارير...");
-            else if (progress < 100) StatusChanged?.Invoke("انهاء عمليات الحفظ");
-            else StatusChanged?.Invoke("اكتملت العملية.");
+             StatusChanged?.Invoke(Message);
         }
       
     }

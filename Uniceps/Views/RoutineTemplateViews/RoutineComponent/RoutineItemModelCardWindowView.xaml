@@ -11,169 +11,124 @@ xmlns:converters="clr-namespace:Uniceps.utlis.Converters"
         WindowStartupLocation="CenterScreen"
         FlowDirection="RightToLeft"
         Background="{DynamicResource Brush.Background}"
-        Title="أضافة جولات" Height="450" Width="600">
+        Title="أضافة جولات" Height="500" Width="850">
     <Window.InputBindings>
-        <!-- زر Up يحرك العنصر المحدد للأعلى -->
-        <KeyBinding Key="Up" Modifiers="Alt"
-          Command="{Binding MoveUpCommand}"
-          CommandParameter="{Binding SelectedSetModelItem}" />
-
-        <!-- زر Down يحرك العنصر المحدد للأسفل -->
-        <KeyBinding Key="Down" Modifiers="Alt"
-          Command="{Binding MoveDownCommand}"
-          CommandParameter="{Binding SelectedSetModelItem}" />
+        <KeyBinding Key="Up" Modifiers="Alt" Command="{Binding MoveUpCommand}" CommandParameter="{Binding SelectedSetModelItem}"/>
+        <KeyBinding Key="Down" Modifiers="Alt" Command="{Binding MoveDownCommand}" CommandParameter="{Binding SelectedSetModelItem}"/>
     </Window.InputBindings>
     <Window.Resources>
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
-        <Style x:Key="SetModelsListBoxItemContainerStyle1" TargetType="{x:Type ListBoxItem}">
-            <Setter Property="SnapsToDevicePixels" Value="True"/>
-            <Setter Property="Padding" Value="5"/>
-            <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
-            <Setter Property="VerticalContentAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-
-                        <Border Style="{DynamicResource StaticCardBorderStyle}" x:Name="Bd"  Margin="5" >
-
-                            <Grid >
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="auto"/>
-                                </Grid.ColumnDefinitions>
-
-
-                                <StackPanel Orientation="Horizontal" Grid.Column="0">
-                                    <TextBlock FontSize="16" Foreground="{DynamicResource Brush.Foreground}" FontWeight="Bold"
-                                     Text="{Binding RoundIndex ,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"  HorizontalAlignment="Left"></TextBlock>
-                                    <TextBlock FontSize="16" Margin="5 0" Foreground="{DynamicResource Brush.Foreground}" FontWeight="Bold"
-       Text="-" VerticalAlignment="Center"  HorizontalAlignment="Left"></TextBlock>
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="5">
-                                    <TextBlock FontSize="16" Foreground="{DynamicResource Brush.Foreground}" FontWeight="Bold"
-   Text="العد :" VerticalAlignment="Center"  HorizontalAlignment="Center"></TextBlock>
-
-                                    <TextBox FontSize="16" Margin="5 0" Style="{DynamicResource textBoxStyle}" FontWeight="Bold"
-   Text="{Binding Repetition,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"  HorizontalAlignment="Center"></TextBox>
-                                </StackPanel>
-
-                                <StackPanel Orientation="Horizontal" Grid.Column="2">
-                                    <Button Command="{Binding DeleteCommand}" CommandParameter="{Binding Id}" Margin="5" Style="{StaticResource IconBtn}" FontSize="12"  Grid.Column="0" Grid.Row="4" >
-                                        <icon:PackIconMaterial Kind="TrashCan" Foreground="Red"/>
-                                    </Button>
-                                </StackPanel>
-                                <!-- Popup for Editing -->
-                                 </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsMouseOver" Value="True"/>
-                                </MultiTrigger.Conditions>
-                                <Setter Property="Background" TargetName="Bd" Value="{DynamicResource Brush.Card}"/>
-                            </MultiTrigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="Selector.IsSelectionActive" Value="False"/>
-                                    <Condition Property="IsSelected" Value="True"/>
-                                </MultiTrigger.Conditions>
-                                <Setter Property="Background" TargetName="Bd" Value="{DynamicResource Brush.Card}"/>
-                                <Setter Property="BorderBrush" TargetName="Bd" Value="{DynamicResource Brush.Primary}"/>
-
-                            </MultiTrigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="Selector.IsSelectionActive" Value="True"/>
-                                    <Condition Property="IsSelected" Value="True"/>
-                                </MultiTrigger.Conditions>
-                                <Setter Property="Background" TargetName="Bd" Value="{DynamicResource Brush.Card}"/>
-                                <Setter Property="BorderBrush" TargetName="Bd" Value="{DynamicResource Brush.Primary}"/>
-                            </MultiTrigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="TextElement.Foreground" TargetName="Bd" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
         <BooleanToVisibilityConverter x:Key="boolToVis"/>
     </Window.Resources>
-    <Border Style="{DynamicResource StaticCardBorderStyle}" >
-        <Grid >
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Grid Grid.RowSpan="3">
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- التمرين -->
+        <Border Grid.Column="0" Style="{StaticResource Ui.Card}" Padding="16">
+            <StackPanel>
+                <Border Height="200" CornerRadius="{DynamicResource Radius.Medium}" ClipToBounds="True"
+                        Background="{DynamicResource Brush.Surface}">
+                    <Image Source="{Binding ExerciseImage, UpdateSourceTrigger=PropertyChanged}" Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+                <TextBlock Text="{Binding ExerciseName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Ui.Text.Section}"
+                           FontSize="16" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0 12 0 16"/>
+                <TextBlock Text="ملاحظات على التمرين" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                <TextBox Style="{StaticResource Ui.TextBox}" MaxLines="10" MinLines="4" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalContentAlignment="Top" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- الجولات -->
+        <Border Grid.Column="1" Style="{StaticResource Ui.Card}" Padding="16" Margin="12 0 0 0">
+            <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <Image Width="200" Grid.Row="0"
-Source="{Binding ExerciseImage,UpdateSourceTrigger=PropertyChanged}"
-RenderOptions.BitmapScalingMode="HighQuality"
-RenderOptions.EdgeMode="Aliased"
-Height="200" DockPanel.Dock="Top"/>
-                <TextBlock Grid.Row="1" HorizontalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" Text="{Binding ExerciseName,UpdateSourceTrigger=PropertyChanged}" FontSize="16" FontWeight="ExtraBold"/>
 
+                <Grid Grid.Row="0" Margin="0 0 0 12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="المجموعات التدريبية" Style="{StaticResource Ui.Text.Section}" FontSize="16" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32" Margin="10 0 0 0"
+                                Command="{Binding AddSetModelCommand}" ToolTip="إضافة جولة">
+                            <icon:PackIconMaterial Kind="Plus" Width="14" Height="14"/>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16 0">
+                        <Button ToolTip="Alt + Up" Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32"
+                                Command="{Binding MoveUpCommand}" CommandParameter="{Binding SelectedSetModelItem}">
+                            <icon:PackIconMaterial Kind="ArrowUp" Width="14" Height="14"/>
+                        </Button>
+                        <Button ToolTip="Alt + Down" Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32" Margin="6 0 0 0"
+                                Command="{Binding MoveDownCommand}" CommandParameter="{Binding SelectedSetModelItem}">
+                            <icon:PackIconMaterial Kind="ArrowDown" Width="14" Height="14"/>
+                        </Button>
+                        <Button Style="{StaticResource Ui.Button.OutlineSm}" Margin="6 0 0 0"
+                                Visibility="{Binding HasOrderChanged, Converter={StaticResource boolToVis}}"
+                                Command="{Binding SaveNewOrderCommand}">
+                            <TextBlock Text="حفظ ترتيب الجولات"/>
+                        </Button>
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Style="{StaticResource Ui.Button.Primary}" Command="{Binding SaveAllCommand}" Content="حفظ التغييرات"/>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <ListView x:Name="DayGroupList" Style="{StaticResource Ui.CardList}"
+                              PreviewKeyDown="DayGroupList_PreviewKeyDown" VirtualizingPanel.ScrollUnit="Pixel"
+                              SelectedItem="{Binding SelectedSetModelItem}" ItemsSource="{Binding SetModelItems}">
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical"/>
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource Brush.Tile}" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding RoundIndex, UpdateSourceTrigger=PropertyChanged}"
+                                                   Style="{StaticResource Ui.Text.Accent}" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="14 0" VerticalAlignment="Center">
+                                        <TextBlock Text="العد" Style="{StaticResource Ui.Text.Label}" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                                        <TextBox Width="100" Style="{StaticResource Ui.TextBox}"
+                                                 Text="{Binding Repetition, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32"
+                                            Command="{Binding DeleteCommand}" CommandParameter="{Binding Id}" ToolTip="حذف الجولة"
+                                            Foreground="{DynamicResource Brush.Danger}" BorderBrush="{DynamicResource Brush.DangerBorder}">
+                                        <icon:PackIconMaterial Kind="TrashCan" Width="13" Height="13"/>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <Comp:CaptinUniTRainerForEmpty Visibility="{Binding HasData, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                                   Title="لا يوجد جولات بعد" Caption="اضغط على زر + لاضافة جولات لهذا التمرين"/>
+                </Grid>
             </Grid>
-          
-            <Grid Grid.Row="0" Grid.Column="1">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
-                    <TextBlock Text="المجموعات التدريبية" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource Brush.Foreground}"/>
-                    <Button Grid.Row="2" HorizontalAlignment="Center" Grid.Column="2" Command="{Binding AddSetModelCommand}" Style="{StaticResource IconBtn}">
-                        <icon:PackIconMaterial Kind="Plus" HorizontalAlignment="Center"/>
-                    </Button>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button 
-Command="{Binding MoveUpCommand}" ToolTip="Alt + Up "
-CommandParameter="{Binding SelectedSetModelItem}" Style="{DynamicResource BorderedIconBtn}">
-                        <icon:PackIconMaterial Kind="ArrowUp"/>
-                    </Button>
-                    <Button 
-Command="{Binding MoveDownCommand}" ToolTip="Alt + Down" Margin="2 0"
-CommandParameter="{Binding SelectedSetModelItem}"  Style="{DynamicResource BorderedIconBtn}">
-                        <icon:PackIconMaterial Kind="ArrowDown"/>
-                    </Button>
-                    <Button Grid.Column="2" Grid.Row="1" Visibility="{Binding HasOrderChanged,Converter={StaticResource boolToVis}}" Command="{Binding SaveNewOrderCommand}" Style="{StaticResource BorderedIconBtn}">
-                        <TextBlock Text="حفظ ترتيب الجولات"/>
-                    </Button>
-                </StackPanel>
-                <StackPanel HorizontalAlignment="Right" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Grid.Column="2" Grid.Row="1"  Command="{Binding SaveAllCommand}" Style="{StaticResource BorderedIconBtn}">
-                        <TextBlock Text="حفظ التغييرات"/>
-                    </Button>
-                </StackPanel>
-            </Grid>
-
-            <ListView x:Name="DayGroupList"
-                       PreviewKeyDown="DayGroupList_PreviewKeyDown" Grid.Column="1" Background="Transparent" SelectedItem="{Binding SelectedSetModelItem}" BorderThickness="0" VirtualizingPanel.ScrollUnit="Pixel"  Grid.Row="4" ItemsSource="{Binding SetModelItems}"  ItemContainerStyle="{StaticResource SetModelsListBoxItemContainerStyle1}">
-                <ListView.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
-                    </ItemsPanelTemplate>
-                </ListView.ItemsPanel>
-            </ListView>
-            <Comp:CaptinUniTRainerForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Column="1" Grid.Row="4" Title="لا يوجد جولات بعد" 
-             Caption="اضغط على زر + لاضافة جولات لهذا التمرين"/>
-
-
-        </Grid>
-    </Border>
+        </Border>
+    </Grid>
 </Window>

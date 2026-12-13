@@ -1,82 +1,86 @@
-﻿using Uniceps.Commands;
-using Uniceps.Commands.PlayerAttendenceCommands;
-using Uniceps.ViewModels.PlayersViewModels;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
+using Uniceps.Commands;
+using Uniceps.Commands.PlayerAttendenceCommands;
+using Uniceps.Core.Models.DailyActivity;
+using Uniceps.navigation.DialogService;
 using Uniceps.Stores;
 using Uniceps.ViewModels.PlayersAttendenceViewModels;
-using Uniceps.Core.Models.DailyActivity;
+using Uniceps.ViewModels.PlayersViewModels;
+using Uniceps.ViewModels.SubscriptionViewModel;
+using Uniceps.Views.PlayersAttendenceViews;
 using Uniceps.Views.PlayerViews;
-using Uniceps.navigation.DialogService;
 
 namespace Uniceps.ViewModels
 {
     public class HomeViewModel : ListingViewModelBase
     {
-        private readonly ObservableCollection<PlayerAttendenceListItemViewModel> _playerAttendenceListItemViewModels;
+        private readonly ObservableCollection<PlayerAttendenceListItemViewModel> _playerAttendenceListItemViewModels = new();
+        private readonly List<DailyPlayerReport> _logs = new();
         private readonly PlayersAttendenceStore _playersAttendenceStore;
         private readonly AccountStore _accountStore;
         private readonly IDialogService _dialogService;
+        private DailyPlayerReport? _selectedReport;
+
         public IEnumerable<PlayerAttendenceListItemViewModel> PlayerAttendence => _playerAttendenceListItemViewModels;
         public ICommand LoadDailyReport { get; }
         public SearchBoxViewModel SearchBox { get; set; }
+
         public HomeViewModel(PlayersAttendenceStore playersAttendenceStore, AccountStore accountStore, IDialogService dialogService)
         {
             _playersAttendenceStore = playersAttendenceStore;
-            _playersAttendenceStore.Loaded += _playersAttendenceStore_Loaded;
-            _playersAttendenceStore.LoggedIn += _playersAttendenceStore_LoggedIn;
-            _playersAttendenceStore.LoggedOut += _playersAttendenceStore_LoggedOut;
-            _playerAttendenceListItemViewModels = new ObservableCollection<PlayerAttendenceListItemViewModel>();
-            LoadDailyReport = new GetLoggedPlayerCommand(_playersAttendenceStore, this);
-
-            SearchBox = new SearchBoxViewModel();
             _accountStore = accountStore;
-            if (_accountStore.CurrentAccount != null)
-            {
-                HasPermission = _accountStore.CurrentAccount.Role == Core.Common.Roles.Admin || _accountStore.CurrentAccount.Role == Core.Common.Roles.Supervisor;
-            }
-            else
-            {
-                HasPermission = true;
-            }
-            LoadDailyReport.Execute(null);
             _dialogService = dialogService;
+            SearchBox = new SearchBoxViewModel();
+
+            _playersAttendenceStore.LoggedIn += OnLogChanged;
+            _playersAttendenceStore.LoggedOut += OnLogChanged;
+            _playersAttendenceStore.KeyChanged += OnLogChanged;
+
+            HasPermission = _accountStore.CurrentAccount == null
+                || _accountStore.CurrentAccount.Role == Core.Common.Roles.Admin
+                || _accountStore.CurrentAccount.Role == Core.Common.Roles.Supervisor;
+
+            LoadDailyReport = new AsyncRelayCommand(LoadDayAsync);
+            LoadDailyReport.Execute(null);
         }
+
         private bool _hasPermission = false;
         public bool HasPermission
         {
             get => _hasPermission;
             set { _hasPermission = value; OnPropertyChanged(nameof(HasPermission)); }
         }
+
         public override void Dispose()
         {
-
-            _playersAttendenceStore.Loaded -= _playersAttendenceStore_Loaded;
-            _playersAttendenceStore.LoggedIn -= _playersAttendenceStore_LoggedIn;
-            _playersAttendenceStore.LoggedOut -= _playersAttendenceStore_LoggedOut;
+            _playersAttendenceStore.LoggedIn -= OnLogChanged;
+            _playersAttendenceStore.LoggedOut -= OnLogChanged;
+            _playersAttendenceStore.KeyChanged -= OnLogChanged;
             base.Dispose();
         }
+
         public PlayerAttendenceListItemViewModel? SelectedDailyPlayerReport
         {
-            get
-            {
-                return PlayerAttendence
-                    .FirstOrDefault(y => y?.dailyPlayerReport == _playersAttendenceStore.SelectedDailyPlayerReport);
-            }
+            get => _selectedReport == null
+                ? null
+                : PlayerAttendence.FirstOrDefault(y => y.dailyPlayerReport?.Id == _selectedReport.Id);
             set
             {
-                _playersAttendenceStore.SelectedDailyPlayerReport = value?.dailyPlayerReport;
-
+                _selectedReport = value?.dailyPlayerReport;
                 OnPropertyChanged(nameof(SelectedDailyPlayerReport));
             }
         }
+
         private DateTime _selectedDate = DateTime.Now;
         public DateTime SelectedDate
         {
-            get { return _selectedDate; }
+            get => _selectedDate;
             set
             {
                 _selectedDate = value;
@@ -84,58 +88,81 @@ namespace Uniceps.ViewModels
                 LoadDailyReport.Execute(null);
             }
         }
-        private void _playersAttendenceStore_LoggedOut(DailyPlayerReport obj)
-        {
-            PlayerAttendenceListItemViewModel? itemViewModel = _playerAttendenceListItemViewModels.FirstOrDefault(y => y.dailyPlayerReport?.Id == obj.Id);
 
-            if (itemViewModel != null)
-            {
-                itemViewModel.Update(obj);
-            }
-            loadData();
+        private async Task LoadDayAsync()
+        {
+            var day = SelectedDate.Date;
+            var logs = await _playersAttendenceStore.GetDayAsync(day);
+            if (day != SelectedDate.Date) return;
+            _logs.Clear();
+            _logs.AddRange(logs);
+            RebuildList();
         }
-        private void loadData()
+
+        private void OnLogChanged(DailyPlayerReport r)
+        {
+            if (r.Date.Date != SelectedDate.Date) return;
+            int i = _logs.FindIndex(x => x.Id == r.Id);
+            if (i != -1) _logs[i] = r; else _logs.Add(r);
+            RebuildList();
+        }
+
+        private void RebuildList()
         {
             _playerAttendenceListItemViewModels.Clear();
-            foreach (var i in _playersAttendenceStore.PlayersAttendence.OrderByDescending(x => x.IsLogged).ThenBy(x => x.loginTime))
+            foreach (var log in _logs.OrderByDescending(x => x.IsLogged).ThenBy(x => x.loginTime))
             {
-                if (!HasPermission&&!i.IsLogged)
-                {
-                    continue;
-                }
-                AddDailyPlayerLog(i);
-
+                if (!HasPermission && !log.IsLogged) continue;
+                var item = new PlayerAttendenceListItemViewModel(log);
+                _playerAttendenceListItemViewModels.Add(item);
+                item.IdSort = _playerAttendenceListItemViewModels.Count;
             }
         }
-        private void _playersAttendenceStore_LoggedIn(DailyPlayerReport dailyPlayerReport)
-        {
-            loadData();
-        }
 
-        private void _playersAttendenceStore_Loaded()
-        {
-            loadData();
-        }
-        private void AddDailyPlayerLog(DailyPlayerReport dailyPlayerReport)
-        {
-            if (dailyPlayerReport.Date.Day == SelectedDate.Day && dailyPlayerReport.Date.Month == SelectedDate.Month && dailyPlayerReport.Date.Year == SelectedDate.Year)
-            {
-                PlayerAttendenceListItemViewModel itemViewModel =
-                 new PlayerAttendenceListItemViewModel(dailyPlayerReport, _playersAttendenceStore);
-                _playerAttendenceListItemViewModels.Add(itemViewModel);
-                itemViewModel.IdSort = _playerAttendenceListItemViewModels.Count();
-            }
-        }
         public ICommand OpenProfileCommand => new RelayCommand<PlayerAttendenceListItemViewModel>(ExecuteOpenPlayerProfile);
 
-        public void ExecuteOpenPlayerProfile(PlayerAttendenceListItemViewModel playerAttendenceListItemViewModel)
+        public void ExecuteOpenPlayerProfile(PlayerAttendenceListItemViewModel item)
         {
-            var navParams = new Dictionary<string, object>()
-            {
-                {"PlayerId",playerAttendenceListItemViewModel.dailyPlayerReport.PlayerId }
-            };
+            var navParams = new Dictionary<string, object> { { "PlayerId", item.dailyPlayerReport.PlayerId } };
             _dialogService.ShowDialog<PlayerProfileWindowView, PlayerProfileViewModel>(navParams);
         }
-      
+        public ICommand AddKeyCommand => new AsyncRelayCommand<PlayerAttendenceListItemViewModel>(ExecuteAddKeyCommand);
+        public async Task ExecuteAddKeyCommand(PlayerAttendenceListItemViewModel? item)
+        {
+            if (item == null) return;
+            try
+            {
+                var log = await _playersAttendenceStore.GetOpenSessionAsync(AttendanceTarget.ByLog(item.Id));
+                if (log == null)
+                {
+                    MessageBox.Show("اللاعب غير مسجل دخول");
+                    return;
+                }
+                var navParams = new Dictionary<string, object>
+                {
+                    { "LogId", log.Id },
+                    { "SubscriptionId", item.Id },
+                     { "PlayerName", item.PlayerName??""},
+                };
+                _dialogService.ShowDialog<AttendanceKeyViewWindow, KeyDialogViewModel>(navParams);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        public ICommand LogoutCommand => new AsyncRelayCommand<PlayerAttendenceListItemViewModel>(ExecuteLogoutCommand);
+        public async Task ExecuteLogoutCommand(PlayerAttendenceListItemViewModel? item)
+        {
+            try
+            {
+                if(item!=null)
+                await _playersAttendenceStore.ToggleAsync(AttendanceTarget.ByLog(item.Id));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }

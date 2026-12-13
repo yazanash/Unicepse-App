@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -23,9 +24,11 @@ namespace Uniceps.Views.PlayerViews
     /// </summary>
     public partial class PlayersListView : UserControl
     {
+
         public PlayersListView()
         {
             InitializeComponent();
+            
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

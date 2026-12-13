@@ -9,7 +9,7 @@
     <SelfContained>true</SelfContained>
     <Configurations>Debug;Release</Configurations>
     <NoWarn>$(NoWarn);NU1701</NoWarn>
-    <VersionPrefix>2.5.1</VersionPrefix>
+    <VersionPrefix>2.7.7</VersionPrefix>
     <Platforms>AnyCPU;x64</Platforms>
     <BuildRevision>$([System.DateTime]::Now.ToString("MMdd"))</BuildRevision>
 
@@ -55,6 +55,7 @@
     <Resource Include="Resources\sounds\**\*.ico" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Bogus" Version="35.6.5" />
     <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc5.4" />
     <PackageReference Include="LoadingSpinner.WPF" Version="1.0.0" />
@@ -118,10 +119,33 @@
 
 
   <ItemGroup>
-  <Reference Include="libzkfpcsharp">
-    <HintPath>Libs\libzkfpcsharp.dll</HintPath>
-  </Reference>
+    <Content Include="Libs\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>false</Pack>
+    </Content>
+    <None Remove="Resources\sounds\beep.wav" />
+    <EmbeddedResource Include="Resources\sounds\beep.wav" />
+    <Reference Include="libzkfpcsharp">
+      <HintPath>Libs\libzkfpcsharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
 </ItemGroup>
+
+
+  <ItemGroup>
+    <Page Update="utlis\Dictionaries\ThemeSystem\UI\Ui.Base.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="utlis\Dictionaries\ThemeSystem\UI\Ui.Buttons.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="utlis\Dictionaries\ThemeSystem\UI\Ui.More.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="utlis\Dictionaries\ThemeSystem\UI\Ui.Tabs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
   <Target Name="RemovePdbFilesFromPublish" AfterTargets="Publish">
     <Message Importance="high" Text="Cleaning up PDB files from publish output..." />
     <ItemGroup>

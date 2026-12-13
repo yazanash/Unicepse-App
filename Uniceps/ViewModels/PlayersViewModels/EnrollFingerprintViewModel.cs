@@ -31,7 +31,7 @@ namespace Uniceps.ViewModels.PlayersViewModels
             _playersDataStore.EnrollmentStepCaptured += OnEnrollStepCaptured;
             _playersDataStore.EnrollmentFailed += OnEnrollFailed;
             _playersDataStore.EnrollmentCompleted += OnEnrollCompleted;
-            StartEnrollment();
+         
         }
         public ICommand StartEnrollCommand => new RelayCommand(StartEnrollment);
 
@@ -78,6 +78,7 @@ namespace Uniceps.ViewModels.PlayersViewModels
             {
                 if (player != null)
                     CurrentPlayer = player;
+                StartEnrollment();
             }
 
         }

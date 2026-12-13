@@ -33,7 +33,7 @@ namespace Uniceps
 
             string displayBuild = (buildName == "Release") ? "" : $" - [{buildName}]";
 
-            this.Title = $"Uniceps : {currentVersion}{displayBuild}";
+            this.Title = $"Uniceps : {currentVersion}";
 
         }
 

@@ -21,7 +21,13 @@
     <Compile Update="utlis\Components\NotificationBar.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="utlis\Components\PickerListView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="utlis\Controls\TopNavBar.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="utlis\Dictionaries\ThemeSystem\UiGalleryWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\AuthView\AddUserViewWindow.xaml.cs">
@@ -291,27 +297,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="utlis\Dictionaries\ListBoxItems\TrainerItemsResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\PagesStyle\LoginPageResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\ButtonsStyleResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\CalendarStyleResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\DataGridResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\DropDownResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\InputControlsResourceDictionary.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="utlis\Dictionaries\UtilsDict\ListViewResourceDictionary.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="utlis\Dictionaries\UtilsDict\ScrollViewerResouceDictionary.xaml">

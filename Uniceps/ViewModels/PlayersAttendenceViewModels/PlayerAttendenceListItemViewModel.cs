@@ -19,21 +19,17 @@ namespace Uniceps.ViewModels.PlayersAttendenceViewModels
     public class PlayerAttendenceListItemViewModel : ViewModelBase
     {
         public DailyPlayerReport dailyPlayerReport { get; set; }
-        private readonly PlayersAttendenceStore _playersAttendenceStore;
         public ICommand? OpenProfileCommand { get; }
 
 
-        public PlayerAttendenceListItemViewModel(DailyPlayerReport dailyPlayerReport, PlayersAttendenceStore playersAttendenceStore)
+        public PlayerAttendenceListItemViewModel(DailyPlayerReport dailyPlayerReport)
         {
-            _playersAttendenceStore = playersAttendenceStore;
             this.dailyPlayerReport = dailyPlayerReport;
             IsTakenKey = dailyPlayerReport.IsTakenKey;
             Key = dailyPlayerReport.KeyNumber;
             IsLogged = this.dailyPlayerReport.IsLogged;
             logoutTime = dailyPlayerReport.IsLogged ? "لم يسجل خروج بعد" : dailyPlayerReport.logoutTime.ToShortTimeString();
             IsLoggedBrush = IsLogged ? Brushes.Green : Brushes.Red;
-            LogoutCommand = new LogoutPlayerCommand(_playersAttendenceStore);
-            AddKeyCommand = new OpenAddKeyDialog(new KeyDialogViewModel(this.dailyPlayerReport.PlayerName!, _playersAttendenceStore));
         }
         private int _idSort;
         public int IdSort
@@ -42,8 +38,6 @@ namespace Uniceps.ViewModels.PlayersAttendenceViewModels
             set { _idSort = value; OnPropertyChanged(nameof(IdSort)); }
         }
 
-        public ICommand LogoutCommand { get; }
-        public ICommand AddKeyCommand { get; }
 
         public string? Date => dailyPlayerReport.Date.ToShortDateString();
         public string? loginTime => dailyPlayerReport.loginTime.ToShortTimeString();

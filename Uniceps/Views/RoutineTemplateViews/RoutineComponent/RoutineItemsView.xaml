@@ -12,119 +12,111 @@
              
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.InputBindings>
-        <!-- زر Up يحرك العنصر المحدد للأعلى -->
-        <KeyBinding Key="Up" Modifiers="Alt"
-             Command="{Binding MoveUpCommand}"
-             CommandParameter="{Binding SelectedRoutineItem}" />
-
-        <!-- زر Down يحرك العنصر المحدد للأسفل -->
-        <KeyBinding Key="Down" Modifiers="Alt"
-             Command="{Binding MoveDownCommand}"
-             CommandParameter="{Binding SelectedRoutineItem}" />
-
-        <KeyBinding Key="A" Modifiers="Ctrl"
-      Command="{Binding OpenExercisesCommand}" />
+        <KeyBinding Key="Up" Modifiers="Alt" Command="{Binding MoveUpCommand}" CommandParameter="{Binding SelectedRoutineItem}"/>
+        <KeyBinding Key="Down" Modifiers="Alt" Command="{Binding MoveDownCommand}" CommandParameter="{Binding SelectedRoutineItem}"/>
+        <KeyBinding Key="A" Modifiers="Ctrl" Command="{Binding OpenExercisesCommand}"/>
     </UserControl.InputBindings>
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="boolToVis"/>
         <converters:InverseBooleanToVisibalityConverter x:Key="InverseBooleanToVisibalityConverter"/>
     </UserControl.Resources>
-    <Border Grid.ColumnSpan="2" Margin="10 0" Grid.Row="2" Style="{DynamicResource StaticCardBorderStyle}">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Grid Grid.ColumnSpan="2" Grid.Column="0" Margin="0 0 0 10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="التمارين الرياضية" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Foreground}" FontSize="16"  Margin="0 0 8 0"/>
-                <Button Style="{StaticResource AddBtn}" VerticalAlignment="Center" ToolTip="Ctrl + A" Margin="10 0" Grid.Column="2" Command="{Binding OpenExercisesCommand}" Width="100">
-                    <TextBlock Text="أضافة تمارين"/>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان + أدوات الترتيب + إضافة -->
+        <Grid Grid.Row="0" Margin="0 0 0 12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="التمارين الرياضية" Style="{StaticResource Ui.Text.Section}" FontSize="16" VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16 0">
+                <Button ToolTip="Alt + Up" Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32"
+                        Command="{Binding MoveUpCommand}" CommandParameter="{Binding SelectedRoutineItem}">
+                    <icons:PackIconMaterial Kind="ArrowUp" Width="14" Height="14"/>
                 </Button>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" >
-                    <Button 
-Command="{Binding MoveUpCommand}" ToolTip="Alt + Up "
-CommandParameter="{Binding SelectedRoutineItem}" Style="{DynamicResource BorderedIconBtn}">
-                        <icons:PackIconMaterial Kind="ArrowUp"/>
-                    </Button>
-                    <Button  Margin="5 0"
-Command="{Binding MoveDownCommand}" VerticalAlignment="Center" ToolTip="Alt + Down "
-CommandParameter="{Binding SelectedRoutineItem}"  Style="{DynamicResource BorderedIconBtn}">
-                        <icons:PackIconMaterial Kind="ArrowDown"/>
-                    </Button>
-                    <Button Grid.Column="2" VerticalAlignment="Center" Grid.Row="1" Visibility="{Binding HasOrderChanged,Converter={StaticResource boolToVis}}" Command="{Binding SaveNewOrderCommand}" Style="{StaticResource BorderedIconBtn}">
-                        <TextBlock Text="حفظ ترتيب التمارين"/>
-                    </Button>
-                    <Button Grid.Column="2" VerticalAlignment="Center" Grid.Row="1" Margin="10 0" Command="{Binding ApplySetsToAllCommand}" Style="{StaticResource BorderedIconBtn}">
-                        <TextBlock Text=" تطبيق الجولات للكل"/>
-                    </Button>
+                <Button ToolTip="Alt + Down" Style="{StaticResource Ui.Button.Icon}" Width="32" Height="32" Margin="6 0 0 0"
+                        Command="{Binding MoveDownCommand}" CommandParameter="{Binding SelectedRoutineItem}">
+                    <icons:PackIconMaterial Kind="ArrowDown" Width="14" Height="14"/>
+                </Button>
+                <Button Style="{StaticResource Ui.Button.OutlineSm}" Margin="6 0 0 0"
+                        Visibility="{Binding HasOrderChanged, Converter={StaticResource boolToVis}}"
+                        Command="{Binding SaveNewOrderCommand}">
+                    <TextBlock Text="حفظ ترتيب التمارين"/>
+                </Button>
+                <Button Style="{StaticResource Ui.Button.OutlineSm}" Margin="6 0 0 0" Command="{Binding ApplySetsToAllCommand}">
+                    <TextBlock Text="تطبيق الجولات للكل"/>
+                </Button>
+            </StackPanel>
+
+            <Button Grid.Column="2" Style="{StaticResource Ui.Button.Primary}" ToolTip="Ctrl + A" Command="{Binding OpenExercisesCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="Plus" Width="14" Height="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="أضافة تمارين" Margin="8 0 0 0"/>
                 </StackPanel>
-            </Grid>
-          
-            <Border  Grid.Row="2" Grid.Column="0"  >
-            <DataGrid FlowDirection="RightToLeft" ItemsSource="{Binding RoutineItems}" 
-CanUserReorderColumns="True" SelectedItem="{Binding SelectedRoutineItem}"
-x:Name="PlayerDataGrid" 
-                       PreviewKeyDown="PlayerDataGrid_PreviewKeyDown" Style="{DynamicResource DataGridStyle1}"   
-  RowStyle="{StaticResource DataGridRowStyle1}" 
-CellStyle="{DynamicResource DataGridCellStyle1}" VirtualizingPanel.ScrollUnit="Pixel"
-ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}">
-                   
-                <DataGrid.Columns> 
-                    <DataGridTextColumn Header="#" IsReadOnly="True"
-Width="auto"
-Binding="{Binding Order}"
-CanUserResize="False"/>
-                        <DataGridTemplateColumn  Width="auto" IsReadOnly="True">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" x:Name="menu">
-                                        <Button Command="{Binding DeleteCommand}"  Style="{StaticResource EditBtn}">
-                                            <icons:PackIconMaterial Kind="TrashCan"/>
-                                        </Button>
-                                        <Button Margin="10 0"   Command="{Binding DataContext.AddSetsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-CommandParameter="{Binding}"   Style="{StaticResource EditBtn}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <icons:PackIconMaterial VerticalAlignment="Center" Kind="Plus"/>
-                                                <TextBlock VerticalAlignment="Center" Text="اضافة جولات" Margin="5 0"/>
-                                            </StackPanel>
-                                        </Button>
-                                    
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn Header="الصورة" Width="auto" IsReadOnly="True">
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <DataGrid x:Name="PlayerDataGrid" Style="{StaticResource Ui.DataGrid}"
+                      PreviewKeyDown="PlayerDataGrid_PreviewKeyDown" VirtualizingPanel.ScrollUnit="Pixel"
+                      ItemsSource="{Binding RoutineItems}" SelectedItem="{Binding SelectedRoutineItem}" CanUserReorderColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Width="60" IsReadOnly="True" CanUserResize="False"
+                                        Binding="{Binding Order}" ElementStyle="{StaticResource Ui.Cell.Muted}"/>
+
+                    <DataGridTemplateColumn Header="الصورة" Width="Auto" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <Image Width="100"
-                                 Source="{Binding ExerciseImage}"
-                                 RenderOptions.BitmapScalingMode="HighQuality"
-                                 RenderOptions.EdgeMode="Aliased"
-                                 Height="100" DockPanel.Dock="Top"/>
+                                <Border Width="64" Height="64" CornerRadius="{DynamicResource Radius.Medium}" ClipToBounds="True"
+                                        Background="{DynamicResource Brush.Surface}">
+                                    <Image Source="{Binding ExerciseImage}" Stretch="UniformToFill"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Border>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTextColumn Header="اسم التمرين" IsReadOnly="True"
- Binding="{Binding ExerciseName}"
-Width="auto"
-/>
-                        <DataGridTextColumn Header="الجولات" IsReadOnly="True"
- Binding="{Binding SetsString}"
-Width="*"
-/>
+                    <DataGridTextColumn Header="اسم التمرين" Width="1.5*" IsReadOnly="True"
+                                        Binding="{Binding ExerciseName}" ElementStyle="{StaticResource Ui.Cell.Strong}"/>
+                    <DataGridTextColumn Header="الجولات" Width="*" IsReadOnly="True"
+                                        Binding="{Binding SetsString}" ElementStyle="{StaticResource Ui.Cell.Text}"/>
 
-                    </DataGrid.Columns>
+                    <DataGridTemplateColumn Header="" Width="*" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource Ui.Button.OutlineSm}"
+                                            Command="{Binding DataContext.AddSetsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <icons:PackIconMaterial Kind="Plus" Style="{StaticResource Ui.Grid.Icon}"/>
+                                            <TextBlock Text="اضافة جولات" Margin="8 0 0 0"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button ToolTip="حذف التمرين" Style="{StaticResource Ui.Button.Icon}" Margin="8 0 0 0"
+                                            Command="{Binding DeleteCommand}"
+                                            Foreground="{DynamicResource Brush.Danger}" BorderBrush="{DynamicResource Brush.DangerBorder}">
+                                        <icons:PackIconMaterial Kind="TrashCan" Width="14" Height="14"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
             </DataGrid>
-            </Border>
-            <Comp:CaptinRoutineItemEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="2" Title="لا يوجد تمارين بعد" 
-            Caption="اضغط على زر اضافة تمارين واختر التمارين المناسبة"/>
+
+            <Comp:CaptinRoutineItemEmpty Visibility="{Binding HasData, Converter={StaticResource InverseBooleanToVisibalityConverter}}"
+                                         Title="لا يوجد تمارين بعد"
+                                         Caption="اضغط على زر اضافة تمارين واختر التمارين المناسبة"/>
         </Grid>
-    </Border>
+    </Grid>
 
 </UserControl>

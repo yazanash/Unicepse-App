@@ -17,108 +17,71 @@
         <Converters:InverseBooleanToVisibalityConverter x:Key="inverseBoolToVis"/>
     </Window.Resources>
 
-
-    <Border  Grid.Column="0"  Grid.Row="0" Style="{DynamicResource CardBorderStyle}" Margin="5">
+    <Border Style="{StaticResource Ui.Card}" Margin="16" Padding="24">
         <ScrollViewer>
+            <StackPanel>
+                <TextBlock Text="معلومات اللاعب" Style="{StaticResource Ui.Text.Section}" Margin="0 0 0 20"/>
 
-            <DockPanel >
-                <Grid DockPanel.Dock="Top" >
-                    <TextBlock Text="معلومات اللاعب"  Foreground="{DynamicResource Brush.Foreground}" FontSize="24" />
-                </Grid>
-                <Grid >
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
-                        <TextBlock Text="اسم اللاعب" 
-                                Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                FontSize="18"/>
-                        <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
 
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0 0 0 16">
+                        <TextBlock Text="اسم اللاعب" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <TextBox Style="{StaticResource Ui.TextBox}" Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0 0 0 16">
+                        <TextBlock Text="سنة الميلاد" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <TextBox Style="{StaticResource Ui.TextBox}" Text="{Binding Year, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
 
-                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
-                        <TextBlock Text="رقم الهاتف" 
-                                Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                FontSize="18"/>
-                        <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
-
-
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0 0 0 16">
+                        <TextBlock Text="رقم الهاتف" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <TextBox Style="{StaticResource Ui.TextBox}" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
-                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="5"  VerticalAlignment="Bottom">
-                        <TextBlock Text="سنة الميلاد" 
-                                Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                FontSize="18"/>
-                        <TextBox Text="{Binding Year, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0 0 0 16">
+                        <TextBlock Text="تاريخ الاشتراك" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <DatePicker Style="{StaticResource Ui.DatePicker}"
+                                    SelectedDate="{Binding SubscribeDate, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
 
-                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
-                        <TextBlock Text="تاريخ الاشتراك" 
-                                Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                FontSize="18"/>
-                        <!--<TextBox Text="{Binding SubscribeDate, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>-->
-                        <DatePicker 
-                                 SelectedDate="{Binding SubscribeDate, UpdateSourceTrigger=PropertyChanged}"
-                                />
-                    </StackPanel>
-
-                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="5">
-                        <TextBlock Text="الجنس" 
-                                Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-                                FontSize="18"/>
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0 0 0 16">
+                        <TextBlock Text="الجنس" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
                         <StackPanel Orientation="Horizontal">
-                            <RadioButton Style="{StaticResource RadioChoose}" IsChecked="{Binding GenderMale}" >
-                                <RadioButton.Content>
-                                    <!--<Border Padding="5" CornerRadius="10" BorderThickness="1" BorderBrush="#C14E00"> -->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Icon:PackIconMaterial Kind="FaceMan" Width="25" Height="25" />
-                                        <TextBlock Text="ذكر" Margin="5 0" TextAlignment="Center" FontSize="18"
-                                                        FontWeight="Bold"/>
-                                    </StackPanel>
-                                    <!--</Border>-->
-
-
-                                </RadioButton.Content>
+                            <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="{Binding GenderMale}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="FaceMan" Width="18" Height="18" VerticalAlignment="Center"/>
+                                    <TextBlock Text="ذكر" Margin="8 0 0 0" FontWeight="SemiBold"/>
+                                </StackPanel>
                             </RadioButton>
-                            <RadioButton Style="{StaticResource RadioChoose}" IsChecked="True">
-                                <RadioButton.Content>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Icon:PackIconMaterial Kind="FaceWoman"  Width="25" Height="25"  />
-                                        <TextBlock Text="انثى" Margin="5 0" TextAlignment="Center" FontSize="18"
-                                                        FontWeight="Bold"/>
-                                    </StackPanel>
-
-                                </RadioButton.Content>
+                            <RadioButton Style="{StaticResource Ui.RadioChip}" IsChecked="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="FaceWoman" Width="18" Height="18" VerticalAlignment="Center"/>
+                                    <TextBlock Text="أنثى" Margin="8 0 0 0" FontWeight="SemiBold"/>
+                                </StackPanel>
                             </RadioButton>
                         </StackPanel>
                     </StackPanel>
-                    <StackPanel Grid.Row="2" Grid.Column="1" Grid.RowSpan="2" Margin="5">
-                        <TextBlock Text="التاريخ المرضي (اختياري)" 
-             Margin="0 0 0 8" Foreground="{DynamicResource Brush.Foreground}"
-             FontSize="18"/>
-                        <TextBox Text="{Binding MediclStatus, UpdateSourceTrigger=PropertyChanged}" MinLines="5" TextWrapping="Wrap" Style="{StaticResource textBoxStyle}"/>
-
-
+                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0 0 0 16">
+                        <TextBlock Text="التاريخ المرضي (اختياري)" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <TextBox Style="{StaticResource Ui.TextBox}" MinLines="4" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalContentAlignment="Top"
+                                 Text="{Binding MediclStatus, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
-
-                    <Button Command="{Binding SubmitCommand}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Content="حفظ" >
-                        </Button>
-                 
                 </Grid>
 
-            </DockPanel>
+                <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding SubmitCommand}" Content="حفظ"
+                        Width="200" HorizontalAlignment="Center" Margin="0 8 0 0"/>
+            </StackPanel>
         </ScrollViewer>
-
     </Border>
 
 </Window>

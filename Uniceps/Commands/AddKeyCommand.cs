@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using Uniceps.Core.Models.DailyActivity;
 using Uniceps.Stores;
 using Uniceps.ViewModels.PlayersAttendenceViewModels;
 using Uniceps.Views.PlayersAttendenceViews;
@@ -24,19 +25,18 @@ namespace Uniceps.Commands
         {
             try
             {
-                if (_playersAttendenceStore.SelectedDailyPlayerReport != null)
+                AttendanceTarget? target = parameter switch
                 {
-                    _playersAttendenceStore.SelectedDailyPlayerReport!.KeyNumber = _keyDialogViewModel.Key;
-                    _playersAttendenceStore.SelectedDailyPlayerReport!.IsTakenKey = true;
-                    await _playersAttendenceStore.AddKeyToPlayer(_playersAttendenceStore.SelectedDailyPlayerReport!);
-                    foreach (Window window in Application.Current.Windows)
-                    {
-                        if (window is AttendanceKeyViewWindow)
-                        {
-                            window.Close();
-                        }
-                    }
-                }
+                    AttendanceTarget t => t,
+                    int logId => AttendanceTarget.ByLog(logId),
+                    _ => null
+                };
+                if (target == null) return;
+
+                if (_keyDialogViewModel.Key > 0)
+                    await _playersAttendenceStore.AssignKeyAsync(target.Value, _keyDialogViewModel.Key);
+                else
+                    await _playersAttendenceStore.CancelKeyAsync(target.Value);
             }
             catch (Exception ex)
             {

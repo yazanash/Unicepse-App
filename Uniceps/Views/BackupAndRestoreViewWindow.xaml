@@ -11,145 +11,64 @@ FlowDirection="RightToLeft"
       WindowStartupLocation="CenterScreen"
       Background="{DynamicResource Brush.Background}"
         Title="النسخ الاحتياطي والاسترجاع" Height="350" Width="350">
-    <Window.Resources>
-        <Style x:Key="ModernTabItemStyle" TargetType="TabItem">
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TabItem">
-                        <Border Name="Border" 
-                                CornerRadius="0"
-                                BorderThickness="0,0,0,3"
-                                Margin="0 0 5 0"
-                       Style="{DynamicResource CardBorderStyle}">
-                            <ContentPresenter x:Name="ContentSite"
-                                    VerticalAlignment="Center"
-                                    HorizontalAlignment="Center"
-                                    ContentSource="Header" />
-                        </Border>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource Brush.Surface}" />
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource Brush.Primary}" />
-                                <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,3" />
-                            </Trigger>
+        <Border Style="{StaticResource Ui.Card}" Padding="20">
+            <TabControl Style="{StaticResource Ui.PillTabControl}">
 
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="#10FFFFFF" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Window.Resources>
-    <Border Padding="5" >
-        <Grid Grid.Row="1" >
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="auto"/>
-            </Grid.RowDefinitions>
-            <TabControl Background="{DynamicResource Brush.Background}" BorderThickness="0">
-                <TabItem Style="{DynamicResource ModernTabItemStyle}" Header="النسخ الاحتياطي" >
-                   
-                    <Border Style="{DynamicResource CardBorderStyle}" Grid.Column="0"  Grid.Row="0"  Padding="5">
-
-                        <DockPanel   >
-                            <DockPanel DockPanel.Dock="Top" >
-                                <TextBlock Text="النسخ الاحتياطي" Foreground="{DynamicResource  Brush.Foreground}" FontSize="24" DockPanel.Dock="Left"/>
-                            </DockPanel>
-                            <Grid >
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                </Grid.RowDefinitions>
-                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="مسار الحفظ" 
-Margin="0 0 0 8" Foreground="{DynamicResource  Brush.Foreground}"
-FontSize="18"/>
-                                        <Button Command="{Binding ChangeFolderPathCommand}" Style="{DynamicResource BorderedIconBtn}" Margin="10 0">
-                                            <Icon:PackIconMaterial Kind="FolderSearchOutline" Width="20" Height="20"/>
-                                        </Button>
-                                    </StackPanel>
-
-                                    <TextBox IsReadOnly="True" Text="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
-
-                                </StackPanel>
-
-                                <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="1" Margin="0 10"  HorizontalAlignment="Center">
-                                    <Button Command="{Binding ExportBackup}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.Row="4"  Content="انشاء نسخ احتياطي"  HorizontalAlignment="Center">
-                                    </Button>
-                                </StackPanel>
-
-                            </Grid>
-
-                        </DockPanel>
-
-                    </Border>
+                <!-- النسخ الاحتياطي -->
+                <TabItem Style="{StaticResource Ui.PillTabItem}" Header="النسخ الاحتياطي">
+                    <StackPanel>
+                        <TextBlock Text="مسار الحفظ" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource Ui.TextBox}" IsReadOnly="True"
+                                     Text="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Button Grid.Column="1" Style="{StaticResource Ui.Button.Icon}" Margin="8 0 0 0" Height="38" Width="38"
+                                    Command="{Binding ChangeFolderPathCommand}" ToolTip="اختيار المجلد">
+                                <Icon:PackIconMaterial Kind="FolderSearchOutline" Width="18" Height="18"/>
+                            </Button>
+                        </Grid>
+                        <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding ExportBackup}"
+                                Content="انشاء نسخ احتياطي" Margin="0 20 0 0"/>
+                    </StackPanel>
                 </TabItem>
-                <TabItem Header="الاسترجاع" Style="{DynamicResource ModernTabItemStyle}">
-                    <Border Grid.Column="1" Style="{DynamicResource CardBorderStyle}"  Grid.Row="0"  Padding="5">
 
-                        <DockPanel   >
-                            <DockPanel DockPanel.Dock="Top" >
-                                <TextBlock Text="الاسترجاع" Foreground="{DynamicResource  Brush.Foreground}" FontSize="24" DockPanel.Dock="Left"/>
-                            </DockPanel>
-                            <Grid >
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                </Grid.RowDefinitions>
-                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="ملف النسخ " 
-Margin="0 0 0 8" Foreground="{DynamicResource  Brush.Foreground}"
-FontSize="18"/>
-                                        <Button Command="{Binding ChooseImportBackupCommand}" Style="{DynamicResource BorderedIconBtn}" Margin="10 0">
-                                            <Icon:PackIconMaterial Kind="FileSearchOutline" Width="20" Height="20"/>
-                                        </Button>
-                                    </StackPanel>
-
-                                    <TextBox IsReadOnly="True" Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}"/>
-
-                                </StackPanel>
-
-
-
-                                <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1" Margin="0 10"  HorizontalAlignment="Center">
-                                    <Button Command="{Binding ImportBackup}" Style="{StaticResource FormButton}" Width="200" Grid.Column="0" Grid.Row="4"  Content="استرجاع"  HorizontalAlignment="Center">
-                                    </Button>
-                                </StackPanel>
-
-                            </Grid>
-
-                        </DockPanel>
-
-                    </Border>
+                <!-- الاسترجاع -->
+                <TabItem Style="{StaticResource Ui.PillTabItem}" Header="الاسترجاع">
+                    <StackPanel>
+                        <TextBlock Text="ملف النسخة" Style="{StaticResource Ui.Text.Label}" Margin="0 0 0 6"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource Ui.TextBox}" IsReadOnly="True"
+                                     Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Button Grid.Column="1" Style="{StaticResource Ui.Button.Icon}" Margin="8 0 0 0" Height="38" Width="38"
+                                    Command="{Binding ChooseImportBackupCommand}" ToolTip="اختيار الملف">
+                                <Icon:PackIconMaterial Kind="FileSearchOutline" Width="18" Height="18"/>
+                            </Button>
+                        </Grid>
+                        <Button Style="{StaticResource Ui.Button.Primary}" Command="{Binding ImportBackup}"
+                                Content="استرجاع" Margin="0 20 0 0"/>
+                    </StackPanel>
                 </TabItem>
+
             </TabControl>
-         
-           
-            <StackPanel Grid.Row="1" Grid.ColumnSpan="2"  >
-                <TextBlock Text="{Binding ProgressMessage}" 
-Margin="0 0 0 8" Foreground="{DynamicResource  Brush.Foreground}"
-FontSize="14"/>
-                <ProgressBar Margin="0 5" Value="{Binding Progress}" Height="10" Foreground="{DynamicResource Brush.Primary}" Background="{DynamicResource Brush.Background}"/>
-            </StackPanel>
-        </Grid>
-    </Border>
+        </Border>
+
+        <!-- التقدم -->
+        <StackPanel Grid.Row="1" Margin="4 14 4 0">
+            <TextBlock Text="{Binding ProgressMessage}" Style="{StaticResource Ui.Text.Caption}" Margin="0 0 0 6"/>
+            <ProgressBar Style="{StaticResource Ui.ProgressBar}" Value="{Binding Progress}" Maximum="100"/>
+        </StackPanel>
+    </Grid>
 </Window>

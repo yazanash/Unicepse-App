@@ -6,19 +6,14 @@
              xmlns:local="clr-namespace:Uniceps.Components"
              xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
              mc:Ignorable="d" x:Name="CustomBox" d:Width="200"
-             d:Background="{DynamicResource Brush.Card}">
+             d:Background="Transparent">
 
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="boolToVis"/>
     </UserControl.Resources>
     <StackPanel >
         <Grid>
-
-            <TextBlock Margin="13 0" VerticalAlignment="Center" Foreground="#888888"
-                       IsHitTestVisible="False" Panel.ZIndex="1" FontSize="14"
-                       Text="{Binding ElementName=CustomBox, Path=Hint}"
-                       Visibility="{Binding ElementName=mytextBox, Path=Text.IsEmpty,Converter={StaticResource boolToVis}}"/>
-            <TextBox Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SearchText}" x:Name="mytextBox"/>
+            <TextBox VerticalAlignment="Center" Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}" Tag="{Binding ElementName=CustomBox, Path=Hint}" Style="{StaticResource Ui.SearchBox}" x:Name="mytextBox"/>
         </Grid>
     </StackPanel>
 </UserControl>

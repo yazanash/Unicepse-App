@@ -46,7 +46,7 @@
                             <ColumnDefinition Width="auto"/>
                             <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button  Grid.Column="3" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding AddUserCommand}" Style="{StaticResource AddBtn}">
+                        <Button  Grid.Column="3" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding AddUserCommand}" Style="{StaticResource Ui.Button.Primary}">
                             <StackPanel Orientation="Horizontal">
 
                                 <TextBlock Text="أضافة مستخدم" />
@@ -57,7 +57,7 @@
                                        VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button  Grid.Column="1" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding LoadUsersLogsCommand}" Style="{StaticResource AddBtn}">
+                        <Button  Grid.Column="1" Margin="5 0" FlowDirection="LeftToRight"  Command="{Binding LoadUsersLogsCommand}" Style="{StaticResource Ui.Button.Primary}">
                             <StackPanel Orientation="Horizontal">
 
                                 <TextBlock Text="حركة المستخدمين" />
@@ -79,8 +79,7 @@
 
 
 
-            <Border Style="{DynamicResource StaticCardBorderStyle}" Grid.Row="4" Margin="5 10" Padding="5">
-                <Grid  Grid.Row="3">
+                <Grid  Grid.Row="4" Margin="5 10" >
                     <custom:LoadingSpinner
                 IsLoading="{Binding IsLoading}"
                 Diameter="100" Thickness="3" Color="{DynamicResource Brush.Primary}" />
@@ -95,7 +94,7 @@
 
                         <DataGrid 
                             SelectedItem="{Binding SelectedUser}"
-                            Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding UsersList}" x:Name="PlayerDataGrid" Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.ColumnSpan="3">
+                            Visibility="{Binding HasErrorMessage,Converter={StaticResource InverseBooleanToVisibalityConverter}}"  FlowDirection="RightToLeft" ItemsSource="{Binding UsersList}" x:Name="PlayerDataGrid" Style="{DynamicResource Ui.DataGrid}"  Grid.ColumnSpan="3">
                             <DataGrid.Columns>
 
                                 <DataGridTextColumn Header="#" IsReadOnly="True"
@@ -129,11 +128,11 @@
                                         <DataTemplate>
 
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Command="{Binding EditUserCommand}" Style="{StaticResource GridEditBtn}">
-                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource GridBtnIcon}"/>
+                                                <Button Command="{Binding EditUserCommand}" Style="{StaticResource Ui.Button.Icon}">
+                                                    <Icon:PackIconMaterial Kind="Pencil" Style="{StaticResource Ui.Grid.Icon}"/>
                                                 </Button>
-                                                <Button Command="{Binding DeleteUserCommand}" Style="{StaticResource GridremoveBtn}">
-                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource GridBtnIcon}"/>
+                                                <Button Command="{Binding DeleteUserCommand}" Style="{StaticResource Ui.Button.Danger}">
+                                                    <Icon:PackIconMaterial Kind="DeleteOutline"  Style="{StaticResource  Ui.Grid.Icon}"/>
                                                 </Button>
                                             </StackPanel>
                                         </DataTemplate>
@@ -143,7 +142,6 @@
                         </DataGrid>
                     </Grid>
                 </Grid>
-            </Border>
             <Comp:CaptinUniForEmpty Visibility="{Binding HasData,Converter={StaticResource InverseBooleanToVisibalityConverter}}" Grid.Row="4" Title="لا يوجد مستخدمين بعد" 
                         Caption="اضغط على زر اضافة مستخدم وقم بتوزيع الصلاحيات "/>
         </Grid>

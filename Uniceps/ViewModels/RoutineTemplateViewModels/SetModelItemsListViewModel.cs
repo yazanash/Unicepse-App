@@ -60,19 +60,25 @@ namespace Uniceps.ViewModels.RoutineTemplateViewModels
             }
             MoveUpCommand = new RelayCommand(MoveUp);
             MoveDownCommand = new RelayCommand(MoveDown);
-            SaveAllCommand = new RelayCommand(ExecuteSaveAllCommand);
+            SaveAllCommand = new AsyncRelayCommand(ExecuteSaveAllCommand);
         }
         public Action? SetsUpdated;
         public void OnSetsUpdated()
         {
             SetsUpdated?.Invoke();
         }
-        private void ExecuteSaveAllCommand()
+        private async Task ExecuteSaveAllCommand()
         {
-            foreach(var item in _setModelListItemViewModels)
+            foreach (var item in _setModelListItemViewModels)
             {
                 item.SubmitCommand.Execute(null);
             }
+            if (_routineItemDataStore.SelectedRoutineItem != null)
+            {
+                _routineItemDataStore.SelectedRoutineItem.Description = Description ?? "";
+                await _routineItemDataStore.Update(_routineItemDataStore.SelectedRoutineItem);
+            }
+              
             OnSetsUpdated();
         }
         private void MoveUp()
@@ -166,8 +172,14 @@ namespace Uniceps.ViewModels.RoutineTemplateViewModels
             {
                 AddSetModelItem(setModel);
             }
+            Description = _routineItemDataStore.SelectedRoutineItem?.Description ?? "";
         }
-
+        public string? _description;
+        public string? Description
+        {
+            get => _description;
+            set { _description = value; OnPropertyChanged(nameof(Description)); }
+        }
 
 
         protected void AddSetModelItem(SetModel setModel)
@@ -176,6 +188,6 @@ namespace Uniceps.ViewModels.RoutineTemplateViewModels
             _setModelListItemViewModels.Add(viewModel);
             OnPropertyChanged(nameof(HasData));
         }
-    
+
     }
 }
